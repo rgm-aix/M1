@@ -191,12 +191,36 @@ footer span{color:#B22222}
 @media(max-width:480px){.cards-grid{grid-template-columns:1fr}}
 
 .f-seq-num.yr{flex:0 0 auto;width:auto;padding:0 .5rem;border-radius:3px}
+
+#r-quiz:checked~.wrap #home-content{display:none}
+#r-quiz:checked~.wrap #page-quiz{display:block}
+#r-quiz:checked~.wrap .nav-quiz{color:#fff!important;background:rgba(255,255,255,.15)!important;border-bottom-color:#fff!important}
+.qz{max-width:760px;margin:0 auto}
+.qz-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.qz-bar button,.qz-act button{font-family:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .9rem;border:1.5px solid var(--r);background:var(--b);color:var(--r);cursor:pointer}
+.qz-bar button.on,.qz-act button:hover{background:var(--r);color:#fff}
+.qz-prog{height:6px;background:var(--rb);margin-bottom:.4rem}
+.qz-prog div{height:100%;background:var(--r);width:0;transition:width .2s}
+.qz-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--g);margin-bottom:.8rem}
+.qz-card{min-height:260px;border:1.5px solid var(--rb);border-top:5px solid var(--r);background:var(--b);padding:1.8rem 1.6rem;cursor:pointer;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 18px rgba(139,0,0,.08);user-select:none}
+.qz-card .tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem}
+.qz-card .txt{font-size:1.12rem;line-height:1.6}
+.qz-card.back{background:var(--rp)}
+.qz-card.back .tag{color:var(--r)}
+.qz-card.back .txt{font-size:1rem}
+.qz-card .hint{margin-top:1.2rem;font-size:.72rem;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.qz-act{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.qz-act .ok{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.qz-act .ko{background:#c26a00;border-color:#c26a00;color:#fff}
+.qz-end{text-align:center;padding:2.5rem 1rem;border:1.5px solid var(--rb);font-size:1.05rem}
+@media(max-width:480px){.qz-card{padding:1.3rem 1.1rem}}
 </style>
 </head>
 <body>
 <input type="radio" name="page" class="nav-radio" id="r-home" checked>
 <input type="radio" name="page" class="nav-radio" id="r-s1">
 <input type="radio" name="page" class="nav-radio" id="r-s2">
+<input type="radio" name="page" class="nav-radio" id="r-quiz">
 
 <div class="wrap">
 <header>
@@ -210,6 +234,7 @@ footer span{color:#B22222}
     <li><label class="nav-home" for="r-home">Accueil</label></li>
     <li><label class="nav-s1" for="r-s1">Séance 1</label></li>
     <li><label class="nav-s2" for="r-s2">Séance 2</label></li>
+    <li><label class="nav-quiz" for="r-quiz">Quizlet</label></li>
   </ul>
 </nav>
 <div id="home-content">
@@ -229,6 +254,11 @@ footer span{color:#B22222}
       <div class="card-num">Séance 2</div>
       <h3>Référendum local et consultation des électeurs</h3>
       <p>Décider ou donner un avis · conditions d'adoption · interdictions de calendrier · méthode en 5 questions</p>
+    </label>
+    <label class="card-plan" for="r-quiz">
+      <div class="card-num">Réviser</div>
+      <h3>Quizlet : cartes de révision</h3>
+      <p>Tous les articles et notions des séances 1 et 2 en cartes à retourner · suivi de ce que tu sais</p>
     </label>
   </div>
   <div class="f-comp" style="margin-top:2rem"><strong>Comment lire les encadrés</strong>Rouge = notion clé · orange = piège · gris = cas pratique · tableau noir et rouge = raisonnement en syllogisme (majeure, mineure, conclusion).</div>
@@ -470,10 +500,116 @@ footer span{color:#B22222}
       <li>Consultation : affaire de la compétence de la collectivité, possible sur un quartier, jamais contraignante, ne permet pas d'annuler une délibération contraire</li>
     </ul>
   </div>
-  <div class="fiche-nav"><label for="r-s1">← Séance 1</label><label for="r-home">Accueil →</label></div>
+  <div class="fiche-nav"><label for="r-s1">← Séance 1</label><label for="r-quiz">Quizlet →</label></div>
 </div>
 </main></div>
 
+
+<div class="page-content" id="page-quiz"><main>
+<div class="qz">
+  <div class="fiche-header">
+    <div class="fiche-meta">Quizlet</div>
+    <h2>Cartes de révision</h2>
+    <div class="fiche-intro">Clique sur la carte pour la retourner, puis dis si tu savais. Raccourcis : <strong>espace</strong> pour retourner, <strong>←</strong> <strong>→</strong> pour naviguer.</div>
+  </div>
+  <div class="qz-bar" id="qz-filters">
+    <span><button data-f="all" class="on">Tout</button> <button data-f="1">Séance 1</button> <button data-f="2">Séance 2</button></span>
+    <span><button id="qz-rev">À revoir seulement</button> <button id="qz-shuf">Mélanger</button> <button id="qz-reset">Réinitialiser</button></span>
+  </div>
+  <div class="qz-prog"><div id="qz-pb"></div></div>
+  <div class="qz-meta"><span id="qz-pos"></span><span id="qz-score"></span></div>
+  <div id="qz-zone"></div>
+  <div class="qz-act" id="qz-act">
+    <button id="qz-prev">← Précédente</button>
+    <button class="ko" id="qz-ko">À revoir</button>
+    <button class="ok" id="qz-ok">Je sais</button>
+    <button id="qz-next">Suivante →</button>
+  </div>
+  <div class="fiche-nav"><label for="r-s2">← Séance 2</label><label for="r-home">Accueil →</label></div>
+</div>
+</main></div>
+
+<script>
+(function(){
+var D=[
+[1,`Art. 1er C.`,`Que dit l’article 1er de la Constitution sur l’organisation de la France ?`,`La France est une République <b>indivisible</b> ; son organisation est <b>décentralisée</b>. C’est le texte de la <b>décentralisation</b> et de l’<b>indivisibilité</b>.`],
+[1,`Art. 72 al. 3 C.`,`Quel est le fondement constitutionnel de la libre administration ?`,`<b>Art. 72 al. 3 C.</b> : les collectivités « s’administrent librement par des conseils élus », dans les conditions prévues par la loi.`],
+[1,`Notions`,`Décentralisation ou libre administration : quelle différence ?`,`<b>Décentralisation</b> (art. 1er) = l’État confie des compétences à des autorités locales : façon d’organiser l’État.<br><b>Libre administration</b> (art. 72 al. 3) = les collectivités, personnes morales distinctes de l’État, s’administrent librement dans leurs compétences.`],
+[1,`Notions`,`Indépendance et autonomie : les collectivités ont-elles les deux ?`,`Elles ont une <b>indépendance</b>, pas une <b>autonomie</b> : elles agissent librement, mais seulement dans les compétences que la loi leur donne.`],
+[1,`Libre administration`,`Quels sont les trois éléments protégés par la libre administration ?`,`1. Les <b>organes élus</b> (conseils élus)<br>2. Des <b>compétences effectives</b><br>3. Des <b>ressources</b> pour les exercer`],
+[1,`Libre administration`,`Jusqu’où le législateur peut-il encadrer la libre administration ?`,`Il peut encadrer les trois éléments (organes, compétences, ressources), à condition de ne pas les <b>vider de leur substance</b>.`],
+[1,`Art. 72 al. 6 C.`,`Qui contrôle les collectivités, et quel type de contrôle ?`,`Le <b>préfet</b> (art. 72 al. 6 C.) : un contrôle de <b>légalité</b> (l’acte est-il légal, notamment proportionné ?), pas d’opportunité.`],
+[1,`Déféré préfectoral`,`Qu’est-ce que le déféré préfectoral et quels textes le prévoient ?`,`Le préfet qui juge un acte illégal saisit le <b>juge administratif</b>. Il vise tous les actes des collectivités.<br><b>Commune</b> : art. L. 2131-6 CGCT · <b>Département</b> : art. L. 3132-1 CGCT.`],
+[1,`Compétences`,`Qui bénéficie de la clause générale de compétence, et sur quel texte ?`,`Seulement les <b>communes</b> : toutes les affaires d’intérêt communal, sans texte spécial, sous réserve des compétences exclusives. <b>Art. L. 2121-29 CGCT</b>.`],
+[1,`Compétences`,`Départements et régions ont-ils la clause générale ?`,`Non : ils sont <b>spécialisés</b> depuis la <b>loi NOTRe</b>. Ils n’interviennent que dans les compétences que la loi leur confie.`],
+[1,`Art. 72 al. 2 C.`,`Que dit le principe de subsidiarité, et que ne permet-il pas ?`,`Les décisions sont prises à l’échelon où leur mise en œuvre est <b>la plus appropriée</b>.<br><b>Piège</b> : il ne confère <b>aucune compétence nouvelle</b> de plein droit et ne permet pas de modifier la répartition légale des compétences.`],
+[1,`Chef de file`,`Qu’est-ce que le chef de file et quels textes le fondent ?`,`Quand plusieurs collectivités interviennent, l’une organise l’<b>action commune</b>. <b>Art. L. 1111-9 CGCT</b> ; art. 72 al. 5 C. (la loi peut l’organiser).<br>Il <b>coordonne</b>, il ne commande pas.`],
+[1,`Tutelle`,`Une collectivité peut-elle exercer une tutelle sur une autre ? Quel critère de distinction ?`,`Non : interdit par l’<b>art. 72 al. 5 C.</b><br>Critère : coordonner est permis ; <b>bloquer</b> la décision d’une autre collectivité = tutelle.`],
+[1,`Cas pratique`,`Un département impose son visa sur l’aide sociale facultative des communes. Légal ?`,`Non. Art. 72 al. 5 C. (pas de tutelle) + L. 1111-9 CGCT (le chef de file coordonne). Le visa conditionne le versement des aides : c’est un <b>pouvoir de blocage</b> = tutelle. Le département doit y renoncer.`],
+[1,`Cas pratique`,`Une commune invoque la subsidiarité pour récupérer les missions sociales du département. Peut-elle ?`,`Non. Art. 72 al. 2 C. : la subsidiarité ne confère pas de compétence nouvelle et ne modifie pas la répartition légale des compétences. Chacun dans son couloir.`],
+[1,`Art. 72-2 C.`,`Que garantit l’autonomie financière (art. 72-2 al. 1 à 3) ?`,`La <b>libre disposition des ressources</b> dans les conditions fixées par la loi, et une <b>part déterminante de ressources propres</b> par catégorie de collectivités. Elle protège aussi les dotations de l’État.`],
+[1,`Autonomie fiscale`,`Les collectivités ont-elles une autonomie fiscale ? Sur quels textes ?`,`Non. <b>Art. 34 C.</b> : le Parlement détermine les impôts et leur assiette (les collectivités peuvent seulement moduler). <b>Art. 6 DDHC</b> : égalité devant la loi, impôts les mêmes pour tous.`],
+[1,`Art. 72-2 C.`,`La loi doit-elle laisser aux collectivités le pouvoir de fixer taux ou assiette d’un impôt ?`,`Non : l’art. 72-2 le <b>permet</b> mais ne l’<b>impose</b> pas. Exemple : les taxes foncières varient selon les communes parce qu’elles modulent leur taux dans les limites légales.`],
+[1,`Cas pratique`,`Une loi remplace une taxe régionale (taux fixé par les régions) par une fraction de TVA, à montant initial équivalent. Inconstitutionnel ?`,`Non. Pas d’autonomie fiscale (art. 34 C.), l’art. 72-2 n’impose pas un pouvoir de taux, et le montant est compensé. L’argument « toute suppression d’un pouvoir de taux est inconstitutionnelle » est <b>faux</b>.`],
+[1,`Art. 72 al. 3 C.`,`Les collectivités ont-elles un pouvoir normatif ?`,`Un pouvoir <b>réglementaire</b> dans leur domaine de compétence, soumis à la loi. <b>Pas de pouvoir législatif</b> général.`],
+[1,`Art. 72 al. 4 C.`,`Quelles sont les 4 conditions de l’expérimentation ?`,`1. Prévue par la <b>loi ou le règlement</b><br>2. <b>Objet</b> et <b>durée</b> limités (temporaire)<br>3. Dans le cadre d’une <b>loi organique</b><br>4. Hors <b>conditions essentielles d’exercice d’une liberté publique</b> ou d’un droit constitutionnellement garanti`],
+[1,`Indivisibilité`,`Quelles sont les deux faces de l’indivisibilité (art. 1er) ?`,`1. L’<b>intégrité du territoire</b><br>2. L’<b>unicité du peuple français</b>`],
+[1,`Art. 53 C.`,`Peut-on céder une partie du territoire ou s’en détacher ? À quelles conditions ?`,`Seulement par un <b>référendum d’autodétermination</b> (art. 53 C.) : <b>consentement des populations intéressées</b> + traité <b>approuvé par le Parlement</b>.<br>En revanche, organiser l’<b>autonomie</b> d’un territoire est possible.`],
+[1,`Corse 1982`,`Le statut particulier de la Corse (1982) viole-t-il l’indivisibilité ?`,`Non, selon le Conseil constitutionnel : les spécificités de l’île (<b>insulaire et montagneuse</b>) justifient une collectivité à statut particulier.`],
+[1,`Corse 1991`,`Décision du 9 mai 1991 : que juge le Conseil constitutionnel ?`,`Il <b>censure</b> la mention du « peuple corse ». L’indivisibilité comprend l’<b>unicité du peuple français</b>, de valeur constitutionnelle : la Constitution ne connaît qu’un seul peuple.<br>Statut particulier : oui. Peuple distinct : non.`],
+[1,`Corse 2025`,`Que prévoit le projet de 2025 sur la Corse, et où est le problème ?`,`Il évoque une « <b>communauté corse</b> » (problème au regard de l’unicité du peuple) et reconnaît une autonomie relative, notamment <b>normative</b>, encadrée par une <b>non-régression</b> : pas de garanties inférieures à celles des lois françaises.`],
+[2,`Vue d’ensemble`,`Référendum local ou consultation : quelle différence ?`,`<b>Référendum</b> = <b>décider</b> (adopter un acte décisoire).<br><b>Consultation</b> = <b>donner un avis</b> (jamais contraignant).`],
+[2,`Textes`,`Quels sont les fondements du référendum local et de la consultation ?`,`<b>Référendum</b> : art. 72-1 al. 2 C. ; art. LO 1112-1 et s. CGCT.<br><b>Consultation</b> : art. L. 1112-15 CGCT.`],
+[2,`Référendum`,`Qui prend l’initiative d’un référendum local ?`,`L’<b>assemblée délibérante</b> ou l’<b>exécutif</b> de la collectivité.`],
+[2,`Référendum`,`Sur quoi porte un référendum local ?`,`Sur un <b>projet de délibération</b> (acte décisoire) <b>arrêté avant</b> le scrutin. Pas une simple question, pas de décision individuelle.`],
+[2,`Référendum`,`Qui vote au référendum local ? Quel texte pour les citoyens européens ?`,`Les électeurs de la collectivité concernée ; citoyens européens : <b>art. 88-3 C.</b>`],
+[2,`Art. LO 1112-7`,`Quelles conditions pour qu’un projet soit adopté par référendum ?`,`Deux conditions <b>cumulatives</b> :<br>1. Participation d’au moins la <b>moitié des inscrits</b><br>2. <b>Plus de la moitié des suffrages exprimés</b> pour le projet<br><b>Piège</b> : un « oui » majoritaire ne suffit pas si moins de la moitié des inscrits a voté.`],
+[2,`Art. LO 1112-6`,`Quelles sont les interdictions de calendrier du référendum local ?`,`Pas de référendum : dans les <b>6 mois</b> avant l’élection de l’assemblée délibérante (neutralité) · pendant la <b>campagne</b> · pendant les jours de <b>scrutin</b>.<br>Pas de nouveau référendum de <b>même objet dans l’année</b>.`],
+[2,`Consultation`,`Quel est l’objet d’une consultation des électeurs (art. L. 1112-15) ?`,`Recueillir un <b>avis</b> sur une affaire relevant de la <b>compétence</b> de la collectivité.`],
+[2,`Consultation`,`Une consultation peut-elle viser seulement une partie de la commune ?`,`Oui : les électeurs d’un <b>quartier</b> ou d’un périmètre identifié.`],
+[2,`Consultation`,`Quelle est la valeur du résultat d’une consultation ?`,`Un simple avis, jamais contraignant : la <b>décision finale revient à l’autorité compétente</b>.`],
+[2,`Piège`,`Peut-on utiliser le résultat d’une consultation pour faire annuler une délibération contraire ?`,`Non : la consultation ne produit qu’un avis, qui n’est pas un acte décisoire.`],
+[2,`Méthode`,`Cas pratique sur référendum / consultation : les 5 questions à se poser ?`,`1. Décision ou avis ?<br>2. Qui l’organise (assemblée ou exécutif) ?<br>3. Sur quoi (projet arrêté / affaire de compétence) ?<br>4. Interdiction applicable (6 mois, campagne, scrutin, même objet dans l’année) ?<br>5. Quelle valeur du résultat (½ inscrits + > ½ exprimés / simple avis) ?`]
+];
+var st={f:'all',rev:false,i:0,flip:false,known:{},order:null};
+var $=function(id){return document.getElementById(id)};
+function deck(){
+  var a=D.map(function(c,k){return{k:k,s:c[0],t:c[1],q:c[2],a:c[3]}});
+  if(st.order)a=st.order.map(function(k){return a[k]});
+  return a.filter(function(c){return(st.f==='all'||String(c.s)===st.f)&&(!st.rev||!st.known[c.k])});
+}
+function render(){
+  var d=deck(),n=d.length,known=0;
+  D.forEach(function(c,k){if(st.known[k])known++});
+  $('qz-score').textContent=known+' / '+D.length+' sues';
+  $('qz-pb').style.width=(known/D.length*100)+'%';
+  if(!n){$('qz-zone').innerHTML='<div class="qz-end">Plus aucune carte dans cette sélection. Bravo, ou change de filtre.</div>';$('qz-pos').textContent='';$('qz-act').style.display='none';return}
+  $('qz-act').style.display='';
+  if(st.i>=n)st.i=0;
+  var c=d[st.i];
+  $('qz-pos').textContent='Carte '+(st.i+1)+' / '+n;
+  $('qz-zone').innerHTML='<div class="qz-card'+(st.flip?' back':'')+'" id="qz-card"><div class="tag">S'+c.s+' · '+c.t+(st.flip?' · Réponse':'')+'</div><div class="txt">'+(st.flip?c.a:c.q)+'</div><div class="hint">'+(st.flip?'Clique pour revenir à la question':'Clique pour voir la réponse')+'</div></div>';
+  $('qz-card').onclick=function(){st.flip=!st.flip;render()};
+}
+function go(dx){var n=deck().length;if(!n)return;st.i=(st.i+dx+n)%n;st.flip=false;render()}
+function mark(v){var d=deck();if(!d.length)return;var c=d[st.i];if(v)st.known[c.k]=1;else delete st.known[c.k];
+  if(st.rev&&v){st.flip=false;render()}else go(1)}
+$('qz-next').onclick=function(){go(1)};
+$('qz-prev').onclick=function(){go(-1)};
+$('qz-ok').onclick=function(){mark(true)};
+$('qz-ko').onclick=function(){mark(false)};
+$('qz-rev').onclick=function(){st.rev=!st.rev;this.classList.toggle('on',st.rev);st.i=0;st.flip=false;render()};
+$('qz-shuf').onclick=function(){var o=D.map(function(_,k){return k});for(var j=o.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));var t=o[j];o[j]=o[r];o[r]=t}st.order=o;st.i=0;st.flip=false;render()};
+$('qz-reset').onclick=function(){st.known={};st.order=null;st.i=0;st.flip=false;render()};
+Array.prototype.forEach.call(document.querySelectorAll('#qz-filters [data-f]'),function(b){b.onclick=function(){
+  st.f=b.getAttribute('data-f');Array.prototype.forEach.call(document.querySelectorAll('#qz-filters [data-f]'),function(x){x.classList.toggle('on',x===b)});st.i=0;st.flip=false;render()}});
+document.addEventListener('keydown',function(e){
+  if(!$('r-quiz').checked)return;
+  if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+  else if(e.key===' '){e.preventDefault();st.flip=!st.flip;render()}});
+render();
+})();
+</script>
 
 <footer>
   <p>Droit des <span>Collectivités Territoriales</span> — Révisions de TD · M1 DPU-EPDA · 2026-2027</p>
