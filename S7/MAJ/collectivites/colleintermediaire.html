@@ -214,6 +214,12 @@ footer span{color:#B22222}
 .qz-act .ko{background:#c26a00;border-color:#c26a00;color:#fff}
 .qz-end{text-align:center;padding:2.5rem 1rem;border:1.5px solid var(--rb);font-size:1.05rem}
 @media(max-width:480px){.qz-card{padding:1.3rem 1.1rem}}
+
+#r-art:checked~.wrap #home-content{display:none}
+#r-art:checked~.wrap #page-art{display:block}
+#r-art:checked~.wrap .nav-art{color:#fff!important;background:rgba(255,255,255,.15)!important;border-bottom-color:#fff!important}
+.ar-card .ref{font-size:1.7rem;font-weight:700;color:var(--r);text-align:center}
+.ar-card .code{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g);text-align:center;margin-top:.4rem}
 </style>
 </head>
 <body>
@@ -223,6 +229,7 @@ footer span{color:#B22222}
 <input type="radio" name="page" class="nav-radio" id="r-s3">
 <input type="radio" name="page" class="nav-radio" id="r-s4">
 <input type="radio" name="page" class="nav-radio" id="r-quiz">
+<input type="radio" name="page" class="nav-radio" id="r-art">
 
 <div class="wrap">
 <header>
@@ -239,6 +246,7 @@ footer span{color:#B22222}
     <li><label class="nav-s3" for="r-s3">Séance 3</label></li>
     <li><label class="nav-s4" for="r-s4">Séance 4</label></li>
     <li><label class="nav-quiz" for="r-quiz">Quizlet</label></li>
+    <li><label class="nav-art" for="r-art">Articles</label></li>
   </ul>
 </nav>
 <div id="home-content">
@@ -273,6 +281,11 @@ footer span{color:#B22222}
       <div class="card-num">Réviser</div>
       <h3>Quizlet : cartes de révision</h3>
       <p>Tous les articles et notions des séances 1 à 4 en cartes à retourner · suivi de ce que tu sais</p>
+    </label>
+    <label class="card-plan" for="r-art">
+      <div class="card-num">Réviser</div>
+      <h3>Articles : flashcards</h3>
+      <p>45 articles des séances 1 à 4 · le numéro au recto, le contenu au verso</p>
     </label>
   </div>
   <div class="f-comp" style="margin-top:2rem"><strong>Comment lire les encadrés</strong>Rouge = notion clé · orange = piège · gris = cas pratique · tableau noir et rouge = raisonnement en syllogisme (majeure, mineure, conclusion).</div>
@@ -893,10 +906,31 @@ footer span{color:#B22222}
     <button class="ok" id="qz-ok">Je sais</button>
     <button id="qz-next">Suivante →</button>
   </div>
-  <div class="fiche-nav"><label for="r-s4">← Séance 4</label><label for="r-home">Accueil →</label></div>
+  <div class="fiche-nav"><label for="r-s4">← Séance 4</label><label for="r-art">Articles →</label></div>
 </div>
 </main></div>
 
+<div class="page-content" id="page-art"><main>
+<div class="qz">
+  <div class="fiche-header">
+    <div class="fiche-meta">Flashcards</div>
+    <h2>Les articles</h2>
+    <div class="fiche-intro">Au recto, la référence de l'article ; au verso, ce qu'il prévoit. Clique sur la carte pour la retourner. Raccourcis : <strong>espace</strong> pour retourner, <strong>←</strong> <strong>→</strong> pour naviguer.</div>
+  </div>
+  <div class="qz-bar" id="ar-filters">
+    <span><button data-f="all" class="on">Tout</button> <button data-f="1">Séance 1</button> <button data-f="2">Séance 2</button> <button data-f="3">Séance 3</button> <button data-f="4">Séance 4</button></span>
+    <span><button id="ar-inv">Recto : contenu</button> <button id="ar-shuf">Mélanger</button> <button id="ar-order">Ordre</button></span>
+  </div>
+  <div class="qz-prog"><div id="ar-pb"></div></div>
+  <div class="qz-meta"><span id="ar-pos"></span><span></span></div>
+  <div id="ar-zone"></div>
+  <div class="qz-act">
+    <button id="ar-prev">← Précédente</button>
+    <button id="ar-next">Suivante →</button>
+  </div>
+  <div class="fiche-nav"><label for="r-quiz">← Quizlet</label><label for="r-home">Accueil →</label></div>
+</div>
+</main></div>
 <script>
 (function(){
 var D=[
@@ -1020,6 +1054,73 @@ document.addEventListener('keydown',function(e){
   if(!$('r-quiz').checked)return;
   if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
   else if(e.key===' '){e.preventDefault();st.flip=!st.flip;render()}});
+render();
+})();
+</script>
+<script>
+(function(){
+var AR=[[1,"Constitution","Art. 1er C.","La République est <b>indivisible</b> et son organisation est <b>décentralisée</b>.<br>Fonde la décentralisation et l’indivisibilité (intégrité du territoire + unicité du peuple)."],
+[1,"Constitution","Art. 34 C.","Le <b>Parlement</b> détermine les impôts et leur assiette ; les collectivités peuvent seulement moduler dans les limites qu’il fixe.<br>→ Pas d’<b>autonomie fiscale</b>."],
+[1,"Constitution","Art. 53 C.","Aucune cession ou adjonction de territoire sans le <b>consentement des populations intéressées</b> ; le traité doit être <b>approuvé par le Parlement</b>."],
+[1,"Constitution","Art. 72 al. 2 C.","<b>Subsidiarité</b> : les décisions sont prises à l’échelon où leur mise en œuvre est la plus appropriée.<br>Ne confère <b>aucune compétence nouvelle</b>."],
+[1,"Constitution","Art. 72 al. 3 C.","Les collectivités <b>s’administrent librement par des conseils élus</b> et disposent d’un <b>pouvoir réglementaire</b> pour l’exercice de leurs compétences.<br>Libre administration ; pas de pouvoir législatif."],
+[1,"Constitution","Art. 72 al. 4 C.","<b>Expérimentation</b> : dérogation prévue par la loi ou le règlement, pour un objet et une durée limités, dans le cadre d’une loi organique, hors conditions essentielles d’exercice d’une liberté publique."],
+[1,"Constitution","Art. 72 al. 5 C.","<b>Aucune tutelle</b> d’une collectivité sur une autre ; la loi peut autoriser l’une d’elles à organiser l’<b>action commune</b> (chef de file)."],
+[1,"Constitution","Art. 72 al. 6 C.","Le <b>préfet</b> est chargé du contrôle administratif des collectivités : contrôle de <b>légalité</b>."],
+[1,"Constitution","Art. 72-2 al. 1 à 3 C.","<b>Autonomie financière</b> : libre disposition des ressources dans les conditions fixées par la loi ; la loi peut autoriser à fixer taux ou assiette (sans l’imposer) ; <b>part déterminante de ressources propres</b>."],
+[1,"DDHC","Art. 6 DDHC","<b>Égalité devant la loi</b> : les impôts doivent être les mêmes pour tous.<br>→ Second fondement de l’absence d’autonomie fiscale."],
+[1,"CGCT","Art. L. 2131-6 CGCT","<b>Déféré préfectoral</b> contre les actes des <b>communes</b> : le préfet saisit le juge administratif."],
+[1,"CGCT","Art. L. 3132-1 CGCT","<b>Déféré préfectoral</b> contre les actes des <b>départements</b>."],
+[1,"CGCT","Art. L. 1111-9 CGCT","<b>Chef de file</b> : une collectivité organise l’action commune quand une compétence exige plusieurs collectivités. Elle coordonne, sans décider pour les autres."],
+[1,"CGCT","Art. L. 2121-29 CGCT","Le conseil municipal règle par ses délibérations les <b>affaires de la commune</b>.<br>— <b>Clause générale de compétence</b> des communes<br>— Compétence du conseil subordonnée à un <b>intérêt public local</b><br>— Fondement du <b>vœu</b>"],
+[2,"Constitution","Art. 72-1 al. 1 C.","<b>Pétition</b> : les électeurs peuvent demander l’inscription à l’ordre du jour d’une question relevant de la compétence de l’assemblée."],
+[2,"Constitution","Art. 72-1 al. 2 C.","<b>Référendum local</b> : les projets de délibération ou d’acte relevant de la compétence d’une collectivité peuvent être soumis à la décision de ses électeurs."],
+[2,"Constitution","Art. 88-3 C.","Droit de vote et d’éligibilité des <b>citoyens de l’Union</b> aux élections municipales."],
+[2,"CGCT","Art. LO 1112-1 CGCT","<b>Référendum local</b> : soumission d’un <b>projet de délibération</b> de la collectivité à ses électeurs. Réservé aux compétences locales ; pas de décision individuelle."],
+[2,"CGCT","Art. LO 1112-6 CGCT","<b>Calendrier du référendum</b> : pas dans les <b>6 mois</b> avant l’élection de l’assemblée, ni pendant la campagne ou les jours de scrutin ; pas de nouveau référendum de même objet dans l’<b>année</b>."],
+[2,"CGCT","Art. LO 1112-7 CGCT","<b>Adoption</b> du projet : participation d’au moins la <b>moitié des inscrits</b> ET <b>plus de la moitié des suffrages exprimés</b>."],
+[2,"CGCT","Art. L. 1112-15 CGCT","<b>Consultation des électeurs</b> sur une affaire de la compétence de la collectivité, éventuellement d’une partie du territoire. Simple <b>avis</b>."],
+[2,"CGCT","Art. L. 1112-16 CGCT","<b>Pétition</b> pour une consultation : <b>1/10</b> des électeurs (commune), <b>1/20</b> (autres) ; une demande par électeur et par trimestre. L’assemblée reste libre."],
+[2,"CRPA","Art. L. 131-1 CRPA","<b>Consultation ouverte</b> : l’administration associe le public (au-delà des électeurs) à la conception d’une réforme ou d’un acte. Préparatoire, ne lie pas."],
+[2,"CGCT","Art. L. 2122-18 CGCT","Le maire peut <b>déléguer</b> une partie de ses fonctions à des adjoints ou conseillers."],
+[2,"CGCT","Art. L. 2122-21 CGCT","Le maire <b>exécute</b> les délibérations du conseil, sous son contrôle."],
+[2,"CGCT","Art. L. 2122-22 CGCT","Le conseil peut <b>déléguer</b> au maire, pour la durée du mandat, des matières énumérées. Le maire rend compte à chaque séance."],
+[3,"Code pénal","Art. 432-12 C. pén.","<b>Prise illégale d’intérêt</b> : privilégier son propre intérêt dans une opération que l’on gère ou surveille.<br>Exonération : <b>motif impérieux d’intérêt général</b> (nécessité + absence d’alternative). Communes &lt; 3 500 hab. : transferts autorisés jusqu’à 16 000 €."],
+[3,"CCP","Art. L. 3 CCP","Principes de la <b>commande publique</b> : transparence des procédures d’attribution. Leur violation consciente au profit d’un tiers = <b>favoritisme</b>."],
+[3,"CSI","Art. L. 211-10 CSI","<b>Responsabilité sans faute</b> du fait des <b>attroupements</b> : dommage résultant d’une infraction pénale commise par un rassemblement (déclaré ou spontané)."],
+[4,"CGCT","Art. L. 2251-1 CGCT","La commune peut intervenir en matière <b>économique et sociale</b>, sous réserve de la liberté du commerce et de l’industrie et de l’égalité."],
+[4,"CGCT","Art. L. 2251-2 CGCT","Fonde la légalité des <b>aides communales aux entreprises</b>."],
+[4,"CGCT","Art. L. 1511-2 CGCT","Régime des <b>aides aux entreprises</b> (compétence de principe de la région)."],
+[4,"CGCT","Art. L. 1511-3 CGCT","Aides communales à l’<b>investissement immobilier</b> des entreprises et à la <b>location de terrains ou d’immeubles</b> (rabais de loyer compris), dans le respect du <b>schéma régional</b>."],
+[4,"CGCT","Art. R. 1511-4-3 CGCT","Les aides à l’immobilier et à la location respectent les <b>art. 107 et 108 TFUE</b> : le droit des aides d’État s’applique."],
+[4,"TFUE","Art. 107-108 TFUE","<b>Aides d’État</b> : ressources d’État, avantage sélectif, effet sur les échanges, atteinte à la concurrence ; sauf exemption (de minimis, PME)."],
+[4,"CGPPP","Art. L. 2125-1 CGPPP","Toute occupation du <b>domaine public</b> donne lieu à <b>redevance</b> : pas de gratuité (exceptions limitées : L. 2125-1-1 et L. 2125-1-2)."],
+[4,"CGPPP","Art. L. 2221-1 CGPPP","Les personnes publiques <b>gèrent librement leur domaine privé</b>."],
+[4,"CGPPP","Art. L. 2122-1-1 CGPPP","<b>Sélection préalable</b> impartiale et transparente, avec publicité, avant d’attribuer un titre d’occupation permettant une exploitation économique."],
+[4,"CGCT","Art. L. 1311-2 CGCT","<b>Bail emphytéotique administratif</b> (BEA), possible y compris sur le domaine privé."],
+[4,"CGCT","Art. L. 1311-5 CGCT","<b>Autorisation d’occupation temporaire constitutive de droits réels</b> (AOT)."],
+[4,"CGCT","Art. L. 2224-37 CGCT","En cas d’offre <b>inexistante, insuffisante ou inadéquate</b>, les communes peuvent créer, entretenir et exploiter des <b>bornes de recharge</b> pour véhicules électriques ou hybrides."],
+[4,"CGCT","Art. L. 2253-1 CGCT","Pas de participation d’une commune au capital d’une <b>société commerciale</b> (sauf décret en Conseil d’État, services communaux ou intérêt général). Al. 2 : dérogation pour les <b>énergies renouvelables</b>."],
+[4,"CGCT","Art. L. 1521-1 CGCT","<b>Société d’économie mixte</b> locale : partenaires publics et privés."],
+[4,"CGCT","Art. L. 1531-1 CGCT","<b>Société publique locale</b> : capital détenu exclusivement par des collectivités et leurs groupements (au moins deux actionnaires)."],
+[4,"Mutualité","Art. L. 111-1 C. mutualité","<b>Mutuelle</b> : personne morale de droit privé <b>à but non lucratif</b>, prévoyance, solidarité, entraide ; égalité de traitement entre adhérents."]];
+var st={f:'all',i:0,flip:false,inv:false,order:null};
+var $=function(id){return document.getElementById(id)};
+function deck(){var a=AR.map(function(c,k){return{k:k,s:c[0],g:c[1],r:c[2],t:c[3]}});if(st.order)a=st.order.map(function(k){return a[k]});return a.filter(function(c){return st.f==='all'||String(c.s)===st.f})}
+function front(c){return '<div class="ref">'+c.r+'</div><div class="code">'+c.g+'</div>'}
+function back(c){return c.t}
+function render(){var d=deck(),n=d.length;if(st.i>=n)st.i=0;var c=d[st.i];
+ $('ar-pos').textContent='Carte '+(st.i+1)+' / '+n;$('ar-pb').style.width=((st.i+1)/n*100)+'%';
+ var showFront=(st.flip===st.inv);
+ $('ar-zone').innerHTML='<div class="qz-card ar-card'+(st.flip?' back':'')+'" id="ar-card"><div class="tag">S'+c.s+(st.flip?' · Verso':' · Recto')+'</div><div class="txt">'+(showFront?front(c):back(c))+'</div><div class="hint">'+(st.flip?'Clique pour revenir au recto':'Clique pour retourner')+'</div></div>';
+ $('ar-card').onclick=function(){st.flip=!st.flip;render()}}
+function go(dx){var n=deck().length;st.i=(st.i+dx+n)%n;st.flip=false;render()}
+$('ar-next').onclick=function(){go(1)};$('ar-prev').onclick=function(){go(-1)};
+$('ar-inv').onclick=function(){st.inv=!st.inv;this.classList.toggle('on',st.inv);st.flip=false;render()};
+$('ar-shuf').onclick=function(){var o=AR.map(function(_,k){return k});for(var j=o.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));var t=o[j];o[j]=o[r];o[r]=t}st.order=o;st.i=0;st.flip=false;render()};
+$('ar-order').onclick=function(){st.order=null;st.i=0;st.flip=false;render()};
+Array.prototype.forEach.call(document.querySelectorAll('#ar-filters [data-f]'),function(b){b.onclick=function(){st.f=b.getAttribute('data-f');Array.prototype.forEach.call(document.querySelectorAll('#ar-filters [data-f]'),function(x){x.classList.toggle('on',x===b)});st.i=0;st.flip=false;render()}});
+document.addEventListener('keydown',function(e){if(!$('r-art').checked)return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '){e.preventDefault();st.flip=!st.flip;render()}});
 render();
 })();
 </script>
