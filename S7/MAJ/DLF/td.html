@@ -1,1 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protection des droits et libertés fondamentaux — Travaux dirigés</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
+:root{
+  --r:#8B0000;--rv:#B22222;--rp:#fdf0f0;--rb:#e8c8c8;
+  --n:#1a1a1a;--gf:#2d2d2d;--g:#555;--gc:#f6f8fb;--b:#fefefe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--b);color:var(--n);font-size:17px;line-height:1.75}
+header{background:var(--n);color:#fff;padding:1.8rem 2rem 1.4rem;border-bottom:4px solid var(--r);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header h1{font-size:clamp(1.3rem,4vw,2rem);font-weight:600}
+header h1 span{color:#B22222}
+header small{color:#aaa;font-size:.82rem;letter-spacing:.06em;display:block;margin-top:.2rem}
+nav{background:var(--r);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav ul{list-style:none;display:flex;flex-wrap:nowrap;min-width:max-content}
+.nav-radio{display:none}
+nav label{display:block;padding:.65rem .85rem;color:rgba(255,255,255,.82);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+.page-content{display:none}
+.f-seq{display:flex;flex-direction:column;gap:.6rem;margin:.8rem 0 1rem}
+.f-seq-item{display:flex;gap:.8rem;align-items:flex-start;background:var(--gc);padding:.7rem .9rem;border-left:3px solid var(--r);font-size:.91rem;color:var(--gf);line-height:1.65}
+.f-seq-num{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:var(--r);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.82rem;margin-top:.1rem}
+.f-seq-item>div:last-child{flex:1;min-width:0}
+.f-seq-item strong{color:var(--r)}
+ol.f-list{counter-reset:li}
+ol.f-list>li{counter-increment:li}
+ol.f-list>li::before{content:counter(li) '.';font-weight:700}
+.exam-box{border:1.5px solid var(--rb);background:var(--b);padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem;color:var(--gf)}
+.exam-box strong.t{display:block;color:var(--r);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.4rem}
+.exam-box ul{list-style:none;padding:0}
+.exam-box li{padding:.12rem 0 .12rem 1rem;position:relative}
+.exam-box li::before{content:'—';position:absolute;left:0;color:var(--r)}
 
+
+
+
+
+
+
+
+
+.part-title{font-size:1.3rem;font-weight:700;color:var(--r);margin:3rem 0 1.2rem;padding-bottom:.4rem;border-bottom:2px solid var(--r)}
+.part-title:first-of-type{margin-top:1rem}
+
+#home{padding:2.5rem 2.5rem 4rem}
+.home-intro{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--rb)}
+.home-intro h2{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:700;margin-bottom:.4rem}
+.home-intro p{color:var(--g);font-size:.95rem;max-width:620px;margin:0 auto}
+.home-section-title{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin:2rem 0 .9rem;padding-bottom:.3rem;border-bottom:1px solid var(--rb)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+label.card{display:block;background:var(--b);border:1.5px solid var(--rb);border-top:4px solid var(--r);padding:1.2rem 1.1rem 1rem;cursor:pointer;color:inherit;transition:box-shadow .15s}
+label.card:hover{box-shadow:0 4px 18px rgba(139,0,0,.13)}
+label.card .card-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.3rem}
+label.card h3{font-size:.95rem;font-weight:700;color:var(--r);margin-bottom:.2rem;line-height:1.35}
+label.card p{font-size:.8rem;color:var(--g);line-height:1.4}
+label.card-plan{display:block;background:var(--n);border-top:4px solid var(--r);padding:1.2rem 1.1rem 1rem;cursor:pointer;color:#fff;transition:opacity .15s}
+label.card-plan:hover{opacity:.9}
+label.card-plan .card-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:.3rem}
+label.card-plan h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+label.card-plan p{font-size:.8rem;color:#aaa;line-height:1.4}
+
+main{max-width:100%;margin:0 auto;padding:2.2rem 2.5rem 5rem}
+label.btn-home{display:inline-block;background:transparent;border:1.5px solid rgba(139,0,0,.3);color:var(--rv);padding:.4rem 1rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+
+.mindmap-container{width:100%;overflow-x:auto;padding:1.5rem 0}
+.mindmap-scroll{min-width:900px}
+.root-node{display:flex;align-items:center;justify-content:center;margin-bottom:2rem}
+.root-node .node-box{background:var(--n);color:#fff;padding:.9rem 2rem;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-align:center;border-bottom:3px solid var(--r)}
+.root-node .node-box small{display:block;color:#aaa;font-size:.72rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
+.single-col{display:flex;flex-direction:column;gap:1.5rem;align-items:stretch}
+.partie-block{border:2px solid var(--r);background:#fff}
+.partie-header{background:var(--r);color:#fff;padding:.6rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.partie-body{padding:.8rem;display:flex;flex-direction:column;gap:.7rem}
+.chap-block{border:1px solid var(--rb);background:#fff}
+.chap-header{background:var(--gc);border-bottom:1px solid var(--rb);padding:.35rem .7rem;font-size:.73rem;font-weight:700;color:var(--r);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;list-style:none}
+.chap-header::-webkit-details-marker{display:none}
+.chap-toggle::after{content:'▸';color:var(--r);font-size:.8rem}
+details[open] .chap-toggle::after{content:'▾'}
+.chap-body{padding:.55rem .7rem;display:flex;flex-direction:column;gap:.3rem}
+.section-item{padding:.28rem .5rem .28rem .85rem;border-left:2px solid var(--rb);font-size:.82rem;color:var(--gf);display:flex;flex-direction:column;gap:.18rem}
+.section-label{font-weight:700;color:var(--rv);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.section-name{font-size:.84rem;color:var(--gf);font-weight:600}
+.para-list{margin-top:.22rem;padding-left:.7rem;display:flex;flex-direction:column;gap:.12rem}
+.para-item{font-size:.78rem;color:var(--g);position:relative;padding-left:.9rem;line-height:1.4}
+.para-item::before{content:'§';position:absolute;left:0;color:var(--r);font-weight:700;font-size:.7rem}
+.plan-fiche-link{display:inline-block;margin-top:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--r);padding:.18rem .55rem;cursor:pointer;border:none;font-family:inherit}
+
+/* FICHES */
+.fiche-page{max-width:840px;margin:0 auto}
+.fiche-header{margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid var(--r)}
+.fiche-meta{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:.35rem}
+.fiche-header h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;color:var(--n)}
+.fiche-intro{margin-top:.9rem;font-size:.93rem;color:var(--g);line-height:1.65;font-style:italic;padding:.7rem 1rem;background:var(--gc);border-left:3px solid var(--rb)}
+
+.f-bloc{margin-bottom:2.4rem}
+.f-bloc-title{font-size:1.05rem;font-weight:700;color:#fff;background:var(--n);padding:.5rem .9rem;margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
+.f-bloc-title .f-num{background:var(--r);padding:.1rem .5rem;font-size:.75rem;letter-spacing:.07em;white-space:nowrap}
+.f-sous{margin-bottom:1.5rem;padding-left:1.1rem;border-left:3px solid var(--r)}
+.f-sous-title{font-size:.98rem;font-weight:700;color:var(--r);margin-bottom:.6rem;padding-bottom:.25rem;border-bottom:1px dotted var(--rb)}
+.f-sous2{margin-bottom:1rem;padding-left:.9rem;border-left:2px solid var(--rb)}
+.f-sous2-title{font-size:.9rem;font-weight:700;color:var(--gf);margin-bottom:.4rem}
+.f-text{font-size:.92rem;color:var(--gf);line-height:1.75;margin-bottom:.55rem}
+.f-list{list-style:none;padding:0;margin:.3rem 0 .6rem .1rem}
+.f-list li{font-size:.91rem;color:var(--gf);line-height:1.65;padding:.15rem 0 .15rem 1.1rem;position:relative}
+.f-list li::before{content:'—';position:absolute;left:0;color:var(--r);font-weight:700}
+.f-list li strong{color:var(--r)}
+.f-alerte{background:#fffbf0;border-left:4px solid #c47900;padding:.75rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--gf)}
+.f-alerte strong:first-child{color:#9a5e00;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+.f-exemple{background:var(--gc);border-left:3px solid #888;padding:.7rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--g)}
+.f-exemple strong:first-child{color:var(--gf);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:.2rem}
+.f-comp{background:#f2f5fa;border-left:4px solid #4a6a8a;padding:.75rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--gf)}
+.f-comp strong:first-child{color:#2f4a66;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+.f-key{background:var(--rp);border:1.5px solid var(--rb);padding:.65rem 1rem;margin:.5rem 0 .9rem;font-size:.91rem;line-height:1.65;color:var(--gf);display:flex;align-items:baseline;gap:.6rem}
+.f-key::before{content:'→';color:var(--r);font-weight:700;flex-shrink:0;font-size:1rem}
+.f-table-wrap{overflow-x:auto;margin:.6rem 0 .9rem}
+.f-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.f-table thead tr{background:var(--n);color:#fff}
+.f-table thead th{padding:.5rem .8rem;text-align:left;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.f-table tbody tr:nth-child(even){background:var(--gc)}
+.f-table tbody td{padding:.45rem .8rem;border-bottom:1px solid var(--rb);vertical-align:top}
+.f-table tbody td:first-child{font-weight:700;color:var(--r)}
+.f-retenir{background:var(--rp);border-left:4px solid var(--r);padding:.9rem 1.1rem;margin-top:1.8rem;font-size:.91rem;line-height:1.7;color:var(--gf)}
+.f-retenir strong{color:var(--r);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+.f-retenir ul{list-style:none;padding:0;margin:.3rem 0}
+.f-retenir ul li{padding:.1rem 0 .1rem 1rem;position:relative;font-size:.9rem}
+.f-retenir ul li::before{content:'✓';position:absolute;left:0;color:var(--r);font-weight:700;font-size:.78rem}
+.fiche-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rb)}
+.fiche-nav label{color:var(--rv);cursor:pointer;font-size:.85rem}
+.f-vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.5rem 0 1rem}
+.f-vs-col{padding:.7rem .9rem;font-size:.86rem;border:1.5px solid var(--rb)}
+.f-vs-col-title{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--r);margin-bottom:.4rem}
+.f-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.f-step{background:var(--r);color:#fff;padding:.3rem .7rem;font-size:.8rem;font-weight:600}
+.f-quote{border-left:3px solid var(--r);padding:.5rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;font-style:italic;color:var(--g);background:var(--rp)}
+.f-quote cite{display:block;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-top:.3rem}
+.syl{margin:.4rem 0 1rem;border:1.5px solid var(--rb)}
+.syl div{padding:.5rem .9rem;font-size:.88rem;line-height:1.65;border-bottom:1px solid var(--rb)}
+.syl div:last-child{border-bottom:none}
+.syl b{display:inline-block;min-width:6.5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--r)}
+.syl .q{background:var(--n);color:#fff;font-weight:600}
+.syl .q b{color:#e8a0a0}
+.syl .c{background:var(--rp)}
+
+footer{background:var(--n);color:#777;text-align:center;padding:1.2rem;font-size:.78rem;letter-spacing:.05em;border-top:3px solid var(--r);margin-top:2rem}
+footer span{color:#B22222}
+
+@media(max-width:900px){
+  .mindmap-scroll{min-width:unset}
+  main{padding:1.4rem .9rem 4rem}
+  header{padding:1.2rem 1rem 1rem}
+  nav label{padding:.55rem .5rem;font-size:.68rem}
+  #home{padding:1.8rem 1rem 3rem}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .f-vs{grid-template-columns:1fr}
+}
+@media(max-width:480px){.cards-grid{grid-template-columns:1fr}}
+
+.f-seq-num.yr{flex:0 0 auto;width:auto;padding:0 .5rem;border-radius:3px}
+
+.qz{max-width:760px;margin:0 auto}
+.qz-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.qz-bar button,.qz-act button{font-family:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .9rem;border:1.5px solid var(--r);background:var(--b);color:var(--r);cursor:pointer}
+.qz-bar button.on,.qz-act button:hover{background:var(--r);color:#fff}
+.qz-prog{height:6px;background:var(--rb);margin-bottom:.4rem}
+.qz-prog div{height:100%;background:var(--r);width:0;transition:width .2s}
+.qz-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--g);margin-bottom:.8rem}
+.qz-card{min-height:260px;border:1.5px solid var(--rb);border-top:5px solid var(--r);background:var(--b);padding:1.8rem 1.6rem;cursor:pointer;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 18px rgba(139,0,0,.08);user-select:none}
+.qz-card .tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem}
+.qz-card .txt{font-size:1.12rem;line-height:1.6}
+.qz-card.back{background:var(--rp)}
+.qz-card.back .tag{color:var(--r)}
+.qz-card.back .txt{font-size:1rem}
+.qz-card .hint{margin-top:1.2rem;font-size:.72rem;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.qz-act{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.qz-act .ok{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.qz-act .ko{background:#c26a00;border-color:#c26a00;color:#fff}
+.qz-end{text-align:center;padding:2.5rem 1rem;border:1.5px solid var(--rb);font-size:1.05rem}
+@media(max-width:480px){.qz-card{padding:1.3rem 1.1rem}}
+
+.ar-card .ref{font-size:1.7rem;font-weight:700;color:var(--r);text-align:center}
+.ar-card .code{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g);text-align:center;margin-top:.4rem}
+
+.fiche-header{border-bottom:none;margin-bottom:.4rem;padding-bottom:0}
+.one{font-size:1.12rem;line-height:1.6;text-align:center;padding:1.1rem 1.3rem;margin:0 0 1.6rem;border-top:3px solid var(--r);border-bottom:3px solid var(--r);color:var(--n)}
+.one strong{color:var(--r)}
+.ess{background:var(--n);color:#eee;padding:1rem 1.3rem 1.1rem;margin-bottom:2rem}
+.ess-t{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#e8a0a0;font-weight:700;margin-bottom:.5rem}
+.ess ol{list-style:none;counter-reset:e;padding:0}
+.ess li{counter-increment:e;position:relative;padding:.25rem 0 .25rem 2rem;font-size:.95rem;line-height:1.55}
+.ess li::before{content:counter(e);position:absolute;left:0;top:.3rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--r);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ess strong{color:#fff}
+.sec{font-size:1.15rem;font-weight:700;color:var(--r);margin:2.2rem 0 .9rem;padding-bottom:.3rem;border-bottom:2px solid var(--r)}
+.sub{font-weight:700;font-size:.95rem;margin:1rem 0 .5rem;color:var(--gf)}
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:.4rem 0 1rem}
+.nc{border:1.5px solid var(--rb);border-top:4px solid var(--r);background:#fff;padding:.8rem .95rem}
+.nc h4{font-size:.98rem;color:var(--r);margin-bottom:.3rem}
+.nc p{font-size:.88rem;line-height:1.55;color:var(--gf);margin-bottom:.4rem}
+.nc.ok{border-top-color:#2f6b3a}.nc.ok h4{color:#2f6b3a}
+.nc.ko{border-top-color:#c26a00}.nc.ko h4{color:#9a5e00}
+.ref{display:inline-block;background:var(--n);color:#fff;font-size:.7rem;letter-spacing:.04em;padding:.08rem .5rem;margin:.1rem .1rem 0 0}
+.ref-line{margin:-.2rem 0 .8rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.5rem 0 .8rem}
+.trio.two{grid-template-columns:1fr 1fr}
+.trio div{background:var(--rp);border:1.5px solid var(--rb);padding:.75rem .9rem;font-size:.9rem;line-height:1.5}
+.trio b{display:block;color:var(--r);font-size:1.3rem;line-height:1}
+.tl{border-left:3px solid var(--r);margin:.6rem 0 1rem;padding-left:1rem}
+.tl div{position:relative;padding:.35rem 0;font-size:.9rem}
+.tl b{display:inline-block;min-width:3.4rem;color:#fff;background:var(--r);text-align:center;font-size:.78rem;padding:.05rem .3rem;margin-right:.6rem}
+.case{border:2px solid var(--n);margin:1.4rem 0 1.6rem}
+.case-t{background:var(--n);color:#fff;font-weight:700;padding:.5rem .9rem;font-size:.95rem}
+.case-f{background:var(--gc);padding:.75rem .95rem;font-size:.88rem;font-style:italic;color:var(--g);border-bottom:1px solid var(--rb)}
+.case .f-text,.case .f-table-wrap{padding:0 .95rem}
+.case .f-text{margin-top:.6rem}
+.qa{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--rb)}
+.qa:last-child{border-bottom:none}
+.qa-q{background:var(--rp);padding:.65rem .9rem;font-weight:700;font-size:.88rem;color:var(--r)}
+.qa-a{padding:.65rem .9rem;font-size:.88rem;line-height:1.6}
+.qa-a b{color:var(--n)}
+@media(max-width:700px){.trio,.trio.two{grid-template-columns:1fr}.qa{grid-template-columns:1fr}}
+
+#r-s1:checked~.wrap #home-content,
+#r-s2:checked~.wrap #home-content,
+#r-s3:checked~.wrap #home-content,
+#r-s4:checked~.wrap #home-content,
+#r-s5:checked~.wrap #home-content{display:none}
+#r-s1:checked~.wrap #page-s1{display:block}
+#r-s2:checked~.wrap #page-s2{display:block}
+#r-s3:checked~.wrap #page-s3{display:block}
+#r-s4:checked~.wrap #page-s4{display:block}
+#r-s5:checked~.wrap #page-s5{display:block}
+#r-home:checked~.wrap .nav-home,
+#r-s1:checked~.wrap .nav-s1,
+#r-s2:checked~.wrap .nav-s2,
+#r-s3:checked~.wrap .nav-s3,
+#r-s4:checked~.wrap .nav-s4,
+#r-s5:checked~.wrap .nav-s5{color:#fff!important;background:rgba(255,255,255,.15)!important;border-bottom-color:#fff!important}
+
+.tl-i{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px dashed var(--rb)}
+.tl-i:last-child{border-bottom:none}
+.tl .tl-i div{padding:0}
+.tl-d{line-height:1.35;font-weight:700;color:#fff;background:var(--r);font-size:.78rem;padding:.15rem .4rem;align-self:start;text-align:center}
+.tl-c{font-size:.9rem;line-height:1.55}
+.nc .ref{margin-top:.2rem}
+.home-plan{columns:2;column-gap:2rem;margin:.5rem 0 1rem}
+.home-plan div{break-inside:avoid;margin-bottom:.9rem;font-size:.9rem;line-height:1.5}
+.home-plan b{color:var(--r)}
+@media(max-width:700px){.tl-i{grid-template-columns:1fr}.home-plan{columns:1}}
+</style>
+</head>
+<body>
+<input type="radio" name="page" class="nav-radio" id="r-home" checked>
+<input type="radio" name="page" class="nav-radio" id="r-s1">
+<input type="radio" name="page" class="nav-radio" id="r-s2">
+<input type="radio" name="page" class="nav-radio" id="r-s3">
+<input type="radio" name="page" class="nav-radio" id="r-s4">
+<input type="radio" name="page" class="nav-radio" id="r-s5">
+
+<div class="wrap">
+<header>
+  <label for="r-home" style="display:block;cursor:pointer">
+    <h1>Protection des <span>Droits et Libertés Fondamentaux</span></h1>
+    <small>Travaux dirigés · M1 · Aix-Marseille Université · 2026-2027</small>
+  </label>
+</header>
+<nav>
+  <ul>
+    <li><label class="nav-home" for="r-home">Accueil</label></li>
+    <li><label class="nav-s1" for="r-s1">Séance 1</label></li>
+    <li><label class="nav-s2" for="r-s2">Séance 2</label></li>
+    <li><label class="nav-s3" for="r-s3">Séance 3</label></li>
+    <li><label class="nav-s4" for="r-s4">Séance 4</label></li>
+    <li><label class="nav-s5" for="r-s5">Séance 5</label></li>
+  </ul>
+</nav>
+<div id="home-content">
+<div id="home">
+  <div class="home-intro">
+    <h2>Protection des droits et libertés fondamentaux — Travaux dirigés</h2>
+    <p>Les cinq séances, leurs questions et leurs cas pratiques corrigés</p>
+  </div>
+  <div class="home-section-title">Les séances</div>
+  <div class="cards-grid">
+    <label class="card" for="r-s1"><div class="card-num">Séance 1</div><h3>Notions fondamentales et méthodologie</h3><p>Droits de l'homme, libertés publiques, droits fondamentaux · garantie juridictionnelle · pesticides : QPC, REP, référés, CEDH</p></label>
+    <label class="card" for="r-s2"><div class="card-num">Séance 2</div><h3>Le juge constitutionnel</h3><p>Aide à mourir · droit à la vie · dignité et liberté personnelle · incompétence négative · PFRLR</p></label>
+    <label class="card" for="r-s3"><div class="card-num">Séance 3</div><h3>La Cour européenne des droits de l'homme</h3><p>Compétence (4 critères) · recevabilité · qualité de victime · environnement sain et article 8</p></label>
+    <label class="card" for="r-s4"><div class="card-num">Séance 4</div><h3>Le juge administratif</h3><p>Moyens d'annulation · effet notable · ouvrage public · mesures d'ordre intérieur · droit de se taire</p></label>
+    <label class="card" for="r-s5"><div class="card-num">Séance 5</div><h3>L'office des différents juges</h3><p>Contrôle de proportionnalité · couvre-feux · marge d'appréciation · liberté de manifester : référé liberté ou suspension</p></label>
+  </div>
+
+  <div class="home-section-title">Les épreuves</div>
+  <div class="ng">
+    <div class="nc"><h4>Procès fictif</h4><p>Thème : <strong>conditions indignes de détention</strong>. Première version déposée le <strong>27 novembre</strong> (2 points de retard par jour). Oral le <strong>jeudi 10 décembre</strong>, salle Marguerite Isnard ; deuxième groupe convoqué à <strong>14 h</strong> (14 h - 15 h) : <strong>5 minutes d'oral, 5 minutes de retours</strong>. <strong>Présence obligatoire</strong> pour tous, même sans plaider. Des questions peuvent être posées : peut répondre celui qui a travaillé le point.</p></div>
+    <div class="nc"><h4>Rendu final</h4><p>Le <strong>jeudi 17 décembre</strong>, <strong>par mail</strong>, avant la fin de la journée, mêmes exigences. Indiquer <strong>qui a fait quoi</strong> (dans le document, par exemple un sommaire avec les noms, ou dans un document à part ; ou préciser que tout a été fait en commun). La note est <strong>différenciée</strong> selon l'implication : ceux qui ont le plus travaillé sur la première version peuvent laisser les autres faire les corrections.</p></div>
+    <div class="nc"><h4>Colle finale</h4><p><strong>Lundi 14 décembre</strong>, convocation 13 h, début 13 h 30, <strong>3 heures</strong>. Un <strong>cas pratique dirigé</strong>, au sujet <strong>long</strong> (les faits servent à répondre). Programme : le cours magistral, les séances de TD et les <strong>corrections des questions</strong> des séances 3, 4 et 5. Absence justifiée : session exceptionnelle avec une <strong>dissertation</strong>.</p></div>
+  </div>
+
+  <div class="home-section-title">La méthode du cas pratique</div>
+  <div class="trio">
+    <div><b>1</b><strong>Problématique</strong> : pas de rappel des faits ; une question juridique précise. Regarder <strong>qui vous consulte</strong> (le requérant, pas l'administration) et ce qu'on vous demande exactement</div>
+    <div><b>2</b><strong>Majeure</strong> : les <strong>conditions</strong> nécessaires pour répondre, avec leurs références. « Le droit administratif, ce sont des maths » : des conditions, puis on vérifie. Pas d'inventaire de 45 000 références</div>
+    <div><b>3</b><strong>Mineure</strong> : appliquer <strong>chaque</strong> condition aux faits, sans redire les règles. Puis une <strong>phrase de conclusion</strong> qui répond à la problématique</div>
+  </div>
+  <div class="f-alerte"><strong>Pièges</strong>Ne sautez aucune condition dans la mineure (dire « c'est un ouvrage public » sans vérifier les trois critères peut faire perdre toute la partie si un critère manque). Lisez bien la question : on attend un point précis, pas tout le cours. Les éléments de fait servent presque toujours à quelque chose.</div>
+</div>
+</div>
+
+<div class="page-content" id="page-s1"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">TD · Séance 1</div><h2>Notions fondamentales et méthodologie</h2></div>
+  <div class="one">Trois notions nées à des époques différentes : <strong>droits de l'homme</strong> (philosophie), <strong>libertés publiques</strong> (la loi), <strong>droits fondamentaux</strong> (normes supra-législatives + juge). Face à une même atteinte, plusieurs voies : <strong>QPC</strong> contre la loi, <strong>REP et référés</strong> contre le décret, <strong>Cour EDH</strong> en dernier lieu.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 5 points</div><ol>
+    <li>Droits de l'homme : universels, innés, inaliénables, antérieurs à l'État ; limite : aucune garantie.</li>
+    <li>Libertés publiques : reconnues et organisées par la <strong>loi</strong>, protègent contre les pouvoirs inférieurs (règlement), pas contre le législateur.</li>
+    <li>Droits fondamentaux : niveau <strong>supra-législatif</strong> + <strong>protection juridictionnelle</strong>, opposables au législateur.</li>
+    <li>La garantie juridictionnelle assure la juridicité et l'effectivité du droit, mais existence et effectivité ne se confondent pas.</li>
+    <li>Cas pratique : QPC (changement de circonstances, incompétence négative), REP et référés contre le décret, requête CEDH (art. 8).</li>
+  </ol></div>
+
+  <div class="sec">Question 1. Comment définir droits de l'homme, libertés publiques et droits fondamentaux ?</div>
+  <div class="f-text">Ces notions sont parfois prises comme synonymes, mais elles sont apparues à des moments différents et n'ont pas le même sens. Selon Pfersmann, il faut distinguer la conception <strong>morale</strong> des droits de leur <strong>positivation</strong> dans un ordre juridique.</div>
+  <div class="f-table-wrap"><table class="f-table"><thead><tr><th>Notion</th><th>Dimension</th><th>Caractères</th></tr></thead><tbody>
+    <tr><td><strong>Droits de l'homme</strong></td><td>Philosophique et universelle</td><td>Issus des Lumières, repris par la DDHC (synonyme de <strong>droits naturels</strong>) : inhérents, <strong>inaliénables</strong> et sacrés, <strong>antérieurs à l'État</strong> qui ne fait que les reconnaître (d'où le mot « déclaration »), universels. Jusnaturalisme, libéralisme politique, méfiance envers l'État. <strong>Limite</strong> : aucun mécanisme de garantie. Les deux autres notions naissent de ce manque</td></tr>
+    <tr><td><strong>Libertés publiques</strong></td><td>Juridique, droit interne</td><td>Première <strong>juridicisation</strong> : la <strong>loi</strong> votée par le Parlement reconnaît les libertés et organise leur garantie. Protection contre les pouvoirs inférieurs (pouvoir réglementaire), <strong>pas de contrôle</strong> du législateur</td></tr>
+    <tr><td><strong>Droits fondamentaux</strong></td><td>Juridique</td><td>Pour Pfersmann, synonyme de « droits et libertés fondamentaux ». Des prérogatives consacrées à un <strong>niveau supra-législatif</strong> (Constitution, conventions) et bénéficiant d'une <strong>protection juridictionnelle</strong> : on protège l'individu contre <strong>tous</strong> les pouvoirs publics, législateur compris</td></tr>
+  </tbody></table></div>
+
+  <div class="sec">Question 2. La garantie juridictionnelle est-elle une condition d'existence des droits fondamentaux ?</div>
+  <div class="ng">
+    <div class="nc ok"><h4>Oui, pour Pfersmann</h4><p>Les droits fondamentaux sont des objets <strong>juridiques</strong>, pas des revendications morales. Pas de droits fondamentaux sans formalisation constitutionnelle (ou conventionnelle) <strong>et sans contrôle approprié</strong>. Le juge transforme la proclamation abstraite en protection <strong>sanctionnable</strong>. Lien avec le <strong>droit subjectif</strong> : la disposition doit créer un droit invocable en justice.</p></div>
+    <div class="nc ko"><h4>Mais nuance</h4><p>Il faut distinguer <strong>existence</strong> et <strong>effectivité</strong> : un droit peut être proclamé sans protection parfaite. Et des autorités non juridictionnelles protègent aussi les droits, surtout les <strong>AAI</strong> (la CNIL a un pouvoir de sanction) ; les juges s'appuient d'ailleurs sur leurs documents.</p></div>
+  </div>
+  <div class="f-key"><span><strong>Conclusion</strong> : la garantie juridictionnelle est une condition <strong>essentielle</strong> de la conception moderne des droits fondamentaux (elle assure leur protection concrète), mais l'existence du droit tient d'abord à sa consécration comme norme ; le juge en assure l'<strong>effectivité</strong>.</span></div>
+
+  <div class="sec">Cas pratique : l'autorisation dérogatoire de pesticides</div>
+  <div class="case-f" style="border:1.5px solid var(--rb);margin-bottom:1rem">Une loi de 2022 permet au pouvoir réglementaire de déroger à l'interdiction européenne de certains produits phytopharmaceutiques ; le CC l'a déclarée conforme a priori. De nombreux décrets ont suivi, dont l'un pour favoriser la production nationale, alors que la France se fournissait dans un État tiers. Une riveraine vit au bord des champs traités depuis 2023, dans une maison mal isolée, sent des odeurs chimiques et sa santé se dégrade.</div>
+
+  <div class="sub">1. Devant le Conseil constitutionnel : une QPC contre la loi</div>
+  <div class="f-text">QPC (art. 61-1 C.), trois conditions : disposition <strong>applicable au litige</strong> ; <strong>pas déjà déclarée conforme</strong> ; question <strong>sérieuse</strong>. Problème : le CC a déjà déclaré la loi conforme a priori.</div>
+  <div class="ng">
+    <div class="nc"><h4>Le changement de circonstances</h4><p><strong>De droit</strong> : modification du régime législatif ou européen. <strong>De fait</strong> : évolution des connaissances scientifiques, des risques sanitaires, des effets de la dispersion. Ici : les nombreux décrets et l'apparition de nouveaux risques sanitaires et environnementaux.</p></div>
+    <div class="nc"><h4>Les droits invoqués</h4><p><strong>Art. 1er</strong> (droit de vivre dans un environnement équilibré et respectueux de la santé) et <strong>art. 5</strong> (principe de précaution) de la <strong>Charte de l'environnement</strong> ; protection de la santé.</p></div>
+    <div class="nc"><h4>L'incompétence négative</h4><p>Violation de l'<strong>art. 34 C.</strong> : le législateur a renvoyé au pouvoir réglementaire les garanties qu'il devait fixer lui-même (grande marge de manœuvre, garanties insuffisantes). À <strong>coupler</strong> avec l'atteinte à un droit garanti.</p></div>
+  </div>
+  <div class="f-text">Le caractère sérieux résulte de la <strong>potentialité d'atteinte</strong>.</div>
+
+  <div class="sub">2. Devant le juge administratif : REP contre le décret (on n'attaque pas la loi)</div>
+  <div class="f-table-wrap"><table class="f-table"><tbody>
+    <tr><td><strong>Recevabilité</strong></td><td><strong>R. 421-1 CJA</strong>. <strong>Acte</strong> : un décret, acte administratif réglementaire, <strong>décisoire</strong> (il ajoute à l'ordonnancement juridique : une autorisation) et qui <strong>fait grief</strong> (il modifie la situation, ici factuelle : la santé). <strong>Intérêt à agir</strong> : direct, certain, personnel ; la seule qualité de résident ne suffit pas, mais elle vit sur la commune concernée, à <strong>proximité immédiate</strong> des terrains. <strong>Délai</strong> : 2 mois à compter de la publication (jusqu'au 25 novembre 2025). <strong>Juridiction</strong> : le <strong>Conseil d'État</strong> en premier et dernier ressort pour les décrets (<strong>R. 311-1 CJA</strong>)</td></tr>
+    <tr><td><strong>Légalité externe</strong></td><td>Incompétence, vice de forme (mentions, signature, motivation), vice de procédure (annulation seulement si privation d'une garantie ou influence sur le sens). Ici, <strong>silence des faits</strong> : rien à soulever</td></tr>
+    <tr><td><strong>Légalité interne</strong></td><td><strong>Violation de la loi</strong> : l'<strong>art. L. 253-8 du code rural</strong> ne permet un décret qu'en cas de <strong>menace grave</strong> ou d'<strong>absence d'alternative</strong>. Or une alternative existait (continuer à importer) : <strong>erreur de droit</strong> sur les motifs. <strong>Principe de précaution</strong> (art. 5 de la Charte) : risque grave, irréversible, mesures insuffisantes, autorisation totale sans encadrement, préjudice écologique. <strong>Droit de l'UE</strong> : la dérogation ne dispense pas du règlement européen (primauté, invocabilité devant le JA). <strong>Détournement de pouvoir</strong> : intérêt privé, ou intérêt général autre que celui prévu (ici, favoriser la production nationale)</td></tr>
+  </tbody></table></div>
+  <div class="ng">
+    <div class="nc"><h4>Référé liberté (L. 521-2 CJA)</h4><p>Le juge statue en <strong>48 heures</strong> ; il faut une liberté fondamentale : le <strong>droit de chacun de vivre dans un environnement équilibré et respectueux de la santé</strong> (<strong>CE, 20 septembre 2022, n° 451129</strong>).</p></div>
+    <div class="nc"><h4>Référé suspension (L. 521-1 CJA)</h4><p>En complément du REP : <strong>urgence</strong> (appréciée plus souplement, décision généralement sous quinzaine) + <strong>doute sérieux</strong> sur la légalité (l'erreur sur les motifs).</p></div>
+  </div>
+
+  <div class="sub">3. Devant la Cour EDH : l'article 8</div>
+  <div class="f-text"><strong>Art. 8</strong> : droit au respect de la vie privée et familiale et du <strong>domicile</strong>.</div>
+  <div class="trio">
+    <div><b>1</b><strong>Qualité de victime</strong> (art. 34) : être personnellement affecté. Elle s'apprécie selon la <strong>proximité</strong> entre le domicile et la source de nuisance (<strong>CEDH, 25 sept. 2014, Karin Andersson c. Suède</strong>). Ici : maison au bord des champs, mal isolée, odeurs, santé dégradée : elle n'est pas un citoyen qui dénonce les pesticides in abstracto, elle est <strong>victime directe</strong></div>
+    <div><b>2</b><strong>Épuisement</strong> des voies de recours internes (art. 35)</div>
+    <div><b>3</b><strong>Délai</strong> de 4 mois après la dernière décision interne définitive</div>
+  </div>
+  <div class="f-text"><strong>Fond</strong> : la Cour regarde le résultat mais aussi le <strong>processus décisionnel</strong>, qui doit être équitable et prendre en compte les intérêts des personnes concernées : <strong>violation procédurale</strong> de l'article 8, en plus des incidences concrètes sur la requérante.</div>
+  <div class="f-retenir"><strong>Fiche réflexe</strong><ul>
+    <li>Contre une loi : QPC (61-1) · déjà conforme ? changement de circonstances de droit ou de fait · Charte env. art. 1 et 5 · incompétence négative (art. 34) + droit garanti</li>
+    <li>Contre un décret : REP (R. 421-1, R. 311-1 CJA) · décisoire + grief · intérêt direct, certain, personnel · 2 mois · externe / interne · L. 253-8 code rural</li>
+    <li>Urgence : référé liberté (48 h, CE 2022 environnement) / référé suspension (urgence + doute sérieux)</li>
+    <li>CEDH : art. 8 · victime (proximité, Andersson 2014) · épuisement · 4 mois · volet procédural</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-home">← Accueil</label><label for="r-s2">Séance 2 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s2"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">TD · Séance 2</div><h2>Le juge constitutionnel</h2></div>
+  <div class="one">Pour contester la loi sur l'aide à mourir devant le CC, il faut choisir les bonnes normes de référence : le <strong>droit à la vie</strong> n'en est pas une ; la <strong>dignité</strong> et la <strong>liberté personnelle</strong> le sont ; l'<strong>incompétence négative</strong> n'est invocable qu'avec un droit garanti ; un texte de <strong>Vichy</strong> ne fonde pas un PFRLR.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 5 points</div><ol>
+    <li>Le CC ne contrôle pas la conventionnalité (<strong>IVG, 1975</strong>) : l'art. 2 CEDH (droit à la vie) est inopérant devant lui.</li>
+    <li>Le bloc de constitutionnalité ne consacre pas de droit à la vie ; décision du <strong>14 août 2026</strong> (aide à mourir) : le CC met l'expression entre guillemets.</li>
+    <li>Il raisonne avec la <strong>dignité</strong> (préambule 1946, 1994) et la <strong>liberté personnelle</strong> (art. 2 et 4 DDHC).</li>
+    <li>Incompétence négative (art. 34) : invocable en QPC seulement si elle affecte un droit ou une liberté (<strong>Kimberly Clark, 2010</strong>).</li>
+    <li>PFRLR : loi <strong>républicaine</strong> antérieure à 1946, non abrogée, appliquée de façon continue.</li>
+  </ol></div>
+  <div class="f-text">Rappel des conditions de la QPC : voir la leçon 1 du cours (disposition applicable au litige, pas déjà déclarée conforme sauf changement de circonstances, question sérieuse ou nouvelle). Textes du cas : <strong>art. L. 1111-12-1 et L. 1111-12-2 CSP</strong> (aide à mourir).</div>
+
+  <div class="sec">I. Sur la violation du droit à la vie</div>
+  <div class="f-text">L'<strong>art. 2 CEDH</strong> consacre le droit à la vie (c'est le seul texte qui le mentionne comme tel). Mais depuis la décision <strong>IVG de 1975</strong>, le CC refuse de contrôler la conformité d'une loi aux traités : impossible de l'invoquer devant lui. Le <strong>bloc de constitutionnalité</strong> est muet et le CC n'a jamais reconnu ce droit.</div>
+  <div class="f-key"><span><strong>CC, 14 août 2026, loi relative au droit à l'aide à mourir</strong> (contrôle a priori). Les députés invoquaient un droit à la vie interdisant d'inscrire la fin de vie dans la loi (§5). Le CC emploie « droit à la vie » <strong>entre guillemets</strong> : ce n'est pas sa grille de lecture. Il raisonne avec d'autres principes (§72, §100-101) et sans dire pour autant que ce n'est pas un droit garanti.</span></div>
+  <div class="ng">
+    <div class="nc ok"><h4>Dignité de la personne humaine</h4><p>Principe à valeur constitutionnelle tiré du <strong>préambule de 1946</strong> : <strong>CC, 27 juillet 1994, n° 94-343/344 DC, Bioéthique</strong> (primauté de la personne dès le commencement de sa vie, inviolabilité et intégrité du corps humain). Mais selon le CC, elle n'impose pas d'interdire l'aide à mourir (§72).</p></div>
+    <div class="nc ok"><h4>Liberté personnelle</h4><p><strong>Art. 2 et 4 DDHC</strong>. L'objectif de la loi est de garantir la liberté personnelle pour une fin de vie digne (§25, §186) : on assure la dignité en garantissant la liberté personnelle.</p></div>
+  </div>
+  <div class="f-text"><strong>Autres passages de la décision</strong> : §121 : le médecin doit tenir compte des observations de la personne chargée de la mesure de protection juridique du demandeur, sinon atteinte à la dignité ; §166 : au nom de la <strong>liberté de conscience</strong> (art. 10 DDHC), les pharmaciens ne peuvent être tenus de participer ; §186 : le législateur a voulu assurer l'effectivité du droit et l'égalité entre usagers, garantissant la liberté personnelle.</div>
+  <div class="f-alerte"><strong>Conséquence pour l'association requérante</strong>Une QPC fondée sur le <strong>seul</strong> droit à la vie échouerait : le CE ou la Cour de cassation refuseraient de la renvoyer faute de <strong>caractère sérieux</strong>. Le droit à l'aide à mourir a une valeur <strong>législative</strong>, non constitutionnelle, mais il sert des exigences constitutionnelles (dignité, liberté personnelle).</div>
+
+  <div class="sec">II. Sur l'invocabilité de l'incompétence négative</div>
+  <div class="f-text">L'<strong>art. 34 C.</strong> charge le législateur de fixer les garanties fondamentales pour l'exercice des libertés publiques (répartition avec l'art. 37). Mais l'art. 34 n'est pas en soi un droit au sens de l'art. 61-1 : <strong>CC, 18 juin 2010, n° 2010-5 QPC, SNC Kimberly Clark</strong> : l'incompétence négative n'est invocable que si elle <strong>affecte un droit ou une liberté</strong> garanti. Il faut donc la <strong>coupler</strong> avec la liberté personnelle.</div>
+  <div class="f-text">Dans la décision de 2026 : le Parlement ne pouvait pas se contenter de proclamer un droit à l'aide à mourir sans en fixer les conditions essentielles (§21) ; ce n'est ni au médecin ni au Gouvernement de les définir. Les notions médicales y étaient définies et la procédure encadrée (« phase terminale », §32) : pas d'incompétence négative. Voir aussi §33 (renvoi à un tiers, voie réglementaire) et §35-36 (autorité administrative compétente).</div>
+  <div class="f-text"><strong>Dans le cas pratique</strong>, la rédaction du texte (3° de l'art. 2 de la loi, insuffisamment étayé au regard de l'art. L. 1111-12-2) laisse le choix des critères au <strong>bon vouloir du médecin</strong> (et renvoie au règlement et à une autorité administrative, 4° et 5°) : il y a incompétence négative <strong>affectant la liberté personnelle</strong> du demandeur.</div>
+
+  <div class="sec">III. Sur l'invocabilité d'un PFRLR</div>
+  <div class="f-text">Visés par le préambule de 1946, les PFRLR sont dégagés par la jurisprudence. Conditions : 1) un principe issu d'une <strong>loi adoptée sous un régime républicain</strong>, <strong>antérieure à 1946</strong> ; 2) loi <strong>non abrogée</strong> ; 3) <strong>application continue</strong>.</div>
+  <div class="f-alerte"><strong>Ici, impossible</strong>Le délit invoqué figure au code pénal mais vient de la <strong>loi du 25 octobre 1941</strong>, adoptée sous <strong>Vichy</strong> : pas une loi républicaine, donc pas de PFRLR.</div>
+  <div class="f-retenir"><strong>Fiche réflexe</strong><ul>
+    <li>Droit à la vie : art. 2 CEDH inopérant devant le CC (IVG 1975) · absent du bloc · CC 14 août 2026 (guillemets)</li>
+    <li>Normes utiles : dignité (préambule 1946, CC 1994 Bioéthique) · liberté personnelle (art. 2 et 4 DDHC) · liberté de conscience (art. 10)</li>
+    <li>Incompétence négative : art. 34 + droit affecté (Kimberly Clark 2010)</li>
+    <li>PFRLR : loi républicaine, avant 1946, non abrogée, continue · loi de 1941 = Vichy</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s1">← Séance 1</label><label for="r-s3">Séance 3 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s3"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">TD · Séance 3</div><h2>La Cour européenne des droits de l'homme</h2></div>
+  <div class="one">Pour saisir la Cour EDH, il faut qu'elle soit <strong>compétente</strong> (4 critères « ratione ») et que la requête soit <strong>recevable</strong> (art. 34 et 35). La Convention ne garantit pas de droit à un environnement sain, mais l'<strong>article 8</strong> et les <strong>obligations positives</strong> permettent de protéger l'environnement.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 5 points</div><ol>
+    <li>Compétence ratione <strong>personae</strong>, <strong>loci</strong>, <strong>temporis</strong>, <strong>materiae</strong>.</li>
+    <li>Recevabilité, procédure : <strong>épuisement</strong> des recours internes, <strong>4 mois</strong>, requête <strong>nouvelle</strong>.</li>
+    <li>Recevabilité, requérant : personne physique ou morale non gouvernementale ; <strong>victime</strong> directe, indirecte ou potentielle ; <strong>préjudice important</strong> ; pas d'actio popularis.</li>
+    <li>Environnement : art. 8 (Lopez Ostra 1994), seuil de gravité, lien de causalité ; obligations positives (Öneryildiz, Cordella).</li>
+    <li><strong>KlimaSeniorinnen (2024)</strong> : les associations peuvent agir en matière climatique à trois conditions.</li>
+  </ol></div>
+
+  <div class="sec">Question 1. Sur quels critères repose la compétence de la Cour ?</div>
+  <div class="f-table-wrap"><table class="f-table"><thead><tr><th>Critère</th><th>Principe et précisions</th></tr></thead><tbody>
+    <tr><td><strong>Ratione personae</strong></td><td>La violation doit être imputable à un <strong>État partie</strong>. Si une organisation internationale agit à sa place : transfert de responsabilité <strong>accepté</strong> quand des organes de l'ONU ont exécuté la décision du Conseil de sécurité (<strong>Behrami et Saramati, 2007</strong> : Cour incompétente) ; <strong>refusé</strong> quand l'ONU n'exerçait pas de contrôle effectif (<strong>Al-Jedda c. Royaume-Uni, 2011</strong> : Cour compétente). Face à deux obligations internationales incompatibles, l'État doit appliquer celle qui protège les droits de l'homme (Al-Jedda). Pour le droit de l'UE : <strong>présomption de protection équivalente</strong>, réfragable, selon la marge de l'État (<strong>Bosphorus c. Irlande, 2005</strong>)</td></tr>
+    <tr><td><strong>Ratione loci</strong></td><td>Le requérant n'a pas à être ressortissant d'un État partie (<strong>Peñafiel Salgado c. Espagne, 2002</strong>, un Équatorien). Les faits sont imputables à l'État responsable du territoire. <strong>Extraterritorialité</strong> : si un État non partie contrôle le territoire, on examine si l'État partie y garde un contrôle effectif ; si c'est un autre État partie, <strong>partage de responsabilité</strong> (<strong>Ilascu c. Moldavie et Russie, 2004</strong> : la Moldavie doit garder un seuil minimal de protection)</td></tr>
+    <tr><td><strong>Ratione temporis</strong></td><td>Violation pendant que l'État est partie ; mais des faits antérieurs à la ratification peuvent être examinés, notamment la <strong>carence actuelle à enquêter</strong> sur des violations graves (<strong>Janowiec c. Russie, 2013</strong>, Katyń 1940)</td></tr>
+    <tr><td><strong>Ratione materiae</strong></td><td>La violation doit se rattacher à un droit de la Convention ou d'un protocole ratifié. Pas de droit à un environnement sain (<strong>Greenpeace c. Allemagne, 2009</strong>) ni à la préservation de la nature (<strong>Fadeïeva c. Russie, 2005</strong>), mais l'environnement est protégé via l'<strong>art. 8</strong> (<strong>Lopez Ostra, 1994</strong>) ou l'<strong>art. 10</strong> (<strong>Bryan c. Russie, 2023</strong>)</td></tr>
+  </tbody></table></div>
+
+  <div class="sec">Question 2. Les conditions de recevabilité d'une requête individuelle</div>
+  <div class="f-text">Requête d'une personne physique ou morale se plaignant d'une violation de ses droits (à distinguer des requêtes <strong>interétatiques</strong>).</div>
+  <div class="sub">I. Conditions tenant à la procédure (art. 35)</div>
+  <div class="trio">
+    <div><b>a</b><strong>Épuisement des voies de recours internes</strong> (§1) : la Cour est <strong>subsidiaire</strong>, l'État doit pouvoir redresser la situation. Appréciation concrète (contexte, situation du requérant) : inutile d'épuiser un recours voué à l'échec vu une jurisprudence établie (<strong>SAS c. France, 2014, §61</strong>) ; entre plusieurs recours d'efficacité comparable, un seul suffit (<strong>Lawyer Partners c. Slovaquie, 2009</strong>)</div>
+    <div><b>b</b><strong>Délai de 4 mois</strong> (§1) à partir de la décision interne définitive ; seuls comptent les recours « normaux et effectifs » (pas de recours abusifs pour repousser le délai). Sans recours effectif, le délai court dès les actes litigieux</div>
+    <div><b>c</b><strong>Requête nouvelle</strong> (§2 b) : irrecevable si elle est essentiellement la même qu'une requête déjà examinée ou soumise à une autre instance internationale, sans fait nouveau. Appréciation in concreto ; avoir enfin épuisé les recours internes est un <strong>fait nouveau</strong></div>
+  </div>
+  <div class="sub">II. Conditions tenant au requérant (art. 34)</div>
+  <div class="ng">
+    <div class="nc"><h4>Qualité de requérant</h4><p><strong>Personnes physiques</strong>, quelle que soit leur nationalité, vivantes ; un requérant décédé en cours d'instance peut être représenté (<strong>KlimaSeniorinnen, 2024, §273-274</strong>). <strong>Personnes morales</strong> non gouvernementales : <strong>pas les collectivités territoriales</strong> (<strong>Radio France c. France, 2003</strong>) ; oui pour les ONG sans prérogatives de puissance publique et les associations. Pas de requête <strong>anonyme</strong>, mais l'anonymisation peut être demandée.</p></div>
+    <div class="nc"><h4>Qualité de victime : principe</h4><p>Être <strong>directement affecté</strong> (pas le cas des requérants se plaignant in abstracto des OGM : <strong>Caron c. France, 2010</strong>). <strong>Préjudice important</strong> (art. 35 §3 b, protocole 14, en vigueur en 2010 ; la clause sur l'examen par un tribunal interne a été supprimée par le protocole 15, en vigueur en 2021). Critères <strong>cumulatifs</strong> : subjectif (importance pour le requérant) et objectif (portée, conséquences). Pas seulement financier ; les art. 2, 3 et 5 y échappent.</p></div>
+    <div class="nc"><h4>Nuances</h4><p><strong>Victime indirecte</strong> : lien étroit avec la victime directe (le fils d'une requérante décédée, KlimaSeniorinnen). <strong>Victime potentielle</strong> : risque réel, preuves convaincantes, pas de simples conjectures (<strong>Klass c. Allemagne, 1978</strong>, surveillance secrète). <strong>Pas d'actio popularis</strong> (<strong>Cengiz c. Turquie, 2015, §49</strong>, usagers actifs de YouTube recevables) : en matière climatique, il faut prouver subir le dommage (gravité, durée, lien, proximité : KlimaSeniorinnen, §472).</p></div>
+  </div>
+
+  <div class="sec">Cas pratique : pollution et droit à un environnement sain</div>
+  <div class="sub">1. Le droit de vivre dans un environnement sain peut-il être invoqué devant la Cour ?</div>
+  <div class="f-text"><strong>Recevabilité</strong> (majeure à apprendre) : qualité de victime (art. 34 : personnellement et directement affecté), épuisement des recours internes, délai de 4 mois, préjudice important (art. 35 §3).</div>
+  <div class="f-text"><strong>Fond</strong> : ce droit n'est <strong>pas autonome</strong> dans la Convention ; il doit être rattaché à d'autres droits : <strong>art. 8</strong> (vie privée, domicile, et son §2), art. 2 (vie), art. 13 (recours effectif), <strong>art. 1 du protocole 1</strong> (propriété).</div>
+  <div class="ref-line"><span class="ref">CEDH, 9 déc. 1994, Lopez Ostra c. Espagne</span><span class="ref">CEDH, 2014, Chiş c. Roumanie</span><span class="ref">CEDH, 9 avr. 2024, KlimaSeniorinnen c. Suisse</span></div>
+  <ul class="f-list">
+    <li><strong>Lopez Ostra</strong> : une usine de traitement des déchets près du domicile viole l'art. 8, sans que la requérante ait à prouver un danger pour sa santé ; l'État répond même d'une activité <strong>privée</strong>.</li>
+    <li><strong>KlimaSeniorinnen</strong> : l'art. 8 implique un droit à une protection effective contre les effets graves du changement climatique sur la vie, la santé, le bien-être et la qualité de vie.</li>
+    <li><strong>Conditions</strong> : un <strong>seuil minimal de gravité</strong> et un <strong>préjudice</strong> ; être directement et gravement affecté ; critères : <strong>proximité, intensité, durée</strong>, effets physiques et mentaux. Pas besoin d'une mise en danger grave (Chiş), mais de conséquences graves sur la vie ; pour les nuisances olfactives, un <strong>lien de causalité</strong> et un seuil de gravité.</li>
+  </ul>
+  <div class="f-text"><strong>Application</strong> : il s'enferme chez lui et a des problèmes respiratoires. L'<strong>art. 2</strong> est écarté (atteinte grave à la vie à prouver, aucune preuve). L'<strong>art. 8</strong> est invocable, à condition de prouver précisément les préjudices et le lien entre pollution et préjudices.</div>
+  <div class="sub">2. L'État peut-il être tenu responsable ?</div>
+  <div class="f-text">Il faut un manquement aux <strong>obligations positives</strong> (art. 2 ou 8) : réglementation insuffisante, carence dans la prévention de risques connus (<strong>Öneryildiz c. Turquie, 30 nov. 2004</strong>), absence de réponse adéquate à une pollution grave (<strong>Cordella c. Italie, 24 janv. 2019</strong> : carence prolongée face à une pollution industrielle = violation des art. 8 et 13). Obligations <strong>substantielles</strong> et <strong>procédurales</strong> ; obligation d'<strong>information</strong> du public (<strong>Guerra c. Italie</strong>). Voir aussi <strong>Affaire linguistique belge (1968)</strong> et <strong>Airey c. Irlande (1979)</strong>. Ici : le produit est réglementé, donc ses risques étaient <strong>connus</strong> ; l'absence de réponse des autorités aux demandes de la victime prouve la carence.</div>
+  <div class="sub">3. Une association peut-elle agir ?</div>
+  <div class="f-key"><span><strong>KlimaSeniorinnen, 9 avril 2024, §502</strong> : revirement (avant, chaque membre devait prouver sa qualité de victime). En contentieux climatique, une association peut agir si elle est 1) <strong>légalement constituée</strong> dans l'État concerné ou habilitée à y agir ; 2) poursuit un <strong>objectif statutaire spécifique</strong> de défense des droits fondamentaux contre les menaces climatiques ; 3) est <strong>véritablement qualifiée et représentative</strong> pour agir au nom des personnes exposées. Conseil : passer par l'association.</span></div>
+  <div class="f-retenir"><strong>Fiche réflexe</strong><ul>
+    <li>Compétence : personae (Behrami, Al-Jedda, Bosphorus) · loci (Ilascu) · temporis (Janowiec) · materiae (Lopez Ostra)</li>
+    <li>Recevabilité : épuisement · 4 mois · nouveauté · requérant non gouvernemental · victime directe/indirecte/potentielle · préjudice important · pas d'actio popularis</li>
+    <li>Environnement : pas de droit autonome → art. 8, P1-1 · gravité, proximité, durée, causalité · obligations positives (Öneryildiz, Cordella) · associations : KlimaSeniorinnen §502</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s2">← Séance 2</label><label for="r-s4">Séance 4 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s4"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">TD · Séance 4</div><h2>Le juge administratif</h2></div>
+  <div class="one">Devant le juge administratif, tout part de deux questions : l'acte est-il <strong>justiciable</strong> (acte faisant grief, effet notable, mesure d'ordre intérieur) ? Et quels <strong>moyens</strong> invoquer (légalité externe / interne) ? Pour réparer, il faut identifier le <strong>bon régime de responsabilité</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 6 points</div><ol>
+    <li>Deux causes juridiques : <strong>légalité externe</strong> (incompétence, vices de procédure et de forme) et <strong>interne</strong> (détournement de pouvoir, violation de la loi).</li>
+    <li>Un acte non décisoire peut être attaqué s'il a des <strong>effets notables</strong> (Fairvesta, Numericable 2016 ; <strong>GISTI 2020</strong>).</li>
+    <li>Défaut d'entretien d'ouvrage public : pour un <strong>usager</strong>, la faute est <strong>présumée</strong> (Labat 1967).</li>
+    <li>Ouvrage public : immobilier + aménagement de l'homme + affecté à un service public ou à l'utilité publique.</li>
+    <li>Mesures d'ordre intérieur : non justiciables, sauf si elles affectent la situation ou les droits (Hardouin et Marie 1995) ou traduisent une <strong>discrimination</strong> (Mme B., 2015).</li>
+    <li><strong>Droit de se taire</strong> en matière disciplinaire : CC, oct. 2024 ; CE, 19 déc. 2024 : annulation si les déclarations ont été <strong>décisives</strong>.</li>
+  </ol></div>
+
+  <div class="sec">Question 1. Les moyens invocables dans le contentieux de l'annulation</div>
+  <div class="f-text">Les moyens sont les justifications, de fait ou de droit, à l'appui de la demande (les moyens <strong>d'ordre public</strong>, que le juge doit soulever d'office, sont ici mis de côté). Ils se rangent en deux <strong>causes juridiques</strong> :</div>
+  <div class="ng">
+    <div class="nc"><h4>Pourquoi distinguer ?</h4><p>Une illégalité <strong>externe</strong> laisse l'administration libre de <strong>refaire l'acte</strong> régulièrement ; une illégalité <strong>interne</strong> lui interdit (sauf exception) de reprendre la même décision. Après le délai de recours, les moyens se <strong>cristallisent</strong> : on ne peut soulever de nouveaux moyens que dans une cause déjà invoquée (<strong>CE, 1953, Intercopie</strong>).</p></div>
+    <div class="nc"><h4>Économie des moyens</h4><p>Le juge n'a pas à examiner tous les moyens. Deux exceptions (<strong>CE, 2018, Société Eden</strong>) : si le requérant <strong>hiérarchise</strong> ses causes juridiques, le juge suit son ordre ; s'il demande une <strong>injonction</strong> en plus de l'annulation, le juge examine d'abord le moyen qui la justifierait (art. L. 911-1 et L. 911-2 CJA).</p></div>
+  </div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Illégalité externe</div><p><strong>Incompétence</strong> : usurpation de pouvoirs (d'ordre public : Commune de Chébli 1880, Romanatax 1886) ; <strong>positive</strong> (matérielle, territoriale, temporelle : préfet annulant un arrêté du maire sans base, <strong>Néris-les-Bains 1902</strong>) ; <strong>négative</strong> (l'autorité renvoie à une autre ou omet d'exercer sa compétence : <strong>France Nature Environnement 2006</strong>) ; violation du <strong>parallélisme des compétences</strong>.<br><strong>Vice de procédure</strong> : seulement si influence sur le sens ou privation d'une garantie (<strong>Danthony 2011</strong>) ; non invocable contre un refus d'abroger un règlement ni par voie d'exception (<strong>CFDT Finances 2018</strong>).<br><strong>Vice de forme</strong> : surtout le défaut de <strong>motivation</strong> (art. <strong>L. 211-2 CRPA</strong> : mesures de police et restrictions de libertés, sanctions, retraits de décisions créatrices de droits, refus d'autorisation…) ; pas besoin de rechercher son influence (<strong>CARSAT Aquitaine 2016</strong>).</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Illégalité interne</div><p><strong>Détournement de pouvoir</strong> : fins étrangères à l'intérêt général (<strong>Pariset 1875</strong>, intérêt financier de l'État) ou intérêt général autre que celui prévu (<strong>Bes 1987</strong> : éviter une dépense communale avec la police de salubrité). On examine les <strong>mobiles</strong>.<br><strong>Violation de la loi</strong>, quatre cas : défaut de <strong>base légale</strong> (décret fondé sur une loi abrogée en QPC, CE 2018) ; <strong>erreur de droit</strong> (Société Mondial auto 1991) ; erreur sur la <strong>matérialité des faits</strong> (<strong>Camino 1916</strong>) ; erreur de <strong>qualification juridique</strong> (<strong>Gomel 1914</strong>).<br>Le juge peut <strong>substituer la base légale</strong> si les garanties sont équivalentes (<strong>El Bahi 2003</strong>) ou <strong>les motifs</strong> (Augier 1934, Hallal 2004).</p></div>
+  </div>
+
+  <div class="sec">Question 2. L'effet notable et la justiciabilité des actes</div>
+  <div class="f-text">En principe, seul un acte qui <strong>fait grief</strong>, c'est-à-dire <strong>décisoire</strong> (il crée ou maintient des droits ou obligations), est attaquable ; pas les vœux, avis, recommandations. Mais le contentieux se <strong>subjectivise</strong> et l'on veut que tout acte soit justiciable (rapport du CE de <strong>2013</strong> sur le droit souple).</div>
+  <div class="f-key"><span><strong>CE, 2016, Fairvesta et Numericable</strong> : les avis, recommandations, mises en garde et prises de position des autorités de régulation sont attaquables s'ils sont généraux et impératifs ou énoncent des prescriptions individuelles, mais aussi s'ils sont de nature à produire des <strong>effets notables</strong>, notamment économiques, ou à <strong>influer de manière significative sur les comportements</strong>. <strong>CE, 2020, GISTI</strong> étend la logique : les <strong>documents de portée générale</strong> (circulaires, instructions, recommandations, notes, interprétations du droit), matérialisés ou non, sont attaquables s'ils peuvent avoir des effets notables sur les droits ou la situation d'autres personnes que les agents chargés de les appliquer.</span></div>
+  <div class="ng">
+    <div class="nc ok"><h4>Justiciables</h4><p>Délibération et communiqués du CSA dissuadant de rediffuser un message (CE 2016, Mme A.) ; fiche de bon usage d'un médicament de la HAS (Menarini 2017) ; appréciation de la HATVP sur une déclaration de patrimoine (Mme Le Pen 2019) ; une réponse de <strong>FAQ</strong> ministérielle excluant des professionnels d'une prime Covid.</p></div>
+    <div class="nc ko"><h4>Non justiciables</h4><p>Communiqué relayant une campagne pour le don d'ovocytes (CHRU Tours 2021) ; recommandations sans effet sur la situation des administrés (ADMCP 2021) ; un simple message « Joyeux Noël » sur un site ministériel.</p></div>
+  </div>
+  <div class="f-text"><strong>Lignes directrices</strong> (anciennes « directives », Crédit foncier de France 1974, renommées par Jousselin 2014) : d'abord contestables par exception seulement, puis par action contre les régulateurs (Bouygues Télécom 2017), enfin contre toutes les autorités (GISTI). <strong>Circulaires</strong> : réglementaires / interprétatives (Notre-Dame du Kreisker 1954), puis impératives / non impératives (Duvignères 2002), enfin critère de l'effet notable (GISTI).</div>
+
+  <div class="sec">Cas pratique</div>
+  <div class="case-f" style="border:1.5px solid var(--rb);margin-bottom:1rem">Dans les locaux vétustes de la DDETS, un usager venu à un rendez-vous chute sur une dalle surélevée, dans un couloir mal éclairé (l'administration avait été prévenue). Opération, ITT, cicatrice. Puis une note de service ferme le local syndical pour travaux, sans solution alternative, dans un climat tendu avec les syndiqués. Une syndiquée qui poursuit son activité est sanctionnée de deux semaines, sur la base de ses réponses en conseil de discipline : elle pensait devoir répondre.</div>
+
+  <div class="sub">1. Sous quelles conditions M. Jean J. peut-il engager la responsabilité de l'administration pour obtenir réparation ?</div>
+  <div class="f-text">Deux grandes familles : responsabilité <strong>pour faute</strong> et <strong>sans faute</strong>, chacune avec de nombreux régimes. Il faut identifier le bon : ici, responsabilité pour <strong>défaut d'entretien normal de l'ouvrage public</strong>. Il y a défaut d'entretien normal dès qu'existe un <strong>risque auquel l'usager ne pouvait raisonnablement s'attendre</strong> (<strong>CE, 1992, Commune de Béthoncourt</strong>).</div>
+  <div class="f-table-wrap"><table class="f-table"><thead><tr><th>Condition</th><th>Majeure</th><th>Mineure</th></tr></thead><tbody>
+    <tr><td><strong>Ouvrage public</strong></td><td>Sans qualification légale, trois critères <strong>cumulatifs</strong> (<strong>CE, 2010, M. et Mme Béligo</strong>) : <strong>immobilier</strong> ; <strong>aménagement de l'homme</strong> ; <strong>affecté à un service public</strong> ou à l'utilité publique. Service public : qualification légale, sinon critère <strong>organique</strong> (lien direct ou indirect avec une personne publique : régie ou délégation) et <strong>finaliste</strong> (intérêt général). La gratuité n'est pas un critère</td><td>Un bâtiment : immeuble, construit par l'homme (un banc dans une cour d'école ne serait pas un immeuble) ; affecté au <strong>service public de l'emploi</strong>, qualifié par la loi (<strong>art. L. 5311 du code du travail</strong>). Vérifier <strong>chaque</strong> critère</td></tr>
+    <tr><td><strong>Défaut d'entretien</strong></td><td>Notion large. Ex. : défaut d'<strong>éclairage</strong> (<strong>CE, 1968, Ville de Vienne</strong>, spectateur tombé dans un théâtre)</td><td>Manque de <strong>luminosité</strong> et <strong>dalle surélevée</strong>. On n'attend pas une vigilance particulière d'un usager venu à un rendez-vous (≠ travaux signalés sur un trottoir)</td></tr>
+    <tr><td><strong>Faute présumée</strong></td><td>Quand la victime est un <strong>usager</strong>, la faute est <strong>présumée</strong> (<strong>CE, 1967, Ministre des Travaux publics c. Dlle Labat</strong>) : inversion de la charge de la preuve ; présomption <strong>réfragable</strong>, c'est à l'administration de prouver l'entretien normal</td><td>Il est <strong>usager</strong> (rendez-vous avec un agent). Inutile de démontrer la faute (vétusté, alertes) : ces éléments servent seulement à contrer une tentative de renverser la présomption. Ne pas commencer par là</td></tr>
+    <tr><td><strong>Préjudice</strong></td><td>En droit privé, nomenclature <strong>Dintilhac</strong> (patrimoniaux / extrapatrimoniaux). Le JA a longtemps gardé sa propre classification, moins favorable (<strong>CE, avis, 2007, Lagier et consorts Guignon</strong>), et s'en rapproche (<strong>CE, 2013, Ministre de la Défense c. Hamblin</strong>)</td><td><strong>Patrimoniaux</strong> : frais d'opération (reste à charge), perte de revenus (ITT), frais d'expertise. <strong>Extrapatrimoniaux</strong> : souffrances, préjudice esthétique (cicatrice), préjudice moral</td></tr>
+    <tr><td><strong>Lien de causalité</strong></td><td>Le JA retient surtout la <strong>causalité adéquate</strong> : seules les conséquences prévisibles du fait générateur</td><td>Direct et certain : il trébuche sur la dalle à cause du manque de lumière : c'est le défaut d'entretien qui cause le dommage</td></tr>
+  </tbody></table></div>
+  <div class="f-text"><strong>Conclusion</strong> : il peut engager la responsabilité de l'administration au titre du régime du défaut d'entretien de l'ouvrage public, toutes les conditions étant remplies (faute, préjudice, lien de causalité). Une mutuelle ou un assureur qui a payé pourrait se retourner contre l'administration.</div>
+
+  <div class="sub">2. La note de service de la direction de la DDETS constitue-t-elle un acte administratif ?</div>
+  <div class="f-text">La question n'est pas celle de l'effet notable (pas un document de portée générale), mais celle des <strong>mesures d'ordre intérieur</strong> (MOI) : elles organisent le service, n'affectent normalement pas la situation des individus et <strong>ne sont pas justiciables</strong> (ex. : un changement de salle de TD). Ce n'est pas non plus une mesure de <strong>police</strong> (la direction n'en a pas le pouvoir) : inutile de requalifier, il suffit de dire que c'est un acte administratif justiciable.</div>
+  <div class="trio two">
+    <div><b>1</b><strong>Réduction du champ des MOI</strong> : <strong>CE, 1995, Hardouin et Marie</strong> (milieu militaire et carcéral ; ex. placement d'un détenu en cellule disciplinaire, privé de promenade) : une mesure qui porte atteinte à un droit ou une liberté n'est plus une MOI. Il s'agit d'éviter les <strong>sanctions déguisées</strong>, qui échapperaient à la motivation obligatoire</div>
+    <div><b>2</b><strong>CE, 2015, Mme B.</strong> (synthèse) : ne sont pas des MOI les mesures qui affectent les <strong>attributions</strong>, les <strong>droits et prérogatives statutaires</strong>, l'<strong>exercice des droits et libertés fondamentaux</strong>, ou entraînent une perte de <strong>rémunération</strong> ou de <strong>responsabilités</strong> (exemples, non cumulatifs). Les autres sont des MOI non justiciables, <strong>sauf si elles traduisent une discrimination</strong>. (Agente isolée dans un autre immeuble : pas de discrimination retenue)</div>
+  </div>
+  <div class="f-text"><strong>CE, Mme H.</strong> : retrait des clés du local syndical et interdiction d'affichage = atteinte à la <strong>liberté syndicale</strong>, donc pas une MOI. <strong>Application</strong> : présentée comme une réorganisation pour travaux, la note, faute d'<strong>alternative</strong>, empêche toute activité syndicale : elle porte atteinte à une liberté fondamentale, ce n'est pas une MOI. <strong>Et même</strong> si le juge y voyait une MOI, le climat tendu avec les syndiqués permet de soutenir qu'elle traduit une <strong>discrimination</strong>. La note est justiciable.</div>
+
+  <div class="sub">3. Devait-elle répondre aux questions posées en conseil de discipline ?</div>
+  <div class="ng">
+    <div class="nc"><h4>Droits de la défense</h4><p>Principe général du droit : <strong>CE, 1944, Dame veuve Trompier-Gravier</strong>.</p></div>
+    <div class="nc"><h4>CC, octobre 2024, M. Yannick L. (QPC)</h4><p>L'<strong>art. 9 DDHC</strong> (présomption d'innocence, nul n'est tenu de s'accuser) s'applique aussi aux <strong>sanctions administratives</strong> et procédures <strong>disciplinaires</strong> : droit de se taire.</p></div>
+    <div class="nc"><h4>CE, 19 décembre 2024</h4><p>§3 : l'agent poursuivi doit être informé de son <strong>droit de se taire</strong>. §4 : à défaut, la sanction est <strong>annulée</strong> seulement si ses déclarations ont été <strong>décisives</strong> dans le prononcé de la sanction.</p></div>
+  </div>
+  <div class="f-text"><strong>Application</strong> : elle croyait devoir répondre (le principe d'<strong>obéissance hiérarchique</strong> explique cette croyance), donc elle n'a pas été informée de son droit de se taire ; les questions étaient très ciblées (« pourquoi avez-vous… ») ; la sanction (deux semaines, sans rémunération) repose principalement sur ses déclarations, qui ont donc été décisives : la sanction encourt l'<strong>annulation</strong>. Ne pas faire l'inventaire de tous les droits de la défense : répondre à la question posée.</div>
+  <div class="f-retenir"><strong>Fiche réflexe</strong><ul>
+    <li>Moyens : externe (incompétence, procédure : Danthony/CFDT, forme : L. 211-2 CRPA) / interne (détournement, violation de la loi : base légale, erreur de droit, faits, qualification) · substitutions</li>
+    <li>Justiciabilité : grief · effet notable (Fairvesta, Numericable 2016 ; GISTI 2020) · MOI (Hardouin et Marie 1995 ; Mme B. 2015 : discrimination)</li>
+    <li>Ouvrage public : 3 critères (2010) · défaut d'entretien (Béthoncourt 1992, Ville de Vienne 1968) · usager = faute présumée (Labat 1967) · préjudices (Lagier 2007, Hamblin 2013) · causalité adéquate</li>
+    <li>Droit de se taire : art. 9 DDHC (CC 2024) · CE 19 déc. 2024 : annulation si déclarations décisives · Trompier-Gravier 1944</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s3">← Séance 3</label><label for="r-s5">Séance 5 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s5"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">TD · Séance 5</div><h2>L'office des différents juges : la liberté de manifester</h2></div>
+  <div class="one">Tous les juges pratiquent le <strong>contrôle de proportionnalité</strong>, mais pas avec la même intensité : selon le <strong>droit</strong> en jeu (CC), la <strong>mesure</strong> (JA), le risque d'<strong>immixtion</strong> (Cour EDH). En urgence, contre une interdiction de manifester : <strong>référé liberté</strong> et/ou <strong>référé suspension</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 5 points</div><ol>
+    <li>Juges internes : <strong>adaptée, nécessaire, proportionnée</strong> (CE 2011, Association pour la promotion de l'image ; CC 2008, Rétention de sûreté).</li>
+    <li>Cour EDH : <strong>prévue par la loi</strong>, <strong>but légitime</strong>, <strong>nécessaire dans une société démocratique</strong>.</li>
+    <li>CC : contrôle <strong>maximum</strong> (triple test) pour les droits de premier rang, <strong>normal</strong> (double test) pour les autres.</li>
+    <li>JA : contrôle in concreto, hostile aux mesures <strong>générales</strong> (couvre-feux pour mineurs).</li>
+    <li>Cour EDH : <strong>marge nationale d'appréciation</strong>, d'autant plus large que le <strong>consensus</strong> européen est faible (Vo c. France).</li>
+  </ol></div>
+
+  <div class="sec">Le contrôle de proportionnalité : principe et mise en œuvre</div>
+  <div class="f-text">Il vérifie une mise en balance juste entre les droits et libertés et des intérêts antagonistes, publics ou privés (le juge judiciaire l'exerce aussi, comme juge de la conventionnalité).</div>
+  <div class="sub">I. Les paramètres du contrôle</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Juges internes (CC et JA)</div><p>La mesure doit être <strong>adaptée</strong> (elle permet d'atteindre le but légitime), <strong>nécessaire</strong> (le moyen le moins attentatoire possible) et <strong>proportionnée</strong> (ses inconvénients ne sont pas excessifs au regard du but). JA : contrôle poussé depuis <strong>Benjamin (1933)</strong>, mais formule explicite plus tardive (<strong>CE, 2011, Association pour la promotion de l'image</strong>). CC : le contrôle traverse tout son office ; formule explicite dans <strong>Rétention de sûreté (2008)</strong>.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Cour EDH (art. 8 à 11, §2)</div><p><strong>Prévue par la loi</strong> : une loi de qualité, accessible et assez précise pour prévoir les conséquences de ses actes (<strong>Sunday Times, 1979</strong>). <strong>But légitime</strong> : liste limitative mais contrôle sommaire (le « vivre ensemble » admis dans <strong>SAS c. France, 2014</strong>). <strong>Nécessaire dans une société démocratique</strong> : contrôle le plus poussé ; « nécessaire » n'est ni « indispensable » ni « utile » ou « souhaitable » (<strong>Handyside, 1976, §48</strong>).</p></div>
+  </div>
+  <div class="sub">II. La mise en œuvre : un contrôle variable</div>
+  <div class="ng">
+    <div class="nc"><h4>Selon le droit : le CC</h4><p><strong>Contrôle maximum</strong> (triple test) pour les droits de <strong>premier rang</strong> : liberté individuelle (2008), liberté d'expression et de communication (2016, M. Vincent R.), liberté de <strong>manifestation</strong> (2019, loi « anticasseurs »), liberté personnelle (2020). <strong>Contrôle normal</strong> (adapté et proportionné, sans la nécessité) pour les droits de <strong>second rang</strong> : propriété (2020, M. Antonio O.), liberté d'entreprendre (2020, Centres commerciaux), environnement sain (2022, FNE).</p></div>
+    <div class="nc"><h4>Selon la mesure : le JA</h4><p>Mesures de police : contrôle <strong>in concreto</strong>, triple test. <strong>Présomption d'illégalité</strong> des mesures trop générales, étendues ou permanentes (<strong>CE, 1997, Communauté tibétaine</strong> : pas d'interdiction générale lors de la visite du président chinois), sauf si c'est la seule solution (<strong>CE, 1968, Époux Leroy</strong> : photographes au Mont-Saint-Michel en haute saison).</p></div>
+    <div class="nc"><h4>Selon le risque d'immixtion : la Cour EDH</h4><p><strong>Subsidiarité</strong> et <strong>marge nationale d'appréciation</strong> (préambule depuis le protocole 15) : la marge de manœuvre reconnue aux États (Spielmann). Critères : nature du droit, de l'ingérence, qualité du processus décisionnel, et surtout le <strong>consensus européen</strong> : plus il est faible, plus la marge est large.</p></div>
+  </div>
+  <div class="f-table-wrap"><table class="f-table"><thead><tr><th>Couvre-feux pour mineurs (liberté d'aller et venir)</th><th>Solution</th></tr></thead><tbody>
+    <tr><td><strong>CE, 2001, Préfet du Loiret</strong> (Orléans : moins de 13 ans, 23 h - 6 h, 4 secteurs, 3 mois)</td><td><strong>Légal</strong> : risques avérés (statistiques, quartier sensible), mesure ciblée, limitée dans le temps et l'espace</td></tr>
+    <tr><td><strong>CE, 2024, Association Le Lakou-LKP</strong> (Guadeloupe : 20 h - 5 h, certains secteurs de Pointe-à-Pitre et des Abymes, 1 mois)</td><td><strong>Légal</strong> : forte hausse de la délinquance chiffrée, plage horaire correspondant aux faits, quartiers ciblés, durée courte, levée anticipée possible, évaluation avant renouvellement</td></tr>
+    <tr><td><strong>CE, 2018, Ligue des droits de l'homme</strong> (Béziers : moins de 13 ans, week-ends et vacances)</td><td><strong>Illégal</strong> : aucun élément précis et circonstancié établissant des risques particuliers ; ce n'est pas le principe du couvre-feu qui est condamné</td></tr>
+    <tr><td><strong>CE, 2026, Vigie Liberté c. Oradour-sur-Glane</strong> (tous les mineurs, 23 h - 6 h, toute la commune)</td><td><strong>Illégal</strong> : trop général, sans ciblage géographique, horaire ni selon l'âge</td></tr>
+  </tbody></table></div>
+  <div class="case"><div class="case-t">Le consensus européen</div>
+    <div class="qa"><div class="qa-q">Marckx c. Belgique, 1979</div><div class="qa-a">La distinction enfant « naturel » / « légitime » viole les art. 8 et 14 ; le consensus n'est pas une simple majorité, mais une <strong>convergence émergente</strong> des droits nationaux, qui réduit la marge.</div></div>
+    <div class="qa"><div class="qa-q">Vo c. France, 2004</div><div class="qa-a">Grossesse interrompue par une erreur médicale (confusion de patientes) ; la requérante invoquait l'art. 2. Faute de consensus sur le statut de l'embryon et du fœtus, la Cour juge « ni souhaitable, ni même possible » de dire si l'enfant à naître est une personne (§89) : <strong>marge large</strong> laissée aux États.</div></div>
+  </div>
+
+  <div class="sec">Cas pratique : l'interdiction individuelle de manifester</div>
+  <div class="case-f" style="border:1.5px solid var(--rb);margin-bottom:1rem">M. Paul B. reçoit le 1er décembre un arrêté lui interdisant de manifester pendant un mois dans tout le département des Bouches-du-Rhône, alors qu'une manifestation a lieu le 6. On lui reproche d'avoir été, il y a plus de six mois, à proximité de personnes commettant des dégradations ; il n'a jamais été condamné. Il veut agir vite et hésite entre référé liberté et référé suspension.</div>
+  <div class="f-text"><strong>Problématique</strong> : les deux procédures de référé sont-elles envisageables dans la situation de M. Paul B., et laquelle est la plus adéquate ?</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Référé suspension (L. 521-1 CJA)</div><p>Trois conditions : une <strong>requête au fond</strong> (REP), l'<strong>urgence</strong>, un <strong>doute sérieux</strong> sur la légalité. Effet : <strong>suspendre</strong> la décision en attendant le jugement au fond. Pas de délai légal (en moyenne <strong>deux semaines</strong>). Les avocats y reprennent les principaux moyens de leur requête ; pratique devenue courante, car elle bloque l'administration.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Référé liberté (L. 521-2 CJA)</div><p><strong>Urgence</strong> + <strong>atteinte grave et manifestement illégale</strong> à une <strong>liberté fondamentale</strong>, par une personne publique ou un organisme privé chargé d'un service public. Effet : <strong>toute mesure</strong> nécessaire à la sauvegarde de la liberté. Le juge statue en <strong>48 heures</strong>. Plus souple dans sa forme (ex. : faire constater l'absence de porte aux toilettes d'une cellule et ordonner des mesures).</p></div>
+  </div>
+  <div class="f-text"><strong>Cumul possible</strong> des deux référés : <strong>CE, 2001, Philippart et Lesage</strong>.</div>
+  <div class="sub">1. L'urgence n'a pas le même sens</div>
+  <div class="f-text"><strong>CE, 2003, Commune de Pertuis</strong> : le législateur a créé deux procédures distinctes, aux conditions différentes. <strong>Référé liberté</strong> : le requérant doit justifier de <strong>circonstances particulières</strong> imposant une décision quasi immédiate, à l'aune du délai de 48 heures (<strong>CE, 2008, Commune du Raincy</strong>). <strong>Référé suspension</strong> : la décision doit préjudicier de manière <strong>suffisamment grave et immédiate</strong> à un intérêt public, à la situation du requérant ou aux intérêts qu'il défend (<strong>CE, 2001, Confédération nationale des radios libres</strong>). Si l'urgence du référé liberté est remplie, <strong>a fortiori</strong> celle du référé suspension (mais l'atteinte manifestement illégale n'implique pas forcément le doute sérieux, les moyens n'étant pas les mêmes).</div>
+  <div class="f-text"><strong>Ici</strong> : arrêté du 1er décembre, manifestation le 6 : l'urgence est caractérisée, même au sens du référé liberté (attendre le fond priverait la mesure de sens).</div>
+  <div class="sub">2. Une liberté fondamentale au sens de l'article L. 521-2</div>
+  <div class="f-text">La notion est <strong>propre au juge administratif</strong> : seule compte sa jurisprudence (pas celle du CC ni de la Cour EDH). Ex. : le droit à un environnement sain, constitutionnel depuis 2004 et invocable en QPC, n'a été reconnu en référé liberté que tardivement. Pour la <strong>liberté de manifestation</strong> : <strong>CE, 13 juin 2020, Ligue des droits de l'homme</strong>.</div>
+  <div class="sub">3. Une atteinte grave et manifestement illégale</div>
+  <div class="f-text">L'arrêté est une <strong>mesure de police administrative</strong> : contrôle de proportionnalité (<strong>Benjamin 1933</strong>), triple test adapté, nécessaire, proportionné (<strong>CE, 2011</strong>), <strong>contrôle maximum in concreto</strong>. Le JA ne supporte pas les mesures générales.</div>
+  <div class="f-text"><strong>Application</strong> : <strong>but et nécessité</strong> douteux : simple proximité avec des casseurs, sans preuve d'un acte ni condamnation, faits anciens de six mois ; il n'est pas susceptible de troubler l'ordre public (argument de la loi à rattacher à la nécessité). <strong>Proportionnalité</strong> : interdiction d'un mois sur <strong>tout le département</strong>, bien trop large ; le CE a annulé des arrêtés pour beaucoup moins. On peut d'ailleurs distinguer un manifestant d'un passant (comme pour les supporters de football identifiables par leur tenue).</div>
+  <div class="f-key"><span><strong>Conclusion</strong> : le <strong>référé liberté</strong> est le plus adéquat (manifestation imminente, liberté fondamentale reconnue, atteinte grave et manifestement illégale) ; un <strong>référé suspension</strong> accompagnant un REP reste possible et cumulable.</span></div>
+  <div class="f-retenir"><strong>Fiche réflexe</strong><ul>
+    <li>Proportionnalité : adaptée, nécessaire, proportionnée (CE 2011, CC 2008) · Cour EDH : loi, but, nécessité (Sunday Times, SAS, Handyside)</li>
+    <li>CC : maximum (1er rang : liberté individuelle, expression, manifestation, liberté personnelle) / normal (propriété, entreprendre, environnement)</li>
+    <li>JA : in concreto, contre les mesures générales (Communauté tibétaine, Époux Leroy) · couvre-feux : Loiret 2001, Lakou 2024 / LDH 2018, Oradour 2026</li>
+    <li>Cour EDH : marge d'appréciation, consensus (Marckx 1979, Vo 2004)</li>
+    <li>Référés : Pertuis 2003, Raincy 2008, radios libres 2001, LDH 13 juin 2020, Philippart et Lesage 2001</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s4">← Séance 4</label><label for="r-home">Accueil →</label></div>
+</div>
+</main></div>
+
+
+</div>
+</body>
+</html>
