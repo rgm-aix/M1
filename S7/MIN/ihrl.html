@@ -1,1 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Human Rights Law — Cours magistral</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
+:root{
+  --r:#8B0000;--rv:#B22222;--rp:#fdf0f0;--rb:#e8c8c8;
+  --n:#1a1a1a;--gf:#2d2d2d;--g:#555;--gc:#f6f8fb;--b:#fefefe;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--b);color:var(--n);font-size:17px;line-height:1.75}
+header{background:var(--n);color:#fff;padding:1.8rem 2rem 1.4rem;border-bottom:4px solid var(--r);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header h1{font-size:clamp(1.3rem,4vw,2rem);font-weight:600}
+header h1 span{color:#B22222}
+header small{color:#aaa;font-size:.82rem;letter-spacing:.06em;display:block;margin-top:.2rem}
+nav{background:var(--r);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav ul{list-style:none;display:flex;flex-wrap:nowrap;min-width:max-content}
+.nav-radio{display:none}
+nav label{display:block;padding:.65rem .85rem;color:rgba(255,255,255,.82);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+.page-content{display:none}
+.f-seq{display:flex;flex-direction:column;gap:.6rem;margin:.8rem 0 1rem}
+.f-seq-item{display:flex;gap:.8rem;align-items:flex-start;background:var(--gc);padding:.7rem .9rem;border-left:3px solid var(--r);font-size:.91rem;color:var(--gf);line-height:1.65}
+.f-seq-num{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:var(--r);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.82rem;margin-top:.1rem}
+.f-seq-item>div:last-child{flex:1;min-width:0}
+.f-seq-item strong{color:var(--r)}
+ol.f-list{counter-reset:li}
+ol.f-list>li{counter-increment:li}
+ol.f-list>li::before{content:counter(li) '.';font-weight:700}
+.exam-box{border:1.5px solid var(--rb);background:var(--b);padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem;color:var(--gf)}
+.exam-box strong.t{display:block;color:var(--r);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.4rem}
+.exam-box ul{list-style:none;padding:0}
+.exam-box li{padding:.12rem 0 .12rem 1rem;position:relative}
+.exam-box li::before{content:'—';position:absolute;left:0;color:var(--r)}
 
+
+
+
+
+
+
+
+
+.part-title{font-size:1.3rem;font-weight:700;color:var(--r);margin:3rem 0 1.2rem;padding-bottom:.4rem;border-bottom:2px solid var(--r)}
+.part-title:first-of-type{margin-top:1rem}
+
+#home{padding:2.5rem 2.5rem 4rem}
+.home-intro{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--rb)}
+.home-intro h2{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:700;margin-bottom:.4rem}
+.home-intro p{color:var(--g);font-size:.95rem;max-width:620px;margin:0 auto}
+.home-section-title{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin:2rem 0 .9rem;padding-bottom:.3rem;border-bottom:1px solid var(--rb)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+label.card{display:block;background:var(--b);border:1.5px solid var(--rb);border-top:4px solid var(--r);padding:1.2rem 1.1rem 1rem;cursor:pointer;color:inherit;transition:box-shadow .15s}
+label.card:hover{box-shadow:0 4px 18px rgba(139,0,0,.13)}
+label.card .card-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.3rem}
+label.card h3{font-size:.95rem;font-weight:700;color:var(--r);margin-bottom:.2rem;line-height:1.35}
+label.card p{font-size:.8rem;color:var(--g);line-height:1.4}
+label.card-plan{display:block;background:var(--n);border-top:4px solid var(--r);padding:1.2rem 1.1rem 1rem;cursor:pointer;color:#fff;transition:opacity .15s}
+label.card-plan:hover{opacity:.9}
+label.card-plan .card-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-bottom:.3rem}
+label.card-plan h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+label.card-plan p{font-size:.8rem;color:#aaa;line-height:1.4}
+
+main{max-width:100%;margin:0 auto;padding:2.2rem 2.5rem 5rem}
+label.btn-home{display:inline-block;background:transparent;border:1.5px solid rgba(139,0,0,.3);color:var(--rv);padding:.4rem 1rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+
+.mindmap-container{width:100%;overflow-x:auto;padding:1.5rem 0}
+.mindmap-scroll{min-width:900px}
+.root-node{display:flex;align-items:center;justify-content:center;margin-bottom:2rem}
+.root-node .node-box{background:var(--n);color:#fff;padding:.9rem 2rem;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-align:center;border-bottom:3px solid var(--r)}
+.root-node .node-box small{display:block;color:#aaa;font-size:.72rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
+.single-col{display:flex;flex-direction:column;gap:1.5rem;align-items:stretch}
+.partie-block{border:2px solid var(--r);background:#fff}
+.partie-header{background:var(--r);color:#fff;padding:.6rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.partie-body{padding:.8rem;display:flex;flex-direction:column;gap:.7rem}
+.chap-block{border:1px solid var(--rb);background:#fff}
+.chap-header{background:var(--gc);border-bottom:1px solid var(--rb);padding:.35rem .7rem;font-size:.73rem;font-weight:700;color:var(--r);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;list-style:none}
+.chap-header::-webkit-details-marker{display:none}
+.chap-toggle::after{content:'▸';color:var(--r);font-size:.8rem}
+details[open] .chap-toggle::after{content:'▾'}
+.chap-body{padding:.55rem .7rem;display:flex;flex-direction:column;gap:.3rem}
+.section-item{padding:.28rem .5rem .28rem .85rem;border-left:2px solid var(--rb);font-size:.82rem;color:var(--gf);display:flex;flex-direction:column;gap:.18rem}
+.section-label{font-weight:700;color:var(--rv);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.section-name{font-size:.84rem;color:var(--gf);font-weight:600}
+.para-list{margin-top:.22rem;padding-left:.7rem;display:flex;flex-direction:column;gap:.12rem}
+.para-item{font-size:.78rem;color:var(--g);position:relative;padding-left:.9rem;line-height:1.4}
+.para-item::before{content:'§';position:absolute;left:0;color:var(--r);font-weight:700;font-size:.7rem}
+.plan-fiche-link{display:inline-block;margin-top:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--r);padding:.18rem .55rem;cursor:pointer;border:none;font-family:inherit}
+
+/* FICHES */
+.fiche-page{max-width:840px;margin:0 auto}
+.fiche-header{margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid var(--r)}
+.fiche-meta{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:.35rem}
+.fiche-header h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;color:var(--n)}
+.fiche-intro{margin-top:.9rem;font-size:.93rem;color:var(--g);line-height:1.65;font-style:italic;padding:.7rem 1rem;background:var(--gc);border-left:3px solid var(--rb)}
+
+.f-bloc{margin-bottom:2.4rem}
+.f-bloc-title{font-size:1.05rem;font-weight:700;color:#fff;background:var(--n);padding:.5rem .9rem;margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
+.f-bloc-title .f-num{background:var(--r);padding:.1rem .5rem;font-size:.75rem;letter-spacing:.07em;white-space:nowrap}
+.f-sous{margin-bottom:1.5rem;padding-left:1.1rem;border-left:3px solid var(--r)}
+.f-sous-title{font-size:.98rem;font-weight:700;color:var(--r);margin-bottom:.6rem;padding-bottom:.25rem;border-bottom:1px dotted var(--rb)}
+.f-sous2{margin-bottom:1rem;padding-left:.9rem;border-left:2px solid var(--rb)}
+.f-sous2-title{font-size:.9rem;font-weight:700;color:var(--gf);margin-bottom:.4rem}
+.f-text{font-size:.92rem;color:var(--gf);line-height:1.75;margin-bottom:.55rem}
+.f-list{list-style:none;padding:0;margin:.3rem 0 .6rem .1rem}
+.f-list li{font-size:.91rem;color:var(--gf);line-height:1.65;padding:.15rem 0 .15rem 1.1rem;position:relative}
+.f-list li::before{content:'—';position:absolute;left:0;color:var(--r);font-weight:700}
+.f-list li strong{color:var(--r)}
+.f-alerte{background:#fffbf0;border-left:4px solid #c47900;padding:.75rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--gf)}
+.f-alerte strong:first-child{color:#9a5e00;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+.f-exemple{background:var(--gc);border-left:3px solid #888;padding:.7rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--g)}
+.f-exemple strong:first-child{color:var(--gf);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:.2rem}
+.f-comp{background:#f2f5fa;border-left:4px solid #4a6a8a;padding:.75rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;line-height:1.65;color:var(--gf)}
+.f-comp strong:first-child{color:#2f4a66;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+.f-key{background:var(--rp);border:1.5px solid var(--rb);padding:.65rem 1rem;margin:.5rem 0 .9rem;font-size:.91rem;line-height:1.65;color:var(--gf);display:flex;align-items:baseline;gap:.6rem}
+.f-key::before{content:'→';color:var(--r);font-weight:700;flex-shrink:0;font-size:1rem}
+.f-table-wrap{overflow-x:auto;margin:.6rem 0 .9rem}
+.f-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.f-table thead tr{background:var(--n);color:#fff}
+.f-table thead th{padding:.5rem .8rem;text-align:left;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.f-table tbody tr:nth-child(even){background:var(--gc)}
+.f-table tbody td{padding:.45rem .8rem;border-bottom:1px solid var(--rb);vertical-align:top}
+.f-table tbody td:first-child{font-weight:700;color:var(--r)}
+.f-retenir{background:var(--rp);border-left:4px solid var(--r);padding:.9rem 1.1rem;margin-top:1.8rem;font-size:.91rem;line-height:1.7;color:var(--gf)}
+.f-retenir strong{color:var(--r);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+.f-retenir ul{list-style:none;padding:0;margin:.3rem 0}
+.f-retenir ul li{padding:.1rem 0 .1rem 1rem;position:relative;font-size:.9rem}
+.f-retenir ul li::before{content:'✓';position:absolute;left:0;color:var(--r);font-weight:700;font-size:.78rem}
+.fiche-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rb)}
+.fiche-nav label{color:var(--rv);cursor:pointer;font-size:.85rem}
+.f-vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.5rem 0 1rem}
+.f-vs-col{padding:.7rem .9rem;font-size:.86rem;border:1.5px solid var(--rb)}
+.f-vs-col-title{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--r);margin-bottom:.4rem}
+.f-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.f-step{background:var(--r);color:#fff;padding:.3rem .7rem;font-size:.8rem;font-weight:600}
+.f-quote{border-left:3px solid var(--r);padding:.5rem 1rem;margin:.5rem 0 .9rem;font-size:.88rem;font-style:italic;color:var(--g);background:var(--rp)}
+.f-quote cite{display:block;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-top:.3rem}
+.syl{margin:.4rem 0 1rem;border:1.5px solid var(--rb)}
+.syl div{padding:.5rem .9rem;font-size:.88rem;line-height:1.65;border-bottom:1px solid var(--rb)}
+.syl div:last-child{border-bottom:none}
+.syl b{display:inline-block;min-width:6.5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--r)}
+.syl .q{background:var(--n);color:#fff;font-weight:600}
+.syl .q b{color:#e8a0a0}
+.syl .c{background:var(--rp)}
+
+footer{background:var(--n);color:#777;text-align:center;padding:1.2rem;font-size:.78rem;letter-spacing:.05em;border-top:3px solid var(--r);margin-top:2rem}
+footer span{color:#B22222}
+
+@media(max-width:900px){
+  .mindmap-scroll{min-width:unset}
+  main{padding:1.4rem .9rem 4rem}
+  header{padding:1.2rem 1rem 1rem}
+  nav label{padding:.55rem .5rem;font-size:.68rem}
+  #home{padding:1.8rem 1rem 3rem}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .f-vs{grid-template-columns:1fr}
+}
+@media(max-width:480px){.cards-grid{grid-template-columns:1fr}}
+
+.f-seq-num.yr{flex:0 0 auto;width:auto;padding:0 .5rem;border-radius:3px}
+
+.qz{max-width:760px;margin:0 auto}
+.qz-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.qz-bar button,.qz-act button{font-family:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .9rem;border:1.5px solid var(--r);background:var(--b);color:var(--r);cursor:pointer}
+.qz-bar button.on,.qz-act button:hover{background:var(--r);color:#fff}
+.qz-prog{height:6px;background:var(--rb);margin-bottom:.4rem}
+.qz-prog div{height:100%;background:var(--r);width:0;transition:width .2s}
+.qz-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--g);margin-bottom:.8rem}
+.qz-card{min-height:260px;border:1.5px solid var(--rb);border-top:5px solid var(--r);background:var(--b);padding:1.8rem 1.6rem;cursor:pointer;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 18px rgba(139,0,0,.08);user-select:none}
+.qz-card .tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem}
+.qz-card .txt{font-size:1.12rem;line-height:1.6}
+.qz-card.back{background:var(--rp)}
+.qz-card.back .tag{color:var(--r)}
+.qz-card.back .txt{font-size:1rem}
+.qz-card .hint{margin-top:1.2rem;font-size:.72rem;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.qz-act{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.qz-act .ok{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.qz-act .ko{background:#c26a00;border-color:#c26a00;color:#fff}
+.qz-end{text-align:center;padding:2.5rem 1rem;border:1.5px solid var(--rb);font-size:1.05rem}
+@media(max-width:480px){.qz-card{padding:1.3rem 1.1rem}}
+
+.ar-card .ref{font-size:1.7rem;font-weight:700;color:var(--r);text-align:center}
+.ar-card .code{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g);text-align:center;margin-top:.4rem}
+
+.fiche-header{border-bottom:none;margin-bottom:.4rem;padding-bottom:0}
+.one{font-size:1.12rem;line-height:1.6;text-align:center;padding:1.1rem 1.3rem;margin:0 0 1.6rem;border-top:3px solid var(--r);border-bottom:3px solid var(--r);color:var(--n)}
+.one strong{color:var(--r)}
+.ess{background:var(--n);color:#eee;padding:1rem 1.3rem 1.1rem;margin-bottom:2rem}
+.ess-t{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#e8a0a0;font-weight:700;margin-bottom:.5rem}
+.ess ol{list-style:none;counter-reset:e;padding:0}
+.ess li{counter-increment:e;position:relative;padding:.25rem 0 .25rem 2rem;font-size:.95rem;line-height:1.55}
+.ess li::before{content:counter(e);position:absolute;left:0;top:.3rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--r);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ess strong{color:#fff}
+.sec{font-size:1.15rem;font-weight:700;color:var(--r);margin:2.2rem 0 .9rem;padding-bottom:.3rem;border-bottom:2px solid var(--r)}
+.sub{font-weight:700;font-size:.95rem;margin:1rem 0 .5rem;color:var(--gf)}
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:.4rem 0 1rem}
+.nc{border:1.5px solid var(--rb);border-top:4px solid var(--r);background:#fff;padding:.8rem .95rem}
+.nc h4{font-size:.98rem;color:var(--r);margin-bottom:.3rem}
+.nc p{font-size:.88rem;line-height:1.55;color:var(--gf);margin-bottom:.4rem}
+.nc.ok{border-top-color:#2f6b3a}.nc.ok h4{color:#2f6b3a}
+.nc.ko{border-top-color:#c26a00}.nc.ko h4{color:#9a5e00}
+.ref{display:inline-block;background:var(--n);color:#fff;font-size:.7rem;letter-spacing:.04em;padding:.08rem .5rem;margin:.1rem .1rem 0 0}
+.ref-line{margin:-.2rem 0 .8rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.5rem 0 .8rem}
+.trio.two{grid-template-columns:1fr 1fr}
+.trio div{background:var(--rp);border:1.5px solid var(--rb);padding:.75rem .9rem;font-size:.9rem;line-height:1.5}
+.trio b{display:block;color:var(--r);font-size:1.3rem;line-height:1}
+.tl{border-left:3px solid var(--r);margin:.6rem 0 1rem;padding-left:1rem}
+.tl div{position:relative;padding:.35rem 0;font-size:.9rem}
+.tl b{display:inline-block;min-width:3.4rem;color:#fff;background:var(--r);text-align:center;font-size:.78rem;padding:.05rem .3rem;margin-right:.6rem}
+.case{border:2px solid var(--n);margin:1.4rem 0 1.6rem}
+.case-t{background:var(--n);color:#fff;font-weight:700;padding:.5rem .9rem;font-size:.95rem}
+.case-f{background:var(--gc);padding:.75rem .95rem;font-size:.88rem;font-style:italic;color:var(--g);border-bottom:1px solid var(--rb)}
+.case .f-text,.case .f-table-wrap{padding:0 .95rem}
+.case .f-text{margin-top:.6rem}
+.qa{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--rb)}
+.qa:last-child{border-bottom:none}
+.qa-q{background:var(--rp);padding:.65rem .9rem;font-weight:700;font-size:.88rem;color:var(--r)}
+.qa-a{padding:.65rem .9rem;font-size:.88rem;line-height:1.6}
+.qa-a b{color:var(--n)}
+@media(max-width:700px){.trio,.trio.two{grid-template-columns:1fr}.qa{grid-template-columns:1fr}}
+
+#r-s1:checked~.wrap #home-content,
+#r-s2:checked~.wrap #home-content,
+#r-s3:checked~.wrap #home-content,
+#r-s4:checked~.wrap #home-content,
+#r-s5:checked~.wrap #home-content,
+#r-s6:checked~.wrap #home-content,
+#r-s7:checked~.wrap #home-content,
+#r-s8:checked~.wrap #home-content,
+#r-s9:checked~.wrap #home-content{display:none}
+#r-s1:checked~.wrap #page-s1{display:block}
+#r-s2:checked~.wrap #page-s2{display:block}
+#r-s3:checked~.wrap #page-s3{display:block}
+#r-s4:checked~.wrap #page-s4{display:block}
+#r-s5:checked~.wrap #page-s5{display:block}
+#r-s6:checked~.wrap #page-s6{display:block}
+#r-s7:checked~.wrap #page-s7{display:block}
+#r-s8:checked~.wrap #page-s8{display:block}
+#r-s9:checked~.wrap #page-s9{display:block}
+#r-home:checked~.wrap .nav-home,
+#r-s1:checked~.wrap .nav-s1,
+#r-s2:checked~.wrap .nav-s2,
+#r-s3:checked~.wrap .nav-s3,
+#r-s4:checked~.wrap .nav-s4,
+#r-s5:checked~.wrap .nav-s5,
+#r-s6:checked~.wrap .nav-s6,
+#r-s7:checked~.wrap .nav-s7,
+#r-s8:checked~.wrap .nav-s8,
+#r-s9:checked~.wrap .nav-s9{color:#fff!important;background:rgba(255,255,255,.15)!important;border-bottom-color:#fff!important}
+
+.tl-i{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px dashed var(--rb)}
+.tl-i:last-child{border-bottom:none}
+.tl .tl-i div{padding:0}
+.tl-d{line-height:1.35;font-weight:700;color:#fff;background:var(--r);font-size:.78rem;padding:.15rem .4rem;align-self:start;text-align:center}
+.tl-c{font-size:.9rem;line-height:1.55}
+.nc .ref{margin-top:.2rem}
+.home-plan{columns:2;column-gap:2rem;margin:.5rem 0 1rem}
+.home-plan div{break-inside:avoid;margin-bottom:.9rem;font-size:.9rem;line-height:1.5}
+.home-plan b{color:var(--r)}
+@media(max-width:700px){.tl-i{grid-template-columns:1fr}.home-plan{columns:1}}
+</style>
+</head>
+<body>
+<input type="radio" name="page" class="nav-radio" id="r-home" checked>
+<input type="radio" name="page" class="nav-radio" id="r-s1">
+<input type="radio" name="page" class="nav-radio" id="r-s2">
+<input type="radio" name="page" class="nav-radio" id="r-s3">
+<input type="radio" name="page" class="nav-radio" id="r-s4">
+<input type="radio" name="page" class="nav-radio" id="r-s5">
+<input type="radio" name="page" class="nav-radio" id="r-s6">
+<input type="radio" name="page" class="nav-radio" id="r-s7">
+<input type="radio" name="page" class="nav-radio" id="r-s8">
+<input type="radio" name="page" class="nav-radio" id="r-s9">
+
+<div class="wrap">
+<header>
+  <label for="r-home" style="display:block;cursor:pointer">
+    <h1>International <span>Human Rights Law</span></h1>
+    <small>Cours magistral · M1 · Aix-Marseille Université · 2026-2027</small>
+  </label>
+</header>
+<nav>
+  <ul>
+    <li><label class="nav-home" for="r-home">Accueil</label></li>
+    <li><label class="nav-s1" for="r-s1">Séance 1</label></li>
+    <li><label class="nav-s2" for="r-s2">Séance 2</label></li>
+    <li><label class="nav-s3" for="r-s3">Séance 3</label></li>
+    <li><label class="nav-s4" for="r-s4">Séance 4</label></li>
+    <li><label class="nav-s5" for="r-s5">Séance 5</label></li>
+    <li><label class="nav-s6" for="r-s6">Séance 6</label></li>
+    <li><label class="nav-s7" for="r-s7">Séance 7</label></li>
+    <li><label class="nav-s8" for="r-s8">Séance 8</label></li>
+    <li><label class="nav-s9" for="r-s9">Séance 9</label></li>
+  </ul>
+</nav>
+<div id="home-content">
+<div id="home">
+  <div class="home-intro">
+    <h2>International Human Rights Law — Cours magistral</h2>
+    <p>Pr. Hélène Tigroudja (vice-présidente du Comité des droits de l'homme de l'ONU) · Pr. Ludovic Hennebel (membre du Comité des droits économiques, sociaux et culturels)</p>
+  </div>
+  <div class="home-section-title">Les séances</div>
+  <div class="cards-grid">
+    <label class="card" for="r-s1"><div class="card-num">Séance 1 · 15/09</div><h3>The meaning of universality</h3><p>Charte 1945 · DUDH 1948 · universality / universalism / relativism · noyau commun · interdépendance</p></label>
+    <label class="card" for="r-s2"><div class="card-num">Séance 2 · 29/09</div><h3>Les deux Pactes (1966-2026)</h3><p>PIDCP / PIDESC · Protocoles · trois fonctions des treaty bodies · GC 36 et 38</p></label>
+    <label class="card" for="r-s3"><div class="card-num">Séance 3 · 06/10</div><h3>Regional lenses : Europe et Amériques</h3><p>CEDH 1950 et protocoles · Convention américaine 1969 · Déclaration américaine 1948 · Commission et Cour</p></label>
+    <label class="card" for="r-s4"><div class="card-num">Séance 4 · 13/10</div><h3>Le système africain</h3><p>Charte 1981 · Négritude · droits des peuples · Endorois, Ogiek, Ogoni · Commission et Cour · accès</p></label>
+    <label class="card" for="r-s5"><div class="card-num">Séance 5 · 20/10</div><h3>Le système africain (suite)</h3><p>Trafigura · waste colonialism · valeurs africaines, Ubuntu · Maputo et pratiques néfastes</p></label>
+    <label class="card" for="r-s6"><div class="card-num">Séance 6 · 10/11</div><h3>Monde arabe, Asie, interactions</h3><p>Ligue arabe, OCI · ASEAN · Rohingya · pas de hiérarchie · S.A.S. / Yaker</p></label>
+    <label class="card" for="r-s7"><div class="card-num">Séance 7 · 17/11</div><h3>Pratique et urgence (1)</h3><p>Contentieux stratégique · Maria Carmen · histoire · 3 modèles · Guantanamo · 4 conditions · Lawless</p></label>
+    <label class="card" for="r-s8"><div class="card-num">Séance 8 · 24/11</div><h3>Urgence (2)</h3><p>Droits absolus · indérogeables · droit à la vie · avortement · dérogation · restriction (LLN)</p></label>
+    <label class="card" for="r-s9"><div class="card-num">Séance 9 · 01/12</div><h3>Conclusion générale</h3><p>Pushbacks · réussites · backlash · mise en œuvre · défis · examen</p></label>
+  </div>
+
+  <div class="home-section-title">L'examen</div>
+  <div class="ng">
+    <div class="nc"><h4>QCM</h4><p>Noté sur 20, <strong>une seule bonne réponse</strong>, <strong>pas de point négatif</strong>, plus de questions que de points (par exemple 25). Volontairement le plus simple possible. Questions des années précédentes sur Ametys.</p></div>
+    <div class="nc"><h4>Erasmus</h4><p>Examen <strong>oral</strong> sur une liste fermée de questions : tirage d'un numéro, présentation en 10 minutes au plus.</p></div>
+    <div class="nc"><h4>Ce qu'il faut savoir</h4><p>Où siège chaque organe, une ou deux décisions par juridiction, les treaty bodies, la chronologie, la nature juridique des textes. Ne pas raisonner en « générations » de droits.</p></div>
+  </div>
+
+  <div class="home-section-title">Carte des systèmes</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Système</th><th>Organisation</th><th>Texte</th><th>Organes · siège</th><th>Plainte individuelle</th></tr>
+    <tr><td><strong>Universel</strong></td><td>ONU (1945), <strong>193 États</strong></td><td>DUDH 1948 (résolution) · 9 traités dont PIDCP et PIDESC 1966</td><td>Treaty bodies (Comité des droits de l'homme, Comité DESC…), procédures spéciales, EPU · Genève</td><td>Oui, si l'État a accepté (Protocoles)</td></tr>
+    <tr><td><strong>Européen</strong></td><td>Conseil de l'Europe (1949), <strong>46 États</strong></td><td>CEDH 1950 + 16 protocoles</td><td>Cour EDH · Strasbourg (Commission supprimée en 1998)</td><td>Oui, accès direct</td></tr>
+    <tr><td><strong>Interaméricain</strong></td><td>OEA (1948)</td><td>Déclaration américaine (mai 1948) · Convention 1969 (pas US, Canada, Cuba)</td><td>Commission · Washington ; Cour · San José</td><td>Devant la Commission, qui seule saisit la Cour</td></tr>
+    <tr><td><strong>Africain</strong></td><td>OUA 1963 → UA 2002, <strong>55 États</strong></td><td>Charte 1981 (54 parties, pas le Maroc) · Protocole de Ouagadougou 1998 · Maputo 2003</td><td>Commission · Banjul ; Cour · Arusha</td><td>Commission : oui · Cour : si déclaration art. 34 §6 (7 États)</td></tr>
+    <tr><td><strong>Arabe</strong></td><td>Ligue des États arabes (1945), <strong>22 États</strong></td><td>Charte arabe 2004, en vigueur 2008 (16 parties)</td><td>Comité arabe (7 experts) ; Cour prévue en 2014, jamais créée</td><td>Non</td></tr>
+    <tr><td><strong>Islamique</strong></td><td>OCI (1969), <strong>57 États</strong></td><td>Déclaration du Caire (droits soumis à la charia)</td><td>—</td><td>Non</td></tr>
+    <tr><td><strong>Asie du Sud-Est</strong></td><td>ASEAN (Bangkok 1967), <strong>11 États</strong></td><td>Déclaration 2012 (non contraignante)</td><td>Organe intergouvernemental</td><td>Non</td></tr>
+  </table></div>
+
+  <div class="home-section-title">Chronologie</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1945</div><div class="tl-c">Charte des Nations unies, <strong>art. 1 §3</strong> : « acte de naissance » du droit international des droits de l'homme · Ligue arabe</div></div>
+    <div class="tl-i"><div class="tl-d">1948</div><div class="tl-c">OEA · Déclaration américaine (mai) · <strong>DUDH</strong> (10 décembre)</div></div>
+    <div class="tl-i"><div class="tl-d">1949 / 1950</div><div class="tl-c">Conseil de l'Europe / <strong>CEDH</strong> (4 novembre 1950)</div></div>
+    <div class="tl-i"><div class="tl-d">1961</div><div class="tl-c"><strong>Lawless c. Irlande</strong>, premier arrêt de la Cour EDH</div></div>
+    <div class="tl-i"><div class="tl-d">1966 / 1976</div><div class="tl-c">Les deux <strong>Pactes</strong> adoptés le même jour / entrée en vigueur</div></div>
+    <div class="tl-i"><div class="tl-d">1967 · 1969</div><div class="tl-c">ASEAN (Bangkok) · <strong>Convention américaine</strong> · OCI</div></div>
+    <div class="tl-i"><div class="tl-d">1981</div><div class="tl-c"><strong>Charte africaine</strong> (en vigueur 1986)</div></div>
+    <div class="tl-i"><div class="tl-d">1998 / 2004</div><div class="tl-c">Protocole n° 11 (fin de la Commission européenne) · Protocole de Ouagadougou (en vigueur 2004)</div></div>
+    <div class="tl-i"><div class="tl-d">2003 · 2004</div><div class="tl-c">Avis consultatif de la Cour IDH (non-discrimination jus cogens) · Maputo · Charte arabe (en vigueur 2008)</div></div>
+    <div class="tl-i"><div class="tl-d">2009</div><div class="tl-c">Premier arrêt de la Cour africaine (15 décembre)</div></div>
+    <div class="tl-i"><div class="tl-d">2012 · 2014 · 2018</div><div class="tl-c">Déclaration ASEAN · S.A.S. c. France · GC 36 et Yaker c. France</div></div>
+    <div class="tl-i"><div class="tl-d">2023</div><div class="tl-c">Arrêt Trafigura de la Cour africaine</div></div>
+  </div>
+</div>
+</div>
+
+<div class="page-content" id="page-s1"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 1 · 15 septembre</div><h2>The meaning of universality: a critical appraisal</h2></div>
+  <div class="one">Chacun a des droits <strong>parce qu'il est humain</strong> : c'est l'<strong>universality</strong>. Mais cela ne veut pas dire que tout le monde comprend ces droits de la même façon (<strong>universalism</strong>). Entre l'universalisme imposé et le <strong>relativisme</strong> culturel, la voie est celle d'un <strong>noyau commun</strong> et du <strong>dialogue</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel en 6 points</div><ol>
+    <li>La <strong>Charte des Nations unies (1945)</strong> est l'« acte de naissance » du droit international des droits de l'homme : <strong>art. 1 §3</strong>.</li>
+    <li>La <strong>DUDH (10 décembre 1948)</strong> n'est <strong>pas un traité</strong> : c'est une résolution de l'Assemblée générale, adoptée par un vote. Mais une partie de son contenu reflète le <strong>droit coutumier</strong>.</li>
+    <li><strong>Universality</strong> : être humain suffit, sans condition de nationalité, de sexe, d'âge… On distingue la <strong>jouissance</strong> (universelle) de l'<strong>exercice</strong> (qui peut être limité).</li>
+    <li><strong>Universalism</strong> : supposer que les droits sont compris partout de la même façon. Risque : imposer une vision (logique « civilisatrice », coloniale).</li>
+    <li><strong>Relativism</strong> : tout dépend de la culture. Risque : vider les droits de leur sens. Solution : un <strong>common core</strong> (jus cogens) + dialogue.</li>
+    <li><strong>Interdependence</strong> et <strong>indivisibility</strong> : oubliez les « générations » de droits pour l'examen.</li>
+  </ol></div>
+
+  <div class="sec">I. L'émergence de l'universalité</div>
+  <div class="f-text">Avant 1945, le droit international ne régit que les relations entre États : la façon dont un État traite sa population est une <strong>affaire intérieure</strong>. La <strong>Charte des Nations unies</strong> (1945) crée une organisation dont l'objet principal est la paix et la sécurité collective (Conseil de sécurité), mais son <strong>article 1 §3</strong> mentionne les <strong>droits de l'homme</strong>, l'<strong>égalité entre hommes et femmes</strong> (surprenant pour 1945), la promotion de la justice et la <strong>non-discrimination</strong>. C'est une révolution : le traitement de la population devient une <strong>question internationale</strong>.</div>
+  <div class="f-key"><span><strong>À retenir pour l'examen</strong> : l'art. 1 §3 de la Charte est la <strong>base juridique</strong> (« birth certificate ») du droit international des droits de l'homme. Mais la Charte ne donne <strong>aucune liste</strong> de droits.</span></div>
+  <div class="f-text">Aujourd'hui, plusieurs États revendiquent à nouveau que le traitement des migrants, des femmes, des personnes LGBT ou handicapées relève de leur seule compétence interne : un retour au monde d'avant 1945.</div>
+
+  <div class="sec">II. La DUDH et sa valeur juridique</div>
+  <div class="trio">
+    <div><b>Forme</b>Une <strong>résolution</strong> de l'Assemblée générale (217 A) avec la Déclaration en annexe : <strong>pas un traité</strong>, donc rien à ratifier (dire qu'un État « n'a pas ratifié la DUDH » est une erreur)</div>
+    <div><b>Adoption</b>En trois ans seulement (1945-1948), par une cinquantaine d'États (beaucoup étaient encore des colonies). Par un <strong>vote</strong> (et non par consensus), en pleine guerre froide, ce qui a permis un texte ambitieux</div>
+    <div><b>Substance</b>Certaines dispositions sont aujourd'hui considérées comme du <strong>droit coutumier</strong>, source obligatoire. Elle est citée dans le <strong>préambule</strong> de presque tous les traités ultérieurs (CEDH, Pactes…) et sert de référence à l'<strong>Examen périodique universel</strong></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>Consensus</h4><p>Pas de vote : on cherche un texte sans objection. Bon pour l'ambiance diplomatique, mais pousse vers un contenu <strong>peu ambitieux</strong> (« low profile »).</p></div>
+    <div class="nc"><h4>Vote</h4><p>Permet de garder un texte <strong>ambitieux</strong>, à condition d'être sûr d'avoir une majorité. On garde trace des votes pour, contre et des abstentions. C'est l'option retenue en 1948.</p></div>
+  </div>
+
+  <div class="sec">III. Universality et universalism</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Universality</div><p>Tout être humain a des droits du seul fait de son <strong>appartenance à la famille humaine</strong> (préambule et art. 1 DUDH). <strong>Aucune condition</strong> : ni nationalité (les apatrides ont des droits), ni sexe, ni âge (les enfants), ni statut migratoire. Elle porte sur <strong>qui</strong> a des droits.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Universalism</div><p>L'idée que les droits sont <strong>définis et compris de la même façon</strong> partout et par tous. Elle porte sur <strong>comment</strong> on les comprend. Critique : la DUDH ne reposerait pas sur des valeurs universelles mais sur des valeurs <strong>universalistes</strong> (occidentales).</p></div>
+  </div>
+  <div class="f-text"><strong>Jouissance et exercice</strong> : la jouissance est universelle ; l'exercice peut être limité parce que nous vivons en société (contrat social). Certains droits sont <strong>absolus</strong> (dignité, intégrité : même un criminel ne peut être torturé) ; d'autres sont relatifs (liberté d'expression). Le <strong>fondement</strong> des droits (religion, droit naturel, reconnaissance par l'État) n'est pas tranché par la DUDH.</div>
+  <div class="f-text">En 1948, deux visions s'affrontent : l'approche <strong>occidentale</strong>, individualiste, et l'approche <strong>soviétique</strong>, plus collective. Les peuples colonisés, les peuples autochtones, les rapports à la nature n'avaient pas de place dans la discussion.</div>
+
+  <div class="sec">IV. Les deux risques</div>
+  <div class="ng">
+    <div class="nc ko"><h4>L'imposition culturelle</h4><p>Si un dirigeant croit que sa conception des droits est la seule valable, les droits deviennent un <strong>instrument</strong> pour imposer une vision du monde, comme le projet « civilisateur » colonial qui hiérarchise les cultures (« barbares »). Le vocabulaire même des droits de l'homme vient des Lumières et d'une époque où les empires coloniaux étaient acceptés.</p></div>
+    <div class="nc ko"><h4>Le relativisme culturel</h4><p>Si tout dépend de la culture, il n'y a plus de standard commun : un État peut invoquer sa culture pour échapper au contrôle international (souvent pour les droits des femmes ou des personnes LGBTQ+). Toute invocation de la diversité culturelle n'est pas illégitime pour autant.</p></div>
+  </div>
+  <div class="f-key"><span><strong>L'équilibre</strong> : un <strong>noyau commun</strong> de protection (les normes de <strong>jus cogens</strong>, normes impératives) que l'on ne confond pas avec une interprétation culturelle particulière. Les droits de l'homme sont une <strong>conversation</strong> entre cultures, individus et visions du monde : on ne cherche pas à supprimer le désaccord, mais à créer un espace pour en discuter (ex. : pourquoi certains défendent la peine de mort ? que met-on derrière l'égalité femmes-hommes ?).</span></div>
+  <div class="f-text"><strong>Pluralisme</strong> : pour beaucoup de <strong>peuples autochtones</strong>, le lien entre l'homme et la nature fait déjà partie de leur vision du monde, sans attendre les traités environnementaux. Une même préoccupation peut s'exprimer par d'autres traditions.</div>
+
+  <div class="sec">V. Illustrations</div>
+  <div class="ng">
+    <div class="nc"><h4>Le Comité des droits de l'homme</h4><p>Les États parties au PIDCP présentent des rapports ; le Comité mène un <strong>dialogue interactif</strong> avec la délégation (ex. Cameroun) : il pose des questions à partir des informations reçues et laisse l'État répondre, plutôt que de déclarer d'emblée « vous avez violé vos obligations ». Défendre les standards universels sans imposer un modèle.</p></div>
+    <div class="nc"><h4>Les droits LGBTQ+</h4><p>Le <strong>vocabulaire</strong> n'est pas universel (les Premières Nations au Canada utilisent d'autres catégories). Il faut distinguer le <strong>principe universel</strong> (non-discrimination, dignité, absence de violence) de l'<strong>institution juridique</strong> particulière (le mariage entre personnes de même sexe). Question clé : que demande-t-on exactement à l'État ?</p></div>
+    <div class="nc"><h4>Le viol conjugal</h4><p>Les systèmes juridiques l'ont traité différemment, mais le <strong>consentement</strong>, la dignité et l'intégrité corporelle permettent d'identifier la préoccupation commune.</p></div>
+  </div>
+
+  <div class="sec">VI. Interdependence et indivisibility</div>
+  <div class="ng">
+    <div class="nc"><h4>Interdependence</h4><p>Les droits sont liés : le droit à la vie dépend de l'accès à l'eau, à la nourriture, à un environnement sain ; la liberté d'expression de l'éducation.</p></div>
+    <div class="nc"><h4>Indivisibility</h4><p>Aucune catégorie n'est plus importante qu'une autre : droits civils et politiques et droits économiques, sociaux et culturels vont ensemble. La DUDH les réunit ; la séparation apparaît avec les traités contraignants.</p></div>
+  </div>
+  <div class="f-text">L'ONU voulait d'abord un traité unique ; on a abouti en <strong>1966</strong> à <strong>deux Pactes</strong> : les droits civils et politiques à respecter immédiatement, les droits économiques et sociaux soumis à une <strong>réalisation progressive</strong>. Cela crée une hiérarchie implicite. Même tendance au niveau régional : la <strong>CEDH (1950)</strong> et la <strong>Convention américaine (1969)</strong> portent surtout sur les droits civils et politiques.</div>
+  <div class="f-alerte"><strong>Pour l'examen</strong>Ne pas raisonner en « générations » de droits : ce qui compte, c'est l'interdépendance et l'indivisibilité. Elles s'étendent aujourd'hui à l'<strong>environnement</strong> et au climat (vie, santé, eau, alimentation) et au lien entre <strong>pauvreté</strong> et <strong>discrimination</strong>.</div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Charte ONU 1945, art. 1 §3 : base juridique · avant 1945, affaire intérieure</li>
+    <li>DUDH 1948 : résolution de l'AG, adoptée par vote, pas un traité, en partie coutumière, référence de tous les traités</li>
+    <li>Universality (qui ?) ≠ universalism (comment ?) · jouissance ≠ exercice</li>
+    <li>Risques : imposition (colonialisme) / relativisme · solution : noyau commun (jus cogens) + dialogue</li>
+    <li>Interdependence + indivisibility, pas de « générations »</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-home">← Accueil</label><label for="r-s2">Séance 2 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s2"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 2 · 29 septembre</div><h2>The architecture of IHRL (1) : les deux Pactes (1966-2026)</h2></div>
+  <div class="one">Adoptés <strong>le même jour en 1966</strong>, le <strong>PIDCP</strong> (ICCPR) et le <strong>PIDESC</strong> (ICESCR) transforment les principes de la DUDH en <strong>obligations conventionnelles</strong>. Leur séparation est politique ; leur pratique (treaty bodies, General Comments) tend à la dépasser.</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li>Deux traités car désaccord idéologique : l'Ouest privilégie les droits civils et politiques ; le bloc soviétique et les nouveaux États indépendants, les droits économiques, sociaux et culturels.</li>
+    <li>Le PIDCP compte <strong>174 États parties</strong> (pas la Chine ni Singapour). La France a ratifié les deux Pactes et leurs Protocoles.</li>
+    <li><strong>Art. 1 commun</strong> : droit des peuples à disposer d'eux-mêmes · <strong>art. 27 PIDCP</strong> : minorités (réserve française).</li>
+    <li>Protocoles : <strong>PF1</strong> (plaintes individuelles) et <strong>PF2</strong> (abolition de la peine de mort, France 2007) au PIDCP ; un <strong>Protocole</strong> plaintes individuelles au PIDESC.</li>
+    <li>Les treaty bodies ont <strong>trois fonctions</strong> : monitoring (examen périodique), General Comments, fonction quasi juridictionnelle.</li>
+  </ol></div>
+
+  <div class="sec">I. Les deux instruments et leurs Protocoles</div>
+  <div class="f-text">La DUDH est une déclaration de l'Assemblée générale ; les Pactes sont des <strong>traités</strong> : un État n'est lié qu'après <strong>ratification</strong>. La DUDH réunissait toutes les catégories de droits (indivisibilité) ; les États n'ont pas réussi à s'accorder sur un traité unique.</div>
+  <div class="sub">A. Le Pacte international relatif aux droits civils et politiques (PIDCP)</div>
+  <div class="f-text">Proche de la DUDH et de la CEDH : droit à la vie, interdiction de la torture et de l'esclavage, liberté d'expression… En 1966, le droit à la vie n'est pas absolu : la <strong>peine de mort</strong> reste admise sous conditions (art. 6). L'universalité y est présente : les droits sont reconnus sans condition de statut.</div>
+  <div class="ng">
+    <div class="nc"><h4>Art. 1 (commun aux deux Pactes)</h4><p>Le <strong>droit des peuples à l'autodétermination</strong>, lié à la <strong>décolonisation</strong> : ce n'est pas un droit individuel, d'où son caractère particulier.</p></div>
+    <div class="nc"><h4>Art. 27</h4><p>Les personnes appartenant à des <strong>minorités</strong> ethniques, religieuses ou linguistiques peuvent, avec les autres membres du groupe, avoir leur culture, pratiquer leur religion, employer leur langue : un droit individuel à dimension collective. La France a fait une <strong>réserve</strong> (elle ne reconnaît pas de minorités), position discutée : un État ne décide pas seul de la façon dont les personnes s'identifient, et la question rejoint son histoire coloniale.</p></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>Premier Protocole facultatif</h4><p>Procédure de <strong>plaintes individuelles</strong> (« communications ») devant le Comité des droits de l'homme : procédure <strong>quasi juridictionnelle</strong>. Ratifié par la France ; plusieurs constatations visent la France.</p></div>
+    <div class="nc"><h4>Deuxième Protocole facultatif</h4><p><strong>Abolition de la peine de mort</strong>. La France a aboli en <strong>1981</strong> mais n'a ratifié qu'en <strong>2007</strong> : le Conseil constitutionnel avait relevé que ce Protocole ne peut être dénoncé, ce qui posait la question des pouvoirs présidentiels en circonstances exceptionnelles (souveraineté).</p></div>
+  </div>
+  <div class="sub">B. Le Pacte international relatif aux droits économiques, sociaux et culturels (PIDESC)</div>
+  <div class="f-text">Même préambule renvoyant à la DUDH, même art. 1. Mais la rédaction diffère : le PIDCP parle de « toute personne » ; le PIDESC met l'accent sur les <strong>obligations des États parties</strong>. On l'a longtemps présenté comme <strong>programmatique</strong> (réalisation progressive). C'est pourtant un <strong>traité obligatoire</strong> ; le débat porte sur le mode et le rythme de mise en œuvre.</div>
+  <div class="trio">
+    <div><b>Art. 4</b>Clause générale de <strong>limitation</strong> des droits</div>
+    <div><b>Art. 2</b>Les <strong>pays en développement</strong> peuvent avoir des obligations différentes pour certains droits économiques</div>
+    <div><b>Protocole facultatif</b>Plaintes individuelles devant le Comité DESC ; ratifié par la France ; jurisprudence notamment sur le <strong>droit au logement</strong></div>
+  </div>
+  <div class="f-alerte"><strong>La critique de la séparation</strong>Les droits civils et politiques coûtent aussi de l'argent (tribunaux, police, élections) : l'argument financier ne justifie pas la distinction. La « réalisation progressive » n'exclut pas des <strong>obligations immédiates</strong>. Les droits des deux Pactes sont interdépendants.</div>
+
+  <div class="sec">II. Les trois fonctions des treaty bodies</div>
+  <div class="f-text">Le <strong>Comité des droits de l'homme</strong> (Human Rights Committee) contrôle le PIDCP ; le <strong>Comité des droits économiques, sociaux et culturels</strong> contrôle le PIDESC. Leurs fonctions, fixées par les traités, sont très proches.</div>
+  <div class="sub">A. Le monitoring : l'examen périodique</div>
+  <div class="f-text">Environ <strong>tous les huit ans</strong> (174 États à examiner), le Comité mène un <strong>dialogue</strong> public et retransmis, d'environ <strong>deux jours</strong>, avec la délégation de l'État. Les questions sont précises et nourries par la <strong>société civile</strong> et les institutions nationales des droits de l'homme (en France, la <strong>CNCDH</strong>). Le ton reste le même, mais les questions s'adaptent au pays (Cameroun ≠ Autriche).</div>
+  <div class="f-text">À l'issue : des <strong>observations finales</strong> (concluding observations). Ce ne sont <strong>pas des jugements</strong> : un rapport qui relève des préoccupations et formule des recommandations. Pour la France : violences policières, discrimination, autodétermination et <strong>Nouvelle-Calédonie</strong>, égalité femmes-hommes, migrations. Avocats, juges et ONG peuvent s'en servir comme source onusienne pour obtenir des changements internes.</div>
+  <div class="ng">
+    <div class="nc ok"><h4>Un bon dialogue : l'Espagne</h4><p>Non qu'il n'y ait pas de problèmes, mais la délégation a accepté de discuter de sujets difficiles, dont l'héritage du <strong>franquisme</strong>, de bonne foi.</p></div>
+    <div class="nc ko"><h4>Un dialogue décevant : la France</h4><p>Face à des informations et chiffres précis, la délégation a surtout <strong>nié</strong> l'existence des problèmes : il n'y a alors pas de vrai dialogue.</p></div>
+  </div>
+  <div class="sub">B. Les General Comments (observations générales)</div>
+  <div class="f-text">Une sorte d'<strong>avis consultatif</strong>, sans lien avec un litige : le Comité interprète une disposition, un droit ou une obligation. Fonction <strong>normative et interprétative</strong> : non contraignants, mais interprétation faisant autorité.</div>
+  <div class="f-exemple"><strong>General Comment n° 38</strong> (liberté d'association, art. 22 PIDCP), préparé par la professeure : au-delà de la jurisprudence, de nombreuses <strong>consultations</strong>, y compris de jeunes et d'enfants (associations sportives, culturelles, scolaires, universitaires), qui ont montré que l'espace civique peut être restreint à l'école et à l'université ; contributions des États, de la société civile, d'organisations travaillant sur les migrants et les peuples autochtones. Le défi : exprimer en un document limité les obligations communes malgré la diversité. Côté Comité DESC : une observation générale sur les DESC dans les situations d'urgence, dont les conflits armés.</div>
+  <div class="sub">C. La fonction quasi juridictionnelle</div>
+  <div class="f-text">Grâce aux Protocoles, le Comité reçoit des <strong>plaintes individuelles</strong> et examine si les faits révèlent une violation. « Quasi » car il n'a pas les pouvoirs d'une juridiction et n'inflige pas de sanction : il constate la violation et invite l'État à revoir sa position. Ses <strong>constatations</strong> (views) peuvent être invoquées devant les juges internes.</div>
+
+  <div class="sec">III. Bilan : réussites et défis</div>
+  <div class="ng">
+    <div class="nc ok"><h4>Une participation quasi universelle</h4><p>Des États de toutes les régions, avec ou sans système régional. Ils ne sont pas d'accord sur tout, mais ont accepté le cadre et une <strong>conversation internationale</strong>. Les membres des comités doivent refléter la diversité géographique, culturelle et juridique.</p></div>
+    <div class="nc ok"><h4>L'indivisibilité en marche</h4><p>Le <strong>droit à la vie</strong> (art. 6) visait d'abord la privation arbitraire de la vie. Le <strong>General Comment n° 36 (2018)</strong>, inspiré de la Cour interaméricaine, y ajoute le droit à une <strong>vie digne</strong> : alimentation, eau, ne pas vivre dans l'extrême pauvreté, protection contre les effets du changement climatique. Avocats et ONG en ont fait la base de contentieux stratégiques.</p></div>
+    <div class="nc ko"><h4>Les défis</h4><p>Des problèmes inconnus en 1966 : les <strong>technologies</strong> ; les <strong>acteurs non étatiques</strong> (entreprises), alors que les Pactes visent les États. Il ne s'agit pas de créer un droit nouveau à chaque problème, mais d'<strong>interpréter</strong> les droits existants.</p></div>
+  </div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>1966, même jour, deux traités ; entrée en vigueur 1976 · PIDCP : 174 États parties</li>
+    <li>Art. 1 commun (autodétermination) · art. 27 (minorités, réserve française)</li>
+    <li>PF1 plaintes · PF2 peine de mort (France : abolition 1981, ratification 2007) · Protocole PIDESC</li>
+    <li>3 fonctions : examen périodique (≈ 8 ans, observations finales) · General Comments (GC 36 vie digne, GC 38 association) · plaintes (quasi juridictionnel)</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s1">← Séance 1</label><label for="r-s3">Séance 3 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s3"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 3 · 6 octobre</div><h2>The architecture of IHRL (2) : regional lenses · Europe et Amériques</h2></div>
+  <div class="one">Les systèmes régionaux sont des <strong>traductions régionales</strong> de la DUDH, pas des concurrents du système universel. On ne peut pas dire dans l'abstrait qu'un système est « meilleur » : l'efficacité se mesure à la capacité de <strong>transformer</strong> une situation, pas au nombre d'arrêts.</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li>Trois questions du point de vue de la victime : obtenir la <strong>reconnaissance</strong> de la violation ? <strong>accéder</strong> à un juge et à une décision ? faire <strong>exécuter</strong> cette décision ?</li>
+    <li><strong>CEDH</strong> : 4 novembre 1950, <strong>Conseil de l'Europe</strong> (1949, 10 → 46 États), ≠ Union européenne. Cour à <strong>Strasbourg</strong>, accès direct des individus.</li>
+    <li><strong>Convention américaine</strong> : 1969, <strong>OEA</strong> (1948) ; <strong>Déclaration américaine</strong> de mai 1948 (avant la DUDH). Commission (Washington) + Cour (San José), pas d'accès direct à la Cour.</li>
+    <li>L'ordre de présentation est <strong>chronologique</strong>, pas un classement de qualité.</li>
+  </ol></div>
+
+  <div class="sec">Introduction : universalité et effectivité</div>
+  <div class="f-text">La DUDH est la base matérielle des instruments régionaux : on y retrouve l'<strong>universalité</strong> (des droits pour tout membre de la famille humaine, sans condition de nationalité, de passeport, de statut migratoire, de sexe, d'âge). Mais contenus, structures, institutions et niveaux de protection diffèrent.</div>
+  <div class="f-text">Un système qui reçoit beaucoup de requêtes n'est pas forcément plus efficace : cela peut refléter un accès plus facile, et un faible nombre peut refléter une procédure restrictive. Un arrêt sur une violence policière qui ne s'attaque pas au <strong>problème structurel</strong> a un effet transformateur limité. Les systèmes interaméricain et africain s'intéressent davantage aux causes structurelles ; la Cour européenne raisonne plutôt au <strong>cas par cas</strong>.</div>
+
+  <div class="sec">A. La Convention européenne des droits de l'homme (1950)</div>
+  <div class="trio">
+    <div><b>Cadre</b>Conseil de l'Europe, créé en <strong>1949</strong> par 10 États, aujourd'hui <strong>46</strong>. Trois valeurs : droits de l'homme, démocratie, État de droit (<strong>art. 3 du Statut</strong>). Contexte occidental, mais à une époque où les rapports coloniaux existaient encore</div>
+    <div><b>Lien avec la DUDH</b>Le <strong>préambule</strong> renvoie à la DUDH. <strong>Art. 1</strong> : les États reconnaissent les droits à « <strong>toute personne</strong> » relevant de leur juridiction, pas seulement aux citoyens ou aux contribuables</div>
+    <div><b>Contenu</b>Vie, interdiction de la torture et de l'esclavage, expression, religion, tribunal, manifestation pacifique : des rédacteurs issus des mêmes milieux que ceux de la DUDH</div>
+  </div>
+  <div class="f-text">Limite : un texte centré sur les <strong>droits civils et politiques</strong>, très <strong>individualiste</strong> ; les DESC et l'environnement sont absents. En 1950, l'opposition est Ouest / bloc soviétique ; le Sud global n'a pas encore de voix propre, beaucoup de pays étant colonisés. Le classement des droits n'était pas objectif : faute d'accord, <strong>propriété</strong> et <strong>éducation</strong> ont été renvoyées au Protocole n° 1.</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Protocole</th><th>Contenu</th><th>Précisions</th></tr>
+    <tr><td>16 protocoles</td><td>Ajoutent des droits ou modifient la Convention</td><td>Facultatifs : ratification séparée</td></tr>
+    <tr><td>n° 1</td><td>Propriété, éducation (art. 2 P1)…</td><td>45 États sur 46 : la <strong>Suisse</strong> ne l'a pas ratifié. Rédaction prudente sur l'éducation : surtout le droit des <strong>parents</strong> d'assurer une éducation conforme à leurs convictions, pas un droit fort d'accès à l'enseignement supérieur</td></tr>
+    <tr><td>n° 6</td><td>Abolition de la peine de mort <strong>en temps de paix</strong></td><td>L'art. 2 de 1950 admettait la peine capitale après condamnation</td></tr>
+    <tr><td>n° 13</td><td>Abolition <strong>en toutes circonstances</strong>, y compris en temps de guerre</td><td>Ratifié par la France en <strong>2007</strong></td></tr>
+    <tr><td>Projet n° 17</td><td>Droit à un <strong>environnement sain</strong></td><td>Discussion en cours : rien sur ce droit dans le cadre du Conseil de l'Europe</td></tr>
+  </table></div>
+  <div class="ng">
+    <div class="nc ok"><h4>Les atouts</h4><p><strong>Accès direct</strong> de la victime à la Cour (sous conditions de recevabilité). Procédure <strong>gratuite</strong>, avocat non obligatoire au départ : un étudiant en droit pourrait représenter une victime.</p></div>
+    <div class="nc ko"><h4>Les limites</h4><p>Un énorme <strong>backlog</strong> (engorgement) : <strong>plus de 90 %</strong> des requêtes sont déclarées irrecevables. Même en cas de violation, l'exécution peut prendre des années. Les indemnités sont modestes (sauf violations très graves) et arrivent 20 ou 30 ans après les faits : on va à Strasbourg surtout pour la portée <strong>symbolique</strong> et la <strong>visibilité</strong> de la question.</p></div>
+  </div>
+
+  <div class="sec">B. La Convention américaine relative aux droits de l'homme (1969)</div>
+  <div class="f-text">L'<strong>OEA</strong> naît en <strong>1948</strong>, avant le Conseil de l'Europe, avec pour but la paix et le règlement pacifique des différends. Il faut plus de vingt ans pour adopter la Convention (1969) : après les Pactes de 1966, certains craignaient qu'un texte régional fragilise l'universalité. Elle a finalement été vue comme une traduction régionale, proche de la DUDH et du PIDCP.</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Déclaration américaine des droits et devoirs de l'homme</div><p>Adoptée en <strong>mai 1948</strong>, donc <strong>avant</strong> la DUDH (décembre 1948). Non contraignante en la forme, mais son contenu est considéré comme <strong>coutumier</strong> : elle s'applique aux États qui n'ont pas ratifié la Convention. Elle réunit droits civils et politiques et DESC (interdépendance, indivisibilité).</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Convention américaine</div><p><strong>Traité</strong> obligatoire pour les États qui l'ont ratifiée. Ne l'ont pas ratifiée : <strong>États-Unis, Canada, Cuba</strong>, qui restent membres de l'OEA et soumis aux obligations découlant de la Déclaration.</p></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>Cuba</h4><p>Voit les instruments régionaux comme l'expression de valeurs occidentales.</p></div>
+    <div class="nc"><h4>États-Unis</h4><p>La <strong>peine de mort</strong> : l'<strong>art. 4</strong> l'admet mais l'interdit pour les femmes enceintes, les mineurs, certaines personnes atteintes de handicap mental et les personnes de plus de <strong>70 ans</strong>, ce que certaines pratiques d'États fédérés ne respectent pas.</p></div>
+    <div class="nc"><h4>Canada</h4><p>L'<strong>art. 4</strong> protège la vie « <strong>en général à partir de la conception</strong> », formule absente de la CEDH et du PIDCP : ambiguïté sur l'<strong>avortement</strong>.</p></div>
+  </div>
+  <div class="f-text"><strong>Art. 26</strong> : une ouverture vers les <strong>DESC</strong>, que la Cour interaméricaine a utilisée pour développer les droits économiques, sociaux, culturels et <strong>environnementaux</strong> et les relier aux droits civils et politiques, plus loin que la Cour européenne. Deux protocoles seulement, peu ratifiés : <strong>1988</strong> (DESC, protocole de San Salvador) et <strong>1990</strong> (abolition de la peine de mort).</div>
+  <div class="sub">La Commission et la Cour</div>
+  <div class="f-text">Les victimes saisissent la <strong>Commission interaméricaine</strong> (sur le fondement de la Déclaration pour Cuba, le Canada et les États-Unis ; de la Convention pour le Pérou, l'Argentine, le Chili, le Guatemala, le Brésil…). Elles <strong>ne peuvent pas saisir la Cour</strong> : c'est la Commission qui décide de lui transmettre l'affaire. Si elle ne le fait pas, la procédure s'arrête là.</div>
+  <div class="f-text">D'où moins d'arrêts qu'à Strasbourg, mais une sélection <strong>stratégique</strong> : affaires <strong>structurelles et emblématiques</strong> (violences de genre, discriminations croisées : genre, âge, origine, religion ; peuples autochtones, droits LGBT, environnement), portées le plus souvent par des <strong>ONG</strong> et des avocats <strong>pro bono</strong>, car les victimes sont très vulnérables. Les affaires simples ou répétitives restent possibles quand la jurisprudence est claire.</div>
+  <div class="f-exemple"><strong>Les mesures symboliques de réparation</strong> : au-delà de l'indemnisation, la Cour ordonne par exemple de construire une école portant le nom d'un enfant victime, ou, pour des violations massives (exécutions extrajudiciaires, torture, disparitions forcées), d'<strong>ouvrir les archives</strong> ou de créer des <strong>musées</strong>. La réparation vise la victime mais aussi la <strong>société</strong>, pour qu'elle comprenne ce qui s'est passé.</div>
+  <div class="f-comp"><strong>Avortement en Amérique latine</strong> : au Nicaragua, au Guatemala, en Équateur, voire au Pérou (et le Chili revient en arrière), l'avortement n'est pas seulement interdit, il est <strong>pénalisé</strong>. Le Comité des droits de l'homme a adopté <strong>quatre décisions</strong> (deux contre le <strong>Nicaragua</strong>, une contre l'<strong>Équateur</strong>, une contre le <strong>Guatemala</strong>) concernant des fillettes de 12 ou 13 ans enceintes à la suite de violences sexuelles répétées (par un membre de la famille, par un prêtre…), privées d'accès à l'avortement.</div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Efficacité = reconnaissance + accès + exécution ; transformation structurelle</li>
+    <li>CEDH 1950 · Conseil de l'Europe 1949 (46) · Strasbourg · P1 (Suisse non partie) · P6 / P13 (France 2007) · projet P17</li>
+    <li>&gt; 90 % d'irrecevabilité · gratuité · valeur symbolique</li>
+    <li>OEA 1948 · Déclaration mai 1948 (coutumière) · Convention 1969 (pas US, Canada, Cuba) · art. 4 « en général dès la conception » · art. 26 · protocoles 1988 et 1990</li>
+    <li>Commission filtre, sélection stratégique, réparations symboliques</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s2">← Séance 2</label><label for="r-s4">Séance 4 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s4"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 4 · 13 octobre · Pr. Hennebel</div><h2>Regional lenses (2) : le système africain des droits de l'homme et des peuples</h2></div>
+  <div class="one">La <strong>Charte africaine (1981)</strong> protège à la fois les <strong>droits de l'homme</strong> et les <strong>droits des peuples</strong>, reconnaît des <strong>devoirs</strong> et, dès 1981, un droit à l'<strong>environnement</strong>. Système normativement ambitieux, mais l'<strong>accès</strong> à la Cour et l'<strong>exécution</strong> des décisions restent ses grandes faiblesses.</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li><strong>UA : 55 États</strong> · Charte ratifiée par <strong>54</strong> (pas le <strong>Maroc</strong>) · adoptée en 1981 (rédigée en 1979), en vigueur en 1986.</li>
+    <li><strong>Commission</strong> à <strong>Banjul</strong> (Gambie) : accessible mais recommandations non contraignantes. <strong>Cour</strong> à <strong>Arusha</strong> (Tanzanie) : arrêts obligatoires mais accès restreint.</li>
+    <li>Protocole de <strong>Ouagadougou (1998, en vigueur 2004)</strong> : <strong>34</strong> ratifications ; déclaration de l'<strong>art. 34 §6</strong> : seulement <strong>7</strong> États (12 faites, 5 retirées).</li>
+    <li>Affaires : <strong>Endorois</strong> (Commission), <strong>Ogiek</strong> (Cour), <strong>Ogoni / Ken Saro-Wiwa</strong>, 1er arrêt du <strong>15 décembre 2009</strong> (contexte Habré).</li>
+    <li>Compétence large (<strong>art. 3 et 7 du Protocole</strong>) ; responsabilité des <strong>États</strong> seulement, pas des entreprises.</li>
+  </ol></div>
+
+  <div class="sec">I. La cartographie globale</div>
+  <div class="f-text">Avant d'entrer dans les détails, il faut avoir la carte d'ensemble. Le bloc <strong>ONU</strong> : <strong>193 États</strong>, <strong>neuf traités</strong> fondamentaux (dont les deux Pactes), chacun contrôlé par un <strong>treaty body</strong> d'experts qui peut statuer sur des plaintes individuelles ; plus les <strong>procédures spéciales</strong> et des organes non conventionnels. Puis les initiatives régionales : <strong>Conseil de l'Europe</strong>, <strong>OEA</strong>, <strong>Union africaine</strong>, <strong>Ligue des États arabes</strong>, <strong>ASEAN</strong>.</div>
+  <div class="f-comp"><strong>Ordres de grandeur</strong> : la Cour européenne reçoit plus de <strong>30 000 requêtes par an</strong> ; la Cour africaine environ <strong>360 en 20 ans</strong>. Moins d'un Africain sur dix peut la saisir directement (environ 10 % de la population). Le meilleur système est celui qui répond positivement aux trois questions : reconnaissance, accès, exécution.</div>
+
+  <div class="sec">II. Origines et cadre institutionnel</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1956-1966</div><div class="tl-c">Décolonisation : naissance de nombreux États</div></div>
+    <div class="tl-i"><div class="tl-d">1963</div><div class="tl-c"><strong>Organisation de l'unité africaine</strong> (OUA), Addis-Abeba : achever la décolonisation et protéger les frontières héritées. Règle stricte de <strong>non-ingérence</strong></div></div>
+    <div class="tl-i"><div class="tl-d">1979</div><div class="tl-c">Rédaction (juillet ; projet d'experts à <strong>Dakar</strong> en novembre). Année charnière : départ de dictateurs (Bokassa, Amin Dada)</div></div>
+    <div class="tl-i"><div class="tl-d">1981</div><div class="tl-c">Adoption à <strong>Banjul</strong> de la Charte africaine des droits de l'homme et des peuples ; entrée en vigueur en <strong>1986</strong></div></div>
+    <div class="tl-i"><div class="tl-d">1998 / 2004</div><div class="tl-c">Protocole de <strong>Ouagadougou</strong> créant la Cour / entrée en vigueur</div></div>
+    <div class="tl-i"><div class="tl-d">2002</div><div class="tl-c">L'OUA devient l'<strong>Union africaine</strong></div></div>
+  </div>
+  <div class="f-text">Deux figures : <strong>Léopold Sédar Senghor</strong>, poète et président du Sénégal, et <strong>Kéba Mbaye</strong>, juge sénégalais qui présida le groupe de rédaction et porta le <strong>droit au développement</strong> comme droit de l'homme. Le préambule renvoie à la Charte de l'OUA (liberté, égalité, justice, dignité) et aux <strong>traditions historiques et valeurs de la civilisation africaine</strong>.</div>
+
+  <div class="sec">III. La philosophie de la Charte</div>
+  <div class="f-text">Ne pas faire un copier-coller des instruments occidentaux : la Charte entend <strong>corriger l'individualisme libéral</strong> en intégrant les droits collectifs, l'autodétermination des peuples et l'<strong>interdépendance</strong> de tous les droits (civils, politiques, économiques, sociaux, culturels, environnementaux), dans des sociétés marquées par la colonisation, la pauvreté et l'inégal accès aux ressources.</div>
+  <div class="sub">La Négritude</div>
+  <div class="f-text">Années 1930, Paris : on attend des étudiants africains et antillais qu'ils deviennent des sujets <strong>assimilés</strong> (l'Exposition coloniale présente les cultures africaines comme dominées). Trois figures refusent : <strong>Aimé Césaire</strong> (Martinique), <strong>Senghor</strong> (Sénégal), <strong>Léon-Gontran Damas</strong> (Guyane). Ils reprennent le mot « nègre », lancé comme une insulte, pour en faire une fierté, inspirés par la renaissance de Harlem des années 1920. Mouvement littéraire (un prix Goncourt) et politique anticolonial. Formule de Senghor : « l'émotion est nègre comme la raison hellène ».</div>
+  <div class="ng">
+    <div class="nc ko"><h4>Les critiques</h4><p><strong>Sartre</strong>, préfaçant l'anthologie de Senghor (1948), y voit un « <strong>racisme antiraciste</strong> » : une étape à dépasser. <strong>Wole Soyinka</strong> (années 1960) : « un tigre ne proclame pas sa tigritude », il bondit. On reproche aussi de retourner les stéréotypes coloniaux en qualités, et la position d'élite de Senghor.</p></div>
+    <div class="nc ko"><h4>L'instrumentalisation</h4><p>Dakar <strong>1966</strong> : premier Festival mondial des arts nègres, la Négritude devient diplomatie. Kinshasa, <strong>1971-1972</strong> : <strong>Mobutu</strong> impose le « retour à l'<strong>authenticité</strong> » (interdiction des prénoms chrétiens, des costumes occidentaux… et des dissidents) pour couvrir l'autoritarisme.</p></div>
+  </div>
+  <div class="f-key"><span>Quand un gouvernement invoque les « <strong>valeurs africaines</strong> », la question est : parle-t-il comme <strong>Césaire</strong> ou comme <strong>Mobutu</strong> contre son propre peuple ?</span></div>
+
+  <div class="sec">IV. Droits de l'homme et droits des peuples</div>
+  <div class="f-text">L'État se définit par un territoire, une population, un gouvernement ; le <strong>peuple</strong> est une communauté partageant des éléments historiques, culturels, identitaires ou linguistiques, sans forcément d'organisation politique propre. En Afrique, la distinction est essentielle : la <strong>conférence de Berlin (1884-1885)</strong> a tracé des frontières qui réunissent plusieurs peuples dans un même État (le <strong>Nigeria</strong> compte plus de 250 groupes ethniques). Le peuple ne se confond ni avec l'État ni avec le gouvernement : il peut être <strong>acteur juridique</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Art. 21 : ressources naturelles</h4><p>Les peuples disposent librement de leurs richesses, dans leur intérêt exclusif ; ils ne peuvent en être privés. Instrument d'émancipation à l'indépendance, mais il peut se retourner <strong>contre les communautés</strong> : l'État revendique le sous-sol, autorise l'extraction, encaisse les revenus, tandis que les habitants subissent pollution et déplacement.</p></div>
+    <div class="nc"><h4>Art. 24 : environnement</h4><p>Droit des peuples à un <strong>environnement satisfaisant et global</strong>, propice à leur développement, reconnu dès <strong>1981</strong> : une pollution détruit l'accès à l'eau, la subsistance, le lien au territoire de toute une communauté, pas seulement d'individus isolés.</p></div>
+    <div class="nc"><h4>Les devoirs</h4><p>L'individu a des devoirs envers sa famille, la société, l'État et la communauté ; les libertés s'exercent dans le respect d'autrui (on les retrouvera dans le cadre asiatique).</p></div>
+  </div>
+  <div class="f-text">Questions clés : un peuple a-t-il des droits <strong>contre son propre État</strong> ? Qui décide de l'usage des terres ? Qui supporte les coûts économiques, sociaux et environnementaux du développement ? Qui <strong>parle au nom</strong> du peuple ?</div>
+  <div class="case"><div class="case-t">Endorois c. Kenya (Commission africaine)</div><div class="case-f">Communauté déplacée dans les années 1970 de ses terres ancestrales près du <strong>lac Bogoria</strong> pour créer une réserve protégée.</div><div class="qa"><div class="qa-q">Solution</div><div class="qa-a">La Commission reconnaît les Endorois comme un <strong>peuple</strong> et constate des violations de la Charte : des communautés autochtones peuvent détenir des droits collectifs sur leurs territoires, et la création d'une réserve ne justifie pas à elle seule de les en priver.</div></div></div>
+  <div class="case"><div class="case-t">Commission africaine c. Kenya, dite « Ogiek » (Cour africaine)</div><div class="case-f">Peuple de chasseurs-cueilleurs de la forêt de <strong>Mau</strong>, menacé d'expulsion au nom de la <strong>conservation</strong> de l'environnement.</div><div class="qa"><div class="qa-q">Solution</div><div class="qa-a">La <strong>Cour</strong> juge que la conservation ne justifie pas automatiquement l'expulsion d'un peuple qui entretient de longue date la forêt. Protection de la nature et droits des peuples autochtones ne sont pas contradictoires.</div></div></div>
+
+  <div class="sec">V. Le pétrole, les Ogoni et Ken Saro-Wiwa</div>
+  <div class="f-text">Le <strong>Nigeria</strong>, ancienne colonie britannique indépendante en <strong>1960</strong>, connaît la guerre du Biafra (1967-1970) et de longues périodes militaires jusqu'en 1999. Le pétrole, exploité depuis la fin des années 1950 dans le delta du Niger, enrichit l'État fédéral et les compagnies ; l'<strong>Ogoniland</strong> (environ 500 000 habitants) subit marées noires, torchage de gaz, sols et eaux pollués, perte des moyens de subsistance. Question : le pétrole peut-il enrichir un pays en détruisant le peuple qui vit au-dessus ?</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1941</div><div class="tl-c">Naissance de <strong>Ken Saro-Wiwa</strong>, écrivain, producteur de télévision, militant (Mouvement pour la survie du peuple ogoni, <strong>MOSOP</strong>)</div></div>
+    <div class="tl-i"><div class="tl-d">1993</div><div class="tl-c">Manifestation pacifique d'environ <strong>300 000 Ogoni</strong> ; <strong>Shell</strong> (environ 30 % de la coentreprise) se retire de l'Ogoniland</div></div>
+    <div class="tl-i"><div class="tl-d">1995</div><div class="tl-c">Un tribunal spécial condamne à mort les « <strong>Ogoni Nine</strong> », dont Saro-Wiwa ; pendus en novembre. La <strong>Commission africaine</strong> avait demandé de suspendre les exécutions (<strong>mesures provisoires</strong>) : le Nigeria passe outre</div></div>
+  </div>
+  <div class="f-text">Tous les droits sont en jeu : droits collectifs (un peuple défend sa terre), environnement, droits économiques et sociaux (eau, santé, subsistance), droits civils et politiques (répression, expression, réunion, vie, garanties procédurales). Leçon : reconnaître un droit ne donne pas le pouvoir de contraindre ; la pression diplomatique reste possible mais bute sur la <strong>non-ingérence</strong>.</div>
+  <div class="f-exemple"><strong>La « slow violence » (Rob Nixon)</strong> : un dommage qui s'accumule lentement et sans images spectaculaires (eau empoisonnée pendant 40 ans, sols contaminés, terres agricoles détruites), aux effets durables sur plusieurs générations. Le professeur rapproche de ce concept la destruction des infrastructures essentielles à <strong>Gaza</strong> (pompage, assainissement, champs).</div>
+  <div class="f-alerte"><strong>Shell et la responsabilité des entreprises</strong>Des actions ont été menées aux <strong>États-Unis</strong> et aux <strong>Pays-Bas</strong> ; aux États-Unis, Shell a payé environ <strong>15 millions de dollars</strong> sans reconnaître de responsabilité (« geste humanitaire »). La Commission et la Cour africaines ne jugent que les <strong>États</strong> : on ne peut y attaquer Shell. Trois responsabilités distinctes : <strong>internationale de l'État</strong> (droits de l'homme), <strong>pénale individuelle</strong> (droit international pénal, CPI), <strong>civile de l'entreprise</strong> (juges internes). L'État répond s'il n'a pas <strong>prévenu, régulé, sanctionné</strong> la pollution d'une entreprise : on plaide la défaillance de l'État, pas la violation par l'entreprise.</div>
+
+  <div class="sec">VI. La Commission et la Cour</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Commission africaine (Banjul)</div><p>Reçoit des communications, y compris contre des États sans déclaration. Constatations et <strong>recommandations non contraignantes</strong>. La publication de certaines décisions dépend de la <strong>Conférence des chefs d'État</strong> de l'UA : confidentialité et risque politique. Voie <strong>ouverte mais faible</strong>.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Cour africaine (Arusha)</div><p>Organe juridictionnel, <strong>arrêts obligatoires</strong> ; environ <strong>89 affaires</strong> avec violation, exécution très difficile. Voie <strong>forte mais étroite</strong>. (Comme l'interaméricain, le système a une Commission et une Cour ; l'européen est centré sur la Cour depuis 1998.)</p></div>
+  </div>
+  <div class="sub">Trois conditions d'accès direct des individus et ONG</div>
+  <div class="trio">
+    <div><b>1</b>L'État est partie à la <strong>Charte</strong> (54 sur 55)</div>
+    <div><b>2</b>Il a ratifié le <strong>Protocole de Ouagadougou</strong> (34)</div>
+    <div><b>3</b>Il a fait la <strong>déclaration de l'art. 34 §6</strong> (7 aujourd'hui, dont le Mali, le Burkina Faso et le Niger, dirigés par des militaires)</div>
+  </div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Retraits de la déclaration</th><th>Contexte évoqué</th></tr>
+    <tr><td><strong>Rwanda</strong> 2016</td><td>Procédure concernant une figure de l'opposition</td></tr>
+    <tr><td><strong>Tanzanie</strong> 2019</td><td>Pays hôte de la Cour</td></tr>
+    <tr><td><strong>Bénin</strong> et <strong>Côte d'Ivoire</strong> 2020</td><td>Bénin : contentieux de l'opposant Sébastien Ajavon</td></tr>
+    <tr><td><strong>Tunisie</strong> 2025</td><td>12 déclarations faites, 5 retirées → 7</td></tr>
+  </table></div>
+  <div class="f-text">Trois choses distinctes : l'existence d'un <strong>droit</strong>, l'existence d'un <strong>juge</strong>, et la possibilité pour la victime de <strong>saisir</strong> ce juge. Une cour reste-t-elle une cour si l'État peut en fermer l'accès quand ses décisions dérangent ?</div>
+  <div class="case"><div class="case-t">Premier arrêt de la Cour : 15 décembre 2009</div><div class="case-f">Un Tchadien demande d'empêcher les poursuites au <strong>Sénégal</strong> contre <strong>Hissène Habré</strong>, ancien dirigeant du Tchad (années 1980 : torture, crimes contre l'humanité).</div><div class="qa"><div class="qa-q">Solution</div><div class="qa-a">La Cour se déclare <strong>incompétente</strong> sans examiner le fond : le Sénégal n'avait pas fait la déclaration. Le premier arrêt illustre déjà le problème de l'accès.</div></div></div>
+  <div class="f-key"><span><strong>Art. 3 et 7 du Protocole</strong> : la Cour applique la Charte, le Protocole et <strong>tout instrument des droits de l'homme ratifié</strong> par l'État, y compris les deux Pactes. La Cour EDH n'applique que la CEDH, le Comité des droits de l'homme que le PIDCP : c'est une vraie force du système africain.</span></div>
+  <div class="f-text"><strong>Questions d'étudiants</strong> : peut-on agir contre un État dont on n'a pas la nationalité ? <strong>Oui</strong> : le critère est la <strong>juridiction</strong>, non la nationalité (un étranger en France est protégé). Seuls certains droits politiques (vote, éligibilité, certaines fonctions publiques) peuvent dépendre de la citoyenneté.</div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>UA 55 · Charte 1981 (Banjul), en vigueur 1986, 54 parties (pas le Maroc) · OUA 1963 → UA 2002</li>
+    <li>Senghor, Kéba Mbaye · Négritude (Césaire, Senghor, Damas), critiques (Sartre, Soyinka), instrumentalisation (Mobutu)</li>
+    <li>Peuples · art. 21 ressources · art. 24 environnement · devoirs</li>
+    <li>Endorois (Commission) · Ogiek (Cour) · Ogoni / Saro-Wiwa 1995 · slow violence · Shell 15 M$</li>
+    <li>Commission Banjul / Cour Arusha · Ouagadougou 1998-2004 · 34 · art. 34 §6 : 7 · 1er arrêt 15/12/2009 · art. 3 et 7</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s3">← Séance 3</label><label for="r-s5">Séance 5 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s5"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 5 · 20 octobre · Pr. Hennebel</div><h2>Le système africain (suite) : entreprises, valeurs africaines, pratiques néfastes</h2></div>
+  <div class="one">Trois questions prolongent l'étude du système africain : que faire quand une <strong>entreprise étrangère</strong> empoisonne une population et que l'État ne la protège pas (<strong>Trafigura</strong>) ? Les <strong>valeurs africaines</strong> sont-elles un bouclier ou une arme contre les droits ? Comment lutter contre les <strong>pratiques néfastes</strong> (Protocole de <strong>Maputo</strong>) ?</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li><strong>Trafigura</strong> (Abidjan, 2006) : la Cour africaine (arrêt de <strong>2023</strong>) condamne la <strong>Côte d'Ivoire</strong>, pas l'entreprise ; l'accord État-entreprises de 2007 privait les victimes de leur accès à la justice.</li>
+    <li><strong>Waste colonialism</strong> ; conventions de <strong>Bâle (1989)</strong> et de <strong>Bamako (1991)</strong>.</li>
+    <li><strong>Coalition of African Lesbians</strong> : statut d'observateur accordé en 2015 (5 voix contre 4), retiré en 2018 sous la pression du Conseil exécutif de l'UA.</li>
+    <li>Pénaliser l'homosexualité, c'est souvent appliquer une loi <strong>héritée de la colonisation</strong> ; <strong>Ubuntu</strong> offre une autre lecture des valeurs africaines.</li>
+    <li><strong>Protocole de Maputo (2003), art. 1 et 5</strong> : pratiques néfastes (excision, mariage d'enfants, repassage des seins, lévirat).</li>
+  </ol></div>
+
+  <div class="sec">I. Les entreprises privées : l'affaire Trafigura</div>
+  <div class="sub">A. Les faits</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">2006</div><div class="tl-c"><strong>Trafigura</strong>, géant du négoce de matières premières (métaux, pétrole) établi aux <strong>Pays-Bas</strong>, affrète le <strong>Probo Koala</strong>, chargé de déchets. À <strong>Amsterdam</strong>, le port découvre qu'ils sont très toxiques et accepte de les traiter, mais à un prix plus élevé : Trafigura refuse et repart. Quelques semaines plus tard, à <strong>Abidjan</strong>, une société locale engagée pour les évacuer les déverse dans plusieurs décharges et quartiers : <strong>17 morts</strong>, plus de <strong>100 000 personnes</strong> intoxiquées ou ayant besoin de soins. Les déchets avaient été déclarés comme des déchets ordinaires</div></div>
+    <div class="tl-i"><div class="tl-d">2007</div><div class="tl-c">Accord d'environ <strong>145 millions d'euros</strong> entre le gouvernement ivoirien et les entreprises, <strong>sans les victimes</strong></div></div>
+    <div class="tl-i"><div class="tl-d">2008</div><div class="tl-c">Le dirigeant de la société locale est condamné à <strong>20 ans</strong> de prison ; Trafigura n'est pas poursuivie dans cette procédure</div></div>
+    <div class="tl-i"><div class="tl-d">2009</div><div class="tl-c">À <strong>Londres</strong>, environ 30 000 victimes obtiennent un règlement de <strong>30 millions de livres</strong> ; une partie est détournée par une association prétendant les représenter</div></div>
+    <div class="tl-i"><div class="tl-d">2016 → 2023</div><div class="tl-c">Des <strong>ONG</strong> saisissent la Cour africaine ; arrêt en <strong>2023</strong>, près de 17 ans après les faits</div></div>
+  </div>
+  <div class="sub">B. La décision de la Cour africaine</div>
+  <div class="f-text">Ce n'est <strong>pas un procès contre Trafigura</strong> : la Cour examine si la <strong>Côte d'Ivoire</strong> a respecté son obligation de <strong>protéger</strong> les personnes relevant de sa juridiction. Un État ne peut s'exonérer en invoquant le fait d'un acteur privé.</div>
+  <div class="ng">
+    <div class="nc"><h4>Droits violés</h4><p>Droit à la <strong>vie</strong>, à la <strong>santé</strong>, à un <strong>environnement satisfaisant</strong>, à l'<strong>information</strong>, à un <strong>recours effectif</strong>.</p></div>
+    <div class="nc"><h4>Manquements</h4><p>Pas de prévention (s'assurer que les sociétés autorisées à traiter des déchets toxiques ont formation, licences, capacités techniques) ; protection insuffisante de la population après la pollution ; l'accord de 2007 négocié <strong>sans les victimes</strong> les a privées de leur accès à la justice : il ne peut leur être opposé.</p></div>
+    <div class="nc"><h4>Réparations</h4><p>Un <strong>fonds d'indemnisation</strong>, une <strong>assistance médicale</strong>, des <strong>enquêtes</strong> complémentaires indépendantes, une <strong>réforme</strong> de la gestion des déchets toxiques. La réparation ne se limite pas à l'argent : reconnaissance officielle du préjudice et prévention.</p></div>
+  </div>
+  <div class="f-alerte"><strong>Les difficultés du contentieux collectif</strong>Quand des milliers de personnes sont touchées, il faut identifier les victimes, déterminer qui a droit à quoi, s'assurer que l'argent leur parvient. Les ONG aident à réunir les preuves et à représenter, mais la représentation comporte des risques (l'exemple du détournement à Londres).</div>
+  <div class="sub">C. Le « waste colonialism »</div>
+  <div class="f-text">Des pays ou des entreprises riches utilisent des pays plus pauvres comme destination bon marché pour leurs déchets dangereux, là où les contrôles sont plus faibles. Textes : la <strong>Convention de Bâle (1989)</strong> sur les mouvements transfrontières de déchets dangereux ; la <strong>Convention de Bamako (1991)</strong> sur l'interdiction de leur importation en Afrique. Trafigura les a contournées en <strong>travestissant la nature</strong> des déchets : les règles ne suffisent pas si les États ne les font pas respecter.</div>
+  <div class="f-key"><span>Leçon : on ne peut attaquer que l'<strong>État</strong>, pour défaut de protection. L'arrêt montre l'interprétation ambitieuse de la Charte (droits civils, économiques, sociaux, environnementaux) et la qualité de la réparation, mais aussi les limites : 17 ans de procédure, accès et exécution.</span></div>
+
+  <div class="sec">II. Les valeurs africaines : bouclier ou arme ?</div>
+  <div class="case"><div class="case-t">La Coalition of African Lesbians</div><div class="case-f">ONG sud-africaine défendant les droits des femmes lesbiennes.</div><div class="qa"><div class="qa-q">2014</div><div class="qa-a">La Commission africaine adopte une résolution contre les violences fondées sur l'orientation sexuelle et l'identité de genre.</div></div><div class="qa"><div class="qa-q">2015</div><div class="qa-a">Elle accorde le <strong>statut d'observateur</strong> à la Coalition, par <strong>5 voix contre 4</strong> (participation à certaines activités et réunions). Deux mois plus tard, le <strong>Conseil exécutif</strong> de l'UA (organe politique de ministres) exige que la Commission tienne compte des « valeurs fondamentales, de l'identité et des traditions » africaines pour accorder ce statut.</div></div><div class="qa"><div class="qa-q">2018</div><div class="qa-a">Après trois ans de pression, le Conseil demande explicitement le retrait ; en <strong>août 2018</strong>, la Commission retire le statut : tension entre son mandat et la pression politique.</div></div></div>
+  <div class="sub">Homosexualité, colonisation et traditions</div>
+  <div class="f-text">Environ <strong>30 États africains</strong> pénalisent encore les relations entre personnes de même sexe. Paradoxe : des gouvernements qui veulent rompre avec le passé colonial et présentent la dépénalisation comme une imposition occidentale appliquent des lois pénales <strong>héritées des puissances coloniales</strong>. Il faut distinguer les questions : la <strong>pénalisation</strong> des relations consenties entre adultes est contraire au droit international des droits de l'homme ; le <strong>mariage</strong>, l'<strong>adoption</strong> et les autres formes de reconnaissance relèvent d'autres arguments et ne sont pas protégés de la même façon. Face aux États, il est plus facile de démontrer la première violation que d'obtenir tout le reste ; il faut écouter la société civile et les personnes concernées.</div>
+  <div class="f-comp"><strong>Ubuntu</strong> : philosophie d'Afrique australe, « <strong>je suis parce que nous sommes</strong> ». L'identité et la dignité passent par la relation aux autres, à la communauté et à la nature : solidarité, interdépendance, responsabilité mutuelle. Une valeur <strong>intégrative</strong>, qui peut fonder une protection inclusive des différences. Mais les « valeurs africaines » se prêtent à plusieurs lectures : <strong>qui</strong> a autorité pour les définir, et au profit de qui ? Les gouvernements ne sont pas les seuls représentants des cultures d'un continent.</div>
+
+  <div class="sec">III. Les pratiques néfastes et la protection des femmes et des filles</div>
+  <div class="f-text">Le <strong>Protocole de Maputo (2003)</strong> relatif aux droits des femmes en Afrique, notamment ses <strong>art. 1 et 5</strong>, oblige les États à œuvrer à l'élimination des <strong>pratiques néfastes</strong> : comportements, attitudes ou pratiques qui affectent négativement les droits fondamentaux des femmes et des filles (vie, santé, dignité, éducation, intégrité physique). Catégorie large et encore mal cernée.</div>
+  <div class="ng">
+    <div class="nc"><h4>Excision : l'exemple de la Gambie</h4><p>Ablation ou lésion des organes génitaux externes pour des raisons non médicales ; pratiquée en Afrique, au Moyen-Orient, en Asie, dans des communautés religieuses diverses (elle n'est pas exigée par la religion). En Gambie, environ trois filles sur quatre de 4 à 9 ans ont été excisées. Interdite par la loi en <strong>2015</strong>, mais loi non appliquée ; en <strong>2023</strong>, trois femmes sont pour la première fois sanctionnées pour avoir excisé huit fillettes ; un <strong>imam</strong> paie leurs amendes et parle d'attaque contre la religion. En <strong>mars 2024</strong>, un député dépose une proposition d'abrogation ; militants, médecins, religieux et la Commission africaine s'y opposent ; l'Assemblée rejette l'abrogation en 2024 : l'interdiction survit, une loi de protection reste en discussion.</p></div>
+    <div class="nc"><h4>Repassage des seins</h4><p>On aplatit la poitrine naissante des filles (outils chauffés, bandages) : douleur, traumatisme, séquelles possibles. Justification avancée : protéger du harcèlement, des abus, d'une sexualisation précoce, voire maintenir les filles à l'école. Contradiction : une pratique présentée comme protectrice porte elle-même atteinte à l'intégrité.</p></div>
+    <div class="nc"><h4>Lévirat forcé</h4><p>Mariage forcé de la veuve avec le frère du défunt, lié aux structures familiales et aux règles sur le veuvage : atteinte à l'autonomie et à la liberté de la femme.</p></div>
+  </div>
+  <div class="f-text"><strong>Pourquoi ces pratiques persistent</strong> : une fille non excisée peut être exclue, avoir du mal à se marier, sa famille subit une pression sociale. Le problème n'est pas seulement juridique mais social, culturel et historique. La pénalisation reste nécessaire mais ne suffit pas : application effective (enquêtes, poursuites, sanctions), éducation, sensibilisation, soutien aux victimes, dialogue avec les communautés. Comprendre ne veut pas dire justifier, et l'opposition politique ne supprime pas l'obligation de l'État.</div>
+
+  <div class="sec">IV. Conclusion sur le système africain</div>
+  <div class="ng">
+    <div class="nc"><h4>1. Une double origine</h4><p>Une réponse à deux oppressions : la <strong>domination coloniale</strong> et les abus de certains <strong>dictateurs</strong> africains.</p></div>
+    <div class="nc"><h4>2. Une dimension culturelle</h4><p>Négritude, histoire et valeurs africaines ; mais la tradition peut soutenir les droits comme justifier des politiques conservatrices.</p></div>
+    <div class="nc"><h4>3. Individus et peuples</h4><p>La dimension collective (terres, ressources, environnement, survie des communautés) est sa marque propre.</p></div>
+    <div class="nc"><h4>4. Des textes ambitieux</h4><p>Charte africaine, Protocole de Maputo ; mais un droit écrit n'est pas un droit respecté.</p></div>
+    <div class="nc"><h4>5. L'accès</h4><p>Dépend du bon vouloir des États (déclaration) ; la Commission est plus accessible mais moins contraignante.</p></div>
+  </div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Trafigura / Probo Koala, Abidjan 2006 · 17 morts · accord 2007 (145 M€) sans les victimes · Cour africaine saisie 2016, arrêt 2023 contre la Côte d'Ivoire</li>
+    <li>Waste colonialism · Bâle 1989 · Bamako 1991</li>
+    <li>Coalition of African Lesbians : 2015 (5-4) → retrait 2018 · ≈ 30 États pénalisent · lois d'origine coloniale · Ubuntu</li>
+    <li>Maputo 2003, art. 1 et 5 · Gambie : interdiction 2015, sanctions 2023, tentative d'abrogation 2024 rejetée</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s4">← Séance 4</label><label for="r-s6">Séance 6 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s6"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 6 · 10 novembre · Pr. Hennebel</div><h2>Regional lenses (3) : espaces arabe et musulman, Asie, et interactions entre systèmes</h2></div>
+  <div class="one">Le système arabe a une <strong>Charte</strong> et un <strong>comité</strong>, mais aucune plainte individuelle ; l'<strong>ASEAN</strong> a une <strong>déclaration</strong> mais pas de juge, et l'<strong>« ASEAN way »</strong> de non-ingérence. Entre tous les systèmes, il n'y a <strong>aucune hiérarchie</strong> : ils dialoguent, peuvent se contredire (<strong>S.A.S. c. France</strong> / <strong>Yaker c. France</strong>), et l'avocat en joue par le <strong>contentieux stratégique</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li><strong>Ligue des États arabes</strong> : Le Caire, 1945, <strong>22 États</strong> · <strong>Charte arabe</strong> adoptée en 2004, en vigueur en <strong>2008</strong>, <strong>16 parties</strong> · comité de <strong>7 experts</strong> · Cour arabe prévue en 2014, jamais créée.</li>
+    <li><strong>OCI</strong> : 1969, <strong>57 États</strong> ; sa déclaration soumet tous les droits à la <strong>charia</strong>.</li>
+    <li><strong>ASEAN</strong> : Bangkok 1967, <strong>11 États</strong> · Déclaration de <strong>2012</strong> (non contraignante, art. 8 : limitations larges) · environ <strong>60 %</strong> de la population mondiale sans mécanisme régional.</li>
+    <li><strong>Gambie c. Myanmar</strong> (CIJ) : les Rohingya ; M. <strong>Tambadou</strong> ; Aung San Suu Kyi à La Haye en décembre 2019.</li>
+    <li>Interactions : pas de hiérarchie, General Comments, <strong>saving clauses</strong>, <strong>pro persona</strong>, pas de double saisine.</li>
+  </ol></div>
+
+  <div class="sec">I. Les espaces arabe et musulman</div>
+  <div class="f-text">Existe-t-il un droit arabo-musulman des droits de l'homme ? <strong>Pas vraiment</strong> : deux organisations différentes par leurs membres, leurs objectifs, leurs textes et leur histoire. Le <strong>monde arabe</strong> (pays de langue arabe, du Maroc à l'Irak et au Golfe, environ 450 millions de personnes) n'est pas le <strong>monde musulman</strong> (près de deux milliards de musulmans, surtout en Asie : Indonésie, Pakistan, Inde, Bangladesh).</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Ligue des États arabes</div><p>Fondée au <strong>Caire</strong> en <strong>1945</strong>, <strong>22 États</strong> ; objectif : l'unité et la coopération arabes, pas d'abord les droits de l'homme. La <strong>Charte arabe des droits de l'homme</strong> (2004, en vigueur en <strong>2008</strong>, <strong>16</strong> États parties) est un <strong>traité contraignant</strong> au catalogue développé, examiné au regard des standards onusiens même si certaines dispositions ne leur sont pas pleinement conformes. Contrôle : le <strong>Comité arabe des droits de l'homme</strong>, <strong>7 experts</strong> indépendants qui examinent les <strong>rapports</strong> des États. <strong>Pas de plainte individuelle</strong>. Une <strong>Cour arabe</strong> prévue en <strong>2014</strong> n'a jamais vu le jour.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Organisation de la coopération islamique (OCI)</div><p>Fondée en <strong>1969</strong>, <strong>57 États</strong> : elle représente le monde musulman au sens large. Elle a adopté sa propre déclaration des droits de l'homme (Déclaration du Caire), qui propose une lecture <strong>religieuse</strong> des droits, alternative à l'approche universelle, et place <strong>tous les droits et libertés sous la charia</strong> : d'où des incompatibilités possibles avec les standards onusiens.</p></div>
+  </div>
+  <div class="f-key"><span>À retenir : le système arabe a un <strong>traité</strong> et un <strong>comité</strong>, mais <strong>aucun mécanisme effectif de plainte individuelle</strong>.</span></div>
+
+  <div class="sec">II. L'Asie et l'ASEAN</div>
+  <div class="f-text">Paradoxe : près de <strong>60 % de la population mondiale</strong> n'est couverte par aucun mécanisme régional, dont la <strong>Chine</strong>, l'<strong>Inde</strong> et l'<strong>Indonésie</strong> (plus de 3 milliards de personnes). Le système <strong>onusien</strong> y est donc essentiel : la Chine et l'Inde ont ratifié des traités de l'ONU et sont examinées par les treaty bodies (dont le Comité DESC). L'absence de cour régionale ne signifie pas l'absence de droits : constitutions, juges internes (les juridictions <strong>indiennes</strong> jouent un grand rôle), traités onusiens. Et ce n'est pas une incompatibilité culturelle : c'est le fruit de l'histoire politique et de la <strong>non-ingérence</strong>.</div>
+  <div class="sub">A. L'ASEAN : origines et « ASEAN way »</div>
+  <div class="f-text"><strong>11 États membres</strong> : Indonésie, Malaisie, Philippines, Singapour, Thaïlande, Brunei, Vietnam, Laos, Myanmar, Cambodge, Timor-Leste. Régimes très divers : monarchie absolue (Brunei), partis uniques communistes (Vietnam, Laos), régime militaire (Myanmar), institutions démocratiques (Indonésie, Philippines).</div>
+  <div class="f-text">En <strong>1967</strong>, cinq États fondateurs signent la <strong>Déclaration de Bangkok</strong>, dans un contexte de guerre du Vietnam, de confrontation Indonésie-Malaisie et de massacres anticommunistes de 1965-1966 (des centaines de milliers de morts). Objectifs : éviter les conflits, la stabilité, contenir le communisme ; pas les droits de l'homme. D'où l'<strong>« ASEAN way »</strong> : consultation, <strong>consensus</strong>, discrétion et surtout <strong>non-ingérence</strong>, peu compatible avec un juge indépendant.</div>
+  <div class="sub">B. La Déclaration des droits de l'homme de l'ASEAN (2012)</div>
+  <div class="f-text"><strong>Navi Pillay</strong>, alors Haut-Commissaire des Nations unies aux droits de l'homme, avait demandé aux dirigeants d'<strong>attendre</strong> : la société civile, les ONG et la population n'avaient pas été réellement consultées. C'est une <strong>déclaration</strong>, instrument politique et non traité ; c'est le seul texte de droits de l'homme de la région. Son <strong>art. 8</strong> permet de limiter les droits par la loi pour la sécurité nationale, l'ordre public, la santé publique, la sûreté publique, la moralité publique et le bien-être général : une liste <strong>large</strong>. Pas de plainte individuelle ni de cour : un organe intergouvernemental fondé sur le consensus, où chaque État peut bloquer les critiques le visant.</div>
+  <div class="f-comp"><strong>À distinguer</strong> : l'<strong>Examen périodique universel</strong> (Universal Periodic Review), mécanisme onusien où <strong>tous les États membres de l'ONU</strong> sont régulièrement évalués, notamment au regard de la <strong>DUDH</strong>.</div>
+  <div class="sub">C. Qui parle au nom de l'Asie ?</div>
+  <div class="trio">
+    <div><b>« Culture is destiny »</b>Singapour, <strong>1994</strong> : valeurs confucéennes, famille, ordre social, contre l'individualisme occidental</div>
+    <div><b>Démocratie asiatique</b>Les traditions asiatiques contiennent aussi des valeurs démocratiques qui peuvent servir les droits de l'homme</div>
+    <div><b>Amartya Sen</b>Économiste indien, prix Nobel : l'approche par les <strong>capabilités</strong>, c'est-à-dire les possibilités réelles de jouir de ses droits. Ex. : une ville pensée pour le vélo doit prévoir d'autres moyens pour ceux qui ne peuvent pas pédaler</div>
+  </div>
+  <div class="f-text">Il n'y a pas une position asiatique ; aucun dirigeant ne peut parler pour tout un continent. Comme en Afrique, le particularisme culturel peut servir à protéger les intérêts des gouvernements.</div>
+  <div class="case"><div class="case-t">Les Rohingya : Gambie c. Myanmar (CIJ)</div><div class="case-f">Minorité <strong>musulmane</strong> d'un pays majoritairement bouddhiste, privée de sa nationalité en <strong>1982</strong> (apatridie). En <strong>août 2017</strong>, opérations militaires ciblées : plus de <strong>700 000</strong> personnes fuient au Bangladesh ; villages incendiés, viols de masse, exécutions. L'ASEAN ne réagit pas (non-ingérence), ni aucun État voisin.</div><div class="qa"><div class="qa-q">L'action</div><div class="qa-a">En <strong>mai 2018</strong>, <strong>Abubacarr Tambadou</strong>, ministre de la Justice de la <strong>Gambie</strong> et ancien procureur au <strong>Tribunal pénal international pour le Rwanda</strong>, visite un camp au Bangladesh et reconnaît les signes d'un génocide en cours. La Gambie, pays musulman à 10 000 km, saisit la <strong>Cour internationale de justice</strong> avec le soutien de l'<strong>OCI</strong>.</div></div><div class="qa"><div class="qa-q">Le paradoxe</div><div class="qa-a">En <strong>décembre 2019</strong>, <strong>Aung San Suu Kyi</strong>, prix Nobel de la paix 1991 pour son opposition à la junte, vient elle-même défendre le Myanmar devant la CIJ ; les militaires la renversent en <strong>2021</strong>. Leçon : quand la région échoue, les portes mondiales restent ouvertes s'il existe un juge compétent ; et l'engagement d'une personne compte.</div></div></div>
+
+  <div class="sec">III. L'interaction entre les systèmes</div>
+  <div class="sub">A. Aucune hiérarchie</div>
+  <div class="f-text">ONU, Europe, Amériques, Afrique, ASEAN, monde arabe : chacun a ses traités, institutions et procédures, mais il n'existe <strong>ni cour suprême ni cour mondiale</strong> des droits de l'homme. Le système onusien n'est pas supérieur au système européen, ni la Cour EDH au Comité des droits de l'homme. Chaque organe contrôle <strong>son</strong> traité ; un État lié par plusieurs traités ne peut invoquer le respect de l'un pour violer l'autre. Risque : la <strong>fragmentation</strong> (interprétations divergentes).</div>
+  <div class="sub">B. La circulation des décisions</div>
+  <div class="f-text">Les <strong>General Comments</strong> des treaty bodies (documents d'une vingtaine de pages interprétant une disposition) ne sont pas contraignants mais ont une forte influence : les Cours européenne, interaméricaine, africaine et la <strong>CIJ</strong> s'y réfèrent. Sur l'avortement, par exemple, une cour peut citer une autre cour régionale, le Comité, un General Comment ou une résolution. Il n'y a pas de coopération institutionnelle formelle : le <strong>dialogue des juges</strong> passe par les juges, experts et avocats ; une cour peut suivre, distinguer ou s'écarter.</div>
+  <div class="sub">C. Saving clauses et pro persona</div>
+  <div class="ng">
+    <div class="nc"><h4>Saving clause (clause de sauvegarde)</h4><p>Un traité ne peut être interprété comme limitant des droits déjà protégés par un autre instrument, voire par le droit interne : on applique en principe la disposition <strong>la plus protectrice</strong> (ex. : la France liée par un traité onusien et par la CEDH).</p></div>
+    <div class="nc"><h4>Pro persona (pro homine)</h4><p>Même sans clause, retenir l'interprétation <strong>la plus favorable</strong> à la personne. Ces mécanismes empêchent la fragmentation de faire baisser la protection.</p></div>
+  </div>
+  <div class="sub">D. Deux organes, deux conclusions</div>
+  <div class="f-text">On ne peut pas saisir <strong>simultanément</strong> deux organes de la même affaire (même personne, même grief). Si le premier a rejeté sans examiner le fond (irrecevabilité à Strasbourg), saisir ensuite un treaty body peut être possible selon les règles applicables et les <strong>réserves</strong> de l'État ; si le fond a été examiné, c'est en principe exclu, et certains États ont fait des réserves pour l'interdire.</div>
+  <div class="case"><div class="case-t">Le voile intégral : S.A.S. c. France et Yaker c. France</div><div class="case-f">Loi de <strong>2010</strong> interdisant de dissimuler son visage dans l'espace public. Une jeune Française musulmane, née dans les années 1990, porte le voile intégral par choix et accepte de se découvrir lors d'un contrôle d'identité.</div><div class="qa"><div class="qa-q">Cour EDH, Grande Chambre, 1er juillet 2014, S.A.S. c. France</div><div class="qa-a">La Cour écarte l'égalité, la dignité et la sécurité, mais accepte le « <strong>vivre ensemble</strong> » (voir le visage d'autrui est nécessaire à l'interaction sociale) et la <strong>marge d'appréciation</strong> : <strong>non-violation</strong>, par <strong>15 voix contre 2</strong>.</div></div><div class="qa"><div class="qa-q">Comité des droits de l'homme, 17 juillet 2018, Sonia Yaker c. France</div><div class="qa-a">Sans marge d'appréciation, le Comité exige que l'État démontre la <strong>nécessité</strong> : l'interdiction, prévue par la loi, n'est pas justifiée par la sécurité, l'ordre, la santé, la morale publiques ou les droits d'autrui : <strong>violation</strong> de la liberté de manifester sa religion.</div></div><div class="qa"><div class="qa-q">Portée</div><div class="qa-a">Arrêt <strong>obligatoire</strong> d'une juridiction contre <strong>constatations</strong> (views) d'experts indépendants : la France a pu privilégier l'arrêt qui lui était favorable, mais les constatations nourrissent l'interprétation du Pacte.</div></div></div>
+  <div class="sub">E. Le contentieux stratégique</div>
+  <div class="f-text">L'avocat doit connaître les mécanismes et choisir celui qui protège le mieux son client (approche, recevabilité, interprétation). Les divergences existent aussi pour l'avortement, les droits sexuels, la propriété, la liberté d'expression : une décision défavorable devant un organe n'implique pas le même sort ailleurs, si la procédure le permet. La fragmentation est aussi une <strong>opportunité</strong> et un moteur du dialogue entre juges.</div>
+  <div class="f-alerte"><strong>Conclusion des « regional lenses »</strong>Les systèmes régionaux partagent l'universalité, l'indivisibilité et l'interdépendance mais reflètent des contextes différents ; aucun n'est automatiquement plus efficace. On les juge à l'accès à la justice, à la reconnaissance des violations et surtout à l'<strong>exécution</strong>. Les traditions culturelles se comprennent dans leur contexte, sans justifier automatiquement la discrimination.</div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Ligue arabe 1945 (22) · Charte 2004/2008 (16) · comité de 7 experts · pas de plainte · Cour arabe 2014 jamais créée</li>
+    <li>OCI 1969 (57) · charia · monde arabe ≠ monde musulman</li>
+    <li>ASEAN : Bangkok 1967 · 11 États · ASEAN way · Déclaration 2012 (Navi Pillay) · art. 8 · 60 % sans système régional · EPU</li>
+    <li>Gambie c. Myanmar · Tambadou · Aung San Suu Kyi décembre 2019</li>
+    <li>Pas de hiérarchie · General Comments · saving clause · pro persona · S.A.S. (2014, 15-2) / Yaker (2018)</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s5">← Séance 5</label><label for="r-s7">Séance 7 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s7"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 7 · 17 novembre · Pr. Hennebel</div><h2>Human rights in practice · Human rights in times of emergency (1)</h2></div>
+  <div class="one">L'avocat construit une <strong>stratégie</strong> à partir de la carte des mécanismes. Face à l'urgence, le droit international ne <strong>supprime</strong> pas la possibilité de suspendre des droits : il l'<strong>encadre</strong> (régime de <strong>dérogation</strong>, quatre conditions, contrôle du juge depuis <strong>Lawless c. Irlande</strong>).</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li>Le client pose trois questions : <strong>ça marche ? combien de temps ? combien ça coûte ?</strong></li>
+    <li>Les <strong>mesures provisoires</strong> existent partout mais ne sont pas toujours respectées (<strong>Maria Carmen</strong>, Espagne).</li>
+    <li>Clauses de dérogation : PIDCP, CEDH, Convention américaine, Charte arabe ; <strong>pas</strong> dans la Charte africaine ni le PIDESC.</li>
+    <li>Trois modèles : <strong>business as usual</strong>, <strong>accommodation</strong> (celui des traités), <strong>extra-legal</strong> (Guantanamo).</li>
+    <li>Quatre conditions : <strong>danger public menaçant la vie de la nation</strong>, mesures <strong>strictement nécessaires</strong>, conformité au droit international et <strong>non-discrimination</strong>, <strong>notification</strong>.</li>
+    <li><strong>Lawless c. Irlande, 1er juillet 1961</strong> : premier arrêt de la Cour EDH ; non-violation, mais l'État n'a pas le dernier mot.</li>
+  </ol></div>
+
+  <div class="sec">I. Les mécanismes en pratique</div>
+  <div class="f-text">Rappel de la carte : à l'ONU, <strong>neuf traités</strong> fondamentaux, chacun contrôlé par un <strong>treaty body</strong> (Comité des droits de l'homme, Comité DESC, et des comités sur la torture, les discriminations à l'égard des femmes, les droits de l'enfant…), dont beaucoup reçoivent des plaintes ; les <strong>procédures spéciales</strong> (rapporteurs spéciaux, groupes de travail). Les systèmes européen, africain et interaméricain ont chacun une <strong>cour</strong>. Il faut savoir quelle institution traite quoi, ce qu'elle peut décider et <strong>où elle siège</strong>.</div>
+  <div class="sub">A. Le contentieux stratégique : choisir le mécanisme</div>
+  <div class="f-text">L'avocat ne se contente pas d'exposer les mécanismes : il dresse une <strong>carte stratégique</strong> et choisit avec le client. Exemple : une personne <strong>détenue et torturée au Salvador</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Système interaméricain</h4><p>Commission interaméricaine, qui pourra transmettre à la Cour.</p></div>
+    <div class="nc"><h4>Treaty bodies</h4><p>Comité des droits de l'homme, <strong>Comité contre la torture</strong> ; selon la victime, Comité CEDAW ou Comité des droits de l'enfant.</p></div>
+    <div class="nc"><h4>Procédures spéciales</h4><p>Plus de <strong>40 rapporteurs spéciaux</strong> thématiques (torture, exécutions sommaires, procès équitable, indépendance des juges) ; le <strong>Groupe de travail sur la détention arbitraire</strong> rend des avis.</p></div>
+  </div>
+  <div class="f-text">Si l'objectif est la <strong>libération</strong>, une procédure spéciale est plus rapide ; si le client veut une décision officielle constatant la violation, un treaty body. Plusieurs voies peuvent être activées en même temps.</div>
+  <div class="sub">B. Les trois questions du client</div>
+  <div class="trio">
+    <div><b>Ça marche ?</b>Les arrêts de la <strong>Cour EDH</strong> sont obligatoires ; les constatations des treaty bodies sont en général des <strong>recommandations</strong> ; les lettres des rapporteurs ne lient pas. Mais l'effet dépend aussi de la pression diplomatique, interne, médiatique : un avis non contraignant peut peser</div>
+    <div><b>Combien de temps ?</b>Une procédure spéciale : réponse ou communication diplomatique en <strong>2 ou 3 mois</strong>. Une requête individuelle (Cour EDH, Comité, système interaméricain) : <strong>4 à 6 ans</strong>, parfois plus. Agir, c'est comme prendre une <strong>assurance</strong> : rien n'est garanti, mais c'est parfois la seule chance</div>
+    <div><b>Combien ça coûte ?</b>Selon la complexité, le temps, la situation du client ; on facture parfois <strong>à l'acte</strong> plutôt qu'à l'heure, en estimant les heures nécessaires. Les étudiants doivent apprendre les honoraires et la valeur de leur travail</div>
+  </div>
+  <div class="f-text"><strong>Mesures urgentes ou provisoires</strong> (interim measures) : en cas de risque grave et imminent pour la vie ou l'intégrité, devant la Cour EDH, la Commission et la Cour interaméricaines, les treaty bodies. On ne peut pas garantir que l'État les respectera.</div>
+  <div class="case"><div class="case-t">Maria Carmen et le droit au logement</div><div class="case-f">Espagne. Une femme de plus de <strong>80 ans</strong> vit depuis des décennies dans le même appartement, propriété d'une <strong>banque</strong> ; ne pouvant plus payer le loyer, elle est menacée d'expulsion.</div><div class="qa"><div class="qa-q">Procédure</div><div class="qa-a">Le <strong>Comité DESC</strong> adopte des mesures provisoires demandant de suspendre l'expulsion. L'État ne les respecte pas : elle est expulsée et meurt quelques jours ou semaines plus tard ; grandes manifestations en Espagne.</div></div><div class="qa"><div class="qa-q">Portée</div><div class="qa-a">Le droit au logement ne donne pas le droit de choisir son logement ; il impose à l'État de garantir un logement <strong>adéquat</strong> et de protéger contre la rue, surtout les personnes vulnérables. Une expulsion sans <strong>solution de relogement</strong> exposant une personne vulnérable à des risques graves peut le violer. L'avocat doit expliquer les possibilités et les limites.</div></div></div>
+
+  <div class="sec">II. Quand les règles normales ne s'appliquent plus</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">28 février 1933</div><div class="tl-c"><strong>Berlin</strong> : au lendemain de l'incendie du Reichstag, un décret d'urgence suspend les libertés ; jamais abrogé avant 1945 (environ douze ans)</div></div>
+    <div class="tl-i"><div class="tl-d">13 novembre 2015</div><div class="tl-c"><strong>Paris</strong> : attentats ; état d'urgence de <strong>23 mois</strong>, prorogé plus de six fois</div></div>
+    <div class="tl-i"><div class="tl-d">27 mars 2022</div><div class="tl-c"><strong>Salvador</strong> : régime d'exception de 30 jours, renouvelé sans fin</div></div>
+  </div>
+  <div class="sub">A. Le régime de dérogation : trois questions</div>
+  <div class="f-text">La plupart des grands instruments contiennent une <strong>clause de dérogation</strong> : <strong>PIDCP</strong>, <strong>CEDH</strong> (art. 15), <strong>Convention américaine</strong>, <strong>Charte arabe</strong>. La <strong>Charte africaine</strong> n'en a pas, ni le <strong>PIDESC</strong> (pas de clause générale).</div>
+  <div class="trio">
+    <div><b>Quand ?</b>Un <strong>danger public menaçant la vie de la nation</strong> : seuil très élevé, pas un simple désordre ou une difficulté politique</div>
+    <div><b>Quels droits ?</b>Les droits <strong>indérogeables</strong> (torture, esclavage) ne peuvent jamais être suspendus ; d'autres (expression, réunion, religion) peuvent être restreints sous conditions</div>
+    <div><b>Qui contrôle ?</b>Juges nationaux, cours internationales, treaty bodies : réalité de l'urgence, nécessité et proportionnalité, respect de la procédure</div>
+  </div>
+  <div class="sub">B. Les abus</div>
+  <div class="ng">
+    <div class="nc ko"><h4>Salvador</h4><p>Depuis mars 2022, plus de <strong>90 000 arrestations</strong> de personnes soupçonnées d'appartenir à des gangs, parfois pour des tatouages, une coiffure, des ongles ; conditions de détention extrêmement dures.</p></div>
+    <div class="nc ko"><h4>Turquie</h4><p>Après la tentative de coup d'État de <strong>2016</strong>, purges : plus de <strong>50 000 fonctionnaires</strong> révoqués par un décret de septembre 2016 ; des milliers de requêtes à Strasbourg.</p></div>
+    <div class="nc ko"><h4>France</h4><p>État d'urgence de 2015 prorogé plus de six fois : le temporaire devient quasi permanent. Le <strong>Covid-19</strong> a aussi montré l'usage des pouvoirs d'urgence.</p></div>
+  </div>
+
+  <div class="sec">III. Les origines historiques</div>
+  <div class="f-text"><strong>Rome</strong> : face à un grave danger, on nomme un <strong>dictateur</strong> aux pouvoirs étendus, pour une mission précise et <strong>six mois</strong> au plus (le mot n'avait pas de sens négatif). <strong>Rousseau</strong> (<em>Du contrat social</em>) admet la suspension temporaire des lois, strictement limitée dans le temps. <strong>Weimar</strong> : le président peut suspendre les droits ; le décret du <strong>28 février 1933</strong> mène à la dictature.</div>
+  <div class="f-text">Les rédacteurs des traités en tirent deux constats : les urgences sont parfois réelles et l'État doit pouvoir réagir, mais les pouvoirs d'urgence sont un moyen facile d'échapper aux droits. D'où un encadrement plutôt qu'une interdiction.</div>
+  <div class="f-alerte"><strong>Une double mémoire</strong>L'Allemagne (l'urgence mène à la dictature) et la <strong>colonisation</strong> : les Britanniques au <strong>Kenya</strong>, les Français en <strong>Algérie</strong>, où la loi de <strong>1955</strong> a couvert torture, exécutions extrajudiciaires et disparitions forcées ; la même loi a été réutilisée en France en <strong>2015</strong>.</div>
+
+  <div class="sec">IV. Le droit peut-il organiser sa propre suspension ?</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Modèle</th><th>Idée</th></tr>
+    <tr><td><strong>Business as usual</strong></td><td>La Constitution et le droit ordinaire s'appliquent de la même façon en temps de paix et de crise ; pas de régime spécial</td></tr>
+    <tr><td><strong>Accommodation</strong></td><td>Des règles spécifiques prévoient à l'avance quand et comment suspendre ou restreindre : c'est le modèle des <strong>traités</strong> (dérogation)</td></tr>
+    <tr><td><strong>Extra-legal</strong></td><td>Les dirigeants sortent du cadre légal et demandent ensuite à être absous ; proche du dictateur romain, très dangereux pour la démocratie</td></tr>
+  </table></div>
+  <div class="f-text">Les États affichent souvent l'accommodation tout en étant tentés par l'extra-légal. <strong>Carl Schmitt</strong> (est souverain celui qui décide de l'exception) et <strong>Giorgio Agamben</strong> : que se passe-t-il quand l'exception n'est plus exceptionnelle ? Le risque est que l'<strong>exception devienne la règle</strong> (France, Turquie, Salvador, États-Unis).</div>
+
+  <div class="sec">V. Guantanamo : le modèle extra-légal</div>
+  <div class="f-text">Après le <strong>11 septembre 2001</strong>, les États-Unis détiennent à <strong>Guantanamo</strong> (Cuba) des personnes soupçonnées de liens avec Al-Qaïda, en arguant que le lieu est hors de leur territoire pour échapper aux juges et aux garanties constitutionnelles. Or ce qui compte en droit international est le <strong>contrôle effectif</strong> sur le territoire ou les personnes. En <strong>2008</strong>, la Cour suprême reconnaît aux détenus le droit à l'<strong>habeas corpus</strong>. <strong>Obama</strong> n'a pas réussi à fermer le camp, qui a survécu aux administrations suivantes. Leçon : il est difficile de sortir d'un système d'exception ; l'équilibre entre <strong>exécutif</strong>, <strong>Parlement</strong> et <strong>juge</strong> doit tenir même en crise.</div>
+
+  <div class="sec">VI. Les quatre conditions d'une dérogation licite</div>
+  <div class="ng">
+    <div class="nc"><h4>1. Danger menaçant la vie de la nation</h4><p>Situation exceptionnelle menaçant la vie organisée de la communauté (précisée par <strong>Lawless</strong>).</p></div>
+    <div class="nc"><h4>2. Stricte mesure</h4><p>Mesures strictement nécessaires et proportionnées : restreindre l'accès à certains lieux visés dans une ville, oui ; fermer toutes les écoles du pays, non. Pas d'interdiction générale de manifester par simple crainte.</p></div>
+    <div class="nc"><h4>3. Droit international et non-discrimination</h4><p>Respect des autres obligations internationales ; pas de ciblage en raison de la religion, des opinions politiques, de l'appartenance syndicale.</p></div>
+    <div class="nc"><h4>4. Notification</h4><p>Informer officiellement les organes internationaux et expliquer les mesures ; informer aussi la <strong>population</strong> : pas de suspension secrète.</p></div>
+  </div>
+
+  <div class="sec">VII. Lawless c. Irlande (Cour EDH, 1er juillet 1961)</div>
+  <div class="case"><div class="case-t">Le premier arrêt de la Cour européenne porte sur l'urgence</div><div class="case-f">En <strong>1957</strong>, l'<strong>IRA</strong> mène une campagne armée, notamment à la frontière avec l'Irlande du Nord ; l'Irlande proclame l'état d'urgence. <strong>Gerard Lawless</strong>, jeune Dublinois lié à l'IRA, est arrêté en <strong>juillet 1957</strong> et détenu dans un camp militaire sans être présenté à un juge, jusqu'en <strong>décembre 1957</strong>. Il invoque le droit à la liberté ; l'Irlande invoque sa dérogation notifiée au Conseil de l'Europe.</div>
+    <div class="qa"><div class="qa-q">1. Y avait-il un danger public menaçant la vie de la nation ?</div><div class="qa-a">L'État a une <strong>marge d'appréciation</strong>, mais <strong>pas le dernier mot</strong> : la Cour vérifie. Définition : une <strong>situation de crise ou de danger exceptionnel et imminent qui affecte l'ensemble de la population et constitue une menace pour la vie organisée de la communauté</strong>. Indices : une armée secrète hors de l'ordre constitutionnel, la violence, des activités hors du territoire compromettant les relations avec le Royaume-Uni, la hausse des attentats en 1956 et au premier semestre 1957. Oui.</div></div>
+    <div class="qa"><div class="qa-q">2. La détention sans juge était-elle strictement nécessaire ?</div><div class="qa-a">Normalement, l'<strong>habeas corpus</strong> s'impose. Mais les juridictions ordinaires, et même spéciales ou militaires, ne suffisaient pas (témoins terrorisés). Garanties : une <strong>commission de détention</strong>, libération possible contre l'engagement de respecter la loi, contrôle du <strong>Parlement</strong>. Oui.</div></div>
+    <div class="qa"><div class="qa-q">3. La notification était-elle régulière ?</div><div class="qa-a">Une lettre au <strong>Secrétaire général du Conseil de l'Europe</strong> : suffisante. <strong>Non-violation</strong>.</div></div>
+    <div class="qa"><div class="qa-q">Portée</div><div class="qa-a">Un État ne peut pas déclarer une urgence et choisir librement les droits suspendus : la Cour <strong>contrôle</strong> les conditions. L'urgence est admise, mais sous contrôle juridictionnel.</div></div>
+  </div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Carte stratégique · 3 questions (efficacité, durée, coût) · mesures provisoires · Maria Carmen (Comité DESC)</li>
+    <li>Berlin 1933 · Paris 2015 (23 mois) · Salvador 2022 (90 000 arrestations) · Turquie 2016</li>
+    <li>Clauses : PIDCP, CEDH, CADH, Charte arabe ; pas Charte africaine ni PIDESC</li>
+    <li>Rome, Rousseau, Weimar · colonies (Kenya, Algérie, loi de 1955) · 3 modèles · Schmitt, Agamben · Guantanamo (habeas corpus 2008)</li>
+    <li>4 conditions · Lawless c. Irlande, 1/7/1961 : définition du danger public, marge d'appréciation contrôlée, non-violation</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s6">← Séance 6</label><label for="r-s8">Séance 8 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s8"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 8 · 24 novembre · Pr. Tigroudja</div><h2>Human rights in times of emergency (2) : droits absolus, indérogeables et dérogation</h2></div>
+  <div class="one">Le droit international des droits de l'homme n'est <strong>pas fondé sur la réciprocité</strong> : même le pire criminel garde ses droits <strong>absolus</strong>. Il n'existe <strong>pas de liste universelle</strong> des droits indérogeables. La dérogation est une <strong>faculté</strong> de l'État, jamais un droit de supprimer un droit ; elle se distingue de la simple <strong>restriction</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel (à savoir pour l'examen)</div><ol>
+    <li><strong>Ilse Koch c. Allemagne</strong> (Commission EDH, 1962) et <strong>Lawless c. Irlande</strong> : l'abus de droit ne peut priver de la protection de l'art. 3.</li>
+    <li>Indérogeables communs : torture, esclavage, légalité pénale. En plus, selon les organes : <strong>non-discrimination</strong> (jus cogens, Cour IDH, avis consultatif de <strong>2003</strong>), <strong>garanties judiciaires</strong> ; dans la CADH : nationalité, religion, droits de la famille.</li>
+    <li>Le droit à la vie est <strong>indérogeable mais pas entièrement absolu</strong> : seule l'interdiction de la privation <strong>arbitraire</strong> est absolue.</li>
+    <li>Conditions de contrôle : <strong>nécessité</strong>, <strong>proportionnalité</strong>, <strong>temporalité</strong>, <strong>conformité à la déclaration</strong> notifiée au Secrétaire général dépositaire.</li>
+    <li>Risques : <strong>normalisation</strong> (Cameroun, Salvador, Haïti) et dérogation <strong>de facto</strong> (France).</li>
+    <li>Restriction : test <strong>LLN</strong> (Legality, Legitimacy, Necessity).</li>
+  </ol></div>
+
+  <div class="sec">I. Droits absolus et non absolus</div>
+  <div class="sub">A. Ilse Koch et Lawless : pas de réciprocité</div>
+  <div class="f-text">Avant <strong>1998</strong>, les individus ne saisissaient pas directement la Cour EDH : la <strong>Commission européenne des droits de l'homme</strong> filtrait les requêtes. Elle disparaît avec le <strong>Protocole n° 11</strong>, mais sa jurisprudence ancienne demeure.</div>
+  <div class="ng">
+    <div class="nc"><h4>Ilse Koch c. Allemagne (1962)</h4><p>Criminelle nazie (crimes de guerre, crimes contre l'humanité) qui se plaint de ses conditions de détention au regard de l'<strong>art. 3</strong>. L'Allemagne invoque l'<strong>abus de droit</strong>. La Commission refuse : l'art. 3 est <strong>absolu</strong>, quel que soit le passé de la requérante ; il ne s'agit pas de juger ses crimes mais de vérifier qu'elle est traitée avec dignité et humanité.</p></div>
+    <div class="nc"><h4>Lawless c. Irlande</h4><p>Membre de l'IRA : la Cour juge également que l'abus de droit ne peut retirer la protection des droits absolus.</p></div>
+  </div>
+  <div class="f-key"><span>On peut perdre certaines libertés (aller et venir), jamais ses <strong>droits absolus</strong>, quels que soient son comportement, sa nationalité ou ses crimes : une logique <strong>humaniste</strong> déjà présente dans la DUDH.</span></div>
+  <div class="sub">B. L'absolu contesté</div>
+  <div class="f-text">Vers <strong>2004-2005</strong>, après le 11 septembre et les attentats de <strong>Madrid</strong> et de <strong>Londres</strong>, des États (surtout le <strong>Royaume-Uni</strong>) plaident pour mettre en balance la dignité et la sécurité nationale. Aujourd'hui, l'argument revient avec la <strong>migration</strong> : la lutte contre l'immigration irrégulière justifierait une lecture moins stricte de l'art. 3. Or la sécurité ne justifie jamais la torture, qui est d'ailleurs <strong>inefficace</strong> (on dit n'importe quoi pour que cela cesse). Et il ne faut pas confondre <strong>migration</strong> et <strong>terrorisme</strong>.</div>
+  <div class="f-alerte"><strong>Les pushbacks devant la Grande Chambre</strong>Le jour même du cours, la Grande Chambre devait rendre <strong>trois arrêts</strong> sur les refoulements à la frontière (affaires contre la <strong>Pologne</strong>, la <strong>Lituanie</strong> et un troisième État), c'est-à-dire des renvois sans examen individuel de la situation des migrants ou demandeurs d'asile. Enjeu : l'interdiction de la torture en cas d'éloignement reste-t-elle absolue ? La professeure a commenté la <strong>Déclaration de Chișinău</strong>, qui s'inscrit dans cette pression d'États pour réviser le caractère absolu. Si l'on admet une exception dans un contexte, demain ce sera un autre : les femmes, les journalistes, les défenseurs des droits, les personnes LGBT.</div>
+
+  <div class="sec">II. Les droits indérogeables</div>
+  <div class="sub">A. Pas de liste universelle</div>
+  <div class="f-text">Les listes de la <strong>CEDH</strong>, de la <strong>Convention américaine</strong> et du <strong>PIDCP</strong> diffèrent. Communs : interdiction de la <strong>torture</strong>, de l'<strong>esclavage</strong>, principe de <strong>légalité</strong> des délits et des peines. D'autres droits ont été déclarés indérogeables par des juges ou comités sans figurer dans les textes ; un droit indérogeable au regard du PIDCP ne l'est pas forcément au regard de la CEDH, et inversement.</div>
+  <div class="ng">
+    <div class="nc"><h4>La non-discrimination</h4><p><strong>Avis consultatif de 2003</strong> de la <strong>Cour interaméricaine</strong> sur le statut juridique et les droits des <strong>migrants sans papiers</strong> : après examen des constitutions et instruments d'Europe, d'Afrique, d'Amérique latine, la non-discrimination est non seulement indérogeable mais <strong>jus cogens</strong> (norme impérative, supérieure aux règles ordinaires). La Cour utilise le <strong>corpus juris</strong> international, dans une approche universelle. Le Comité des droits de l'homme va dans le même sens (raisonnement moins développé) ; la <strong>Cour EDH</strong> ne l'a pas reconnu.</p></div>
+    <div class="nc"><h4>Les garanties judiciaires</h4><p>Accès à un tribunal, <strong>recours effectif</strong>, avocat, droit à une <strong>enquête</strong> : indérogeables pour la Cour IDH et le Comité, pas nécessairement pour la Cour EDH. Elles protègent les autres droits indérogeables : sans enquête ni juge, l'interdiction de la torture est vide. Le <strong>droit à la vérité</strong> des familles (torture, disparitions forcées) s'y rattache.</p></div>
+    <div class="nc"><h4>Indérogeables « par choix »</h4><p>Pas forcément jus cogens : les rédacteurs n'ont simplement vu aucune raison de les suspendre. Dans la <strong>Convention américaine</strong> : droit à la <strong>nationalité</strong>, liberté de <strong>religion</strong>, certains <strong>droits de la famille</strong>.</p></div>
+  </div>
+
+  <div class="sec">III. Le droit à la vie</div>
+  <div class="f-text">Indérogeable dans la CEDH, le PIDCP et la Convention américaine, mais <strong>pas entièrement absolu</strong> : ce qui est absolu, c'est l'interdiction de la <strong>privation arbitraire</strong> de la vie. Le recours à la force, voire la peine de mort, peuvent être licites : en <strong>conflit armé</strong> si le droit international est respecté (nécessité, proportionnalité ; l'art. 15 CEDH réserve les <strong>actes licites de guerre</strong>) ; là où la peine capitale existe, le PIDCP et la CADH ne l'interdisent pas mais exigent procès équitable, avocat, crimes <strong>les plus graves</strong>. Pour contester, il faut démontrer l'<strong>arbitraire</strong> (usage excessif de la force, condamnation sans garanties).</div>
+  <div class="sub">L'avortement</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Organe</th><th>Approche</th></tr>
+    <tr><td><strong>Cour EDH</strong></td><td>Pas de droit général à l'avortement ; la question relève de l'<strong>art. 8</strong> (vie privée et familiale). Consensus européen pour l'inclure dans la vie privée, mais droits non absolus : les États peuvent réglementer</td></tr>
+    <tr><td><strong>Comité des droits de l'homme</strong></td><td>Va plus loin : <strong>art. 6</strong> (vie) et <strong>art. 7</strong> (torture, traitements cruels, inhumains ou dégradants). Pénaliser n'empêche pas d'avorter mais pousse à des avortements clandestins dangereux ou à partir à l'étranger. <strong>Mellet c. Irlande</strong> : une femme contrainte d'aller au Royaume-Uni ; violations, y compris de la non-discrimination (celles qui n'ont pas les moyens de voyager)</td></tr>
+    <tr><td><strong>Système interaméricain</strong></td><td><strong>Art. 4</strong> CADH : vie protégée « en général dès la conception » (une raison de la non-ratification du Canada). La Cour IDH reste protectrice : le droit pénal ne doit pas punir les femmes qui avortent ou font une fausse couche, ni les soignants</td></tr>
+  </table></div>
+  <div class="f-text"><strong>Fin de vie</strong> (aide à mourir, suicide assisté) : peu de jurisprudence, pas de consensus ; la Cour EDH applique <strong>subsidiarité</strong> et <strong>marge d'appréciation</strong>, et vérifie surtout l'existence de <strong>garanties</strong> suffisantes quand un État autorise l'aide à mourir.</div>
+
+  <div class="sec">IV. Les droits dérogeables et l'état d'urgence</div>
+  <div class="f-text">La dérogation est une <strong>faculté</strong> (pas une obligation) qui relie le traité à la réalité : conflits armés internationaux ou non, <strong>pandémies</strong>, <strong>catastrophes naturelles</strong>, crises économiques, violence grave. C'est un <strong>ajustement temporaire</strong>, pas une liberté de violer. La décision appartient à l'État : en vertu de la <strong>subsidiarité</strong>, les organes internationaux n'apprécient guère la gravité des faits, mais <strong>contrôlent les conditions juridiques</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Nécessité</h4><p>Expliquer pourquoi les mesures étaient nécessaires dans la situation.</p></div>
+    <div class="nc"><h4>Proportionnalité</h4><p>Aucune alternative moins attentatoire n'était possible.</p></div>
+    <div class="nc"><h4>Temporalité</h4><p>Limitée dans le temps ; fin avec la crise.</p></div>
+    <div class="nc"><h4>Conformité à la déclaration</h4><p>Les mesures correspondent à ce qui a été notifié : droits visés, zone géographique, durée.</p></div>
+  </div>
+  <div class="f-text">Et les droits indérogeables restent protégés (pas de torture sous couvert d'urgence). Même dérogeables (expression, tribunal…), les droits ne sont <strong>jamais supprimés</strong> : on contrôle toujours la proportionnalité.</div>
+  <div class="trio">
+    <div><b>CEDH</b>Notification au Secrétaire général du <strong>Conseil de l'Europe</strong></div>
+    <div><b>PIDCP</b>Notification au Secrétaire général des <strong>Nations unies</strong></div>
+    <div><b>CADH</b>Notification au Secrétaire général de l'<strong>OEA</strong></div>
+  </div>
+  <div class="f-text">La Cour EDH vérifie la correspondance : dans des affaires britanniques d'antiterrorisme, elle a conclu à la violation parce que la déclaration ne couvrait pas toutes les mesures. Une déclaration vague n'est pas un blanc-seing. <strong>Covid-19</strong> : restrictions à la liberté de circulation, de réunion, aux rassemblements, à l'accès aux lieux de culte ; la Cour EDH s'est montrée plutôt <strong>ouverte</strong>, en les jugeant nécessaires et proportionnées, toujours sous réserve de nécessité, proportionnalité et temporalité.</div>
+
+  <div class="sec">V. Les risques</div>
+  <div class="ng">
+    <div class="nc ko"><h4>La normalisation</h4><p>L'urgence dure tant qu'elle devient le régime normal (« endless exceptional burden ») : <strong>Haïti</strong>, <strong>Salvador</strong>, <strong>Cameroun</strong> (crise anglophone depuis au moins <strong>2016</strong>, législation d'urgence sans aucune notification au Secrétaire général de l'ONU, question posée par la professeure lors du dialogue d'octobre). Ex. : des <strong>tribunaux militaires</strong> jugeant des civils.</p></div>
+    <div class="nc ko"><h4>La dérogation de facto</h4><p>Opposée à la dérogation <strong>de jure</strong> (notifiée). L'État applique des mesures exceptionnelles sans rien notifier : la <strong>France</strong>, dont la législation sécuritaire issue de <strong>2015</strong> s'applique toujours sans dérogation notifiée au Conseil de l'Europe. Aucun cadre juridique pour les organes de contrôle.</p></div>
+  </div>
+  <div class="f-text">Les urgences ne sont pas que guerre ou terrorisme : crises économiques, catastrophes environnementales. L'état d'urgence doit rester exceptionnel, nécessaire, proportionné et temporaire.</div>
+  <div class="f-comp"><strong>Haïti</strong> : le gouvernement a perdu le contrôle d'une grande partie du territoire, notamment autour de la capitale, où des gangs tiennent des quartiers et des infrastructures (l'aéroport), mais il n'a <strong>pas dérogé</strong> au PIDCP ni à la CADH. État « failli » pour la science politique ; le droit international, plus conservateur, maintient la <strong>stabilité</strong> : Haïti reste un État. Question ouverte : faut-il continuer à ne viser que les États quand des acteurs non étatiques exercent un tel pouvoir ?</div>
+
+  <div class="sec">VI. Dérogation et restriction</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Dérogation</div><p>Régime <strong>exceptionnel et temporaire</strong>, lié à une situation de fait exceptionnelle (conflit, pandémie, catastrophe).</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Restriction</div><p>Régime <strong>normal</strong> de la plupart des droits, sans urgence, parce qu'on doit respecter les droits d'autrui (la liberté d'expression ne permet pas de diffamer ou d'insulter). Test <strong>LLN</strong> :</p></div>
+  </div>
+  <div class="trio">
+    <div><b>Legality</b>Une base légale</div>
+    <div><b>Legitimacy</b>Un but légitime : sécurité nationale, ordre public, santé, morale, droits et réputation d'autrui</div>
+    <div><b>Necessity</b>Nécessité et <strong>proportionnalité</strong> : une sanction pénale peut être excessive si une mesure civile ou administrative suffit</div>
+  </div>
+  <div class="f-key"><span><strong>Absolu ≠ indérogeable</strong> : le droit à la vie est indérogeable sans être entièrement absolu (seule l'interdiction de la privation arbitraire l'est) ; l'interdiction de la torture et des traitements inhumains ou dégradants (art. 3 CEDH) est à la fois <strong>absolue et indérogeable</strong>.</span></div>
+  <div class="f-retenir"><strong>À retenir</strong><ul>
+    <li>Ilse Koch (Commission, 1962), Lawless : pas d'abus de droit contre l'art. 3 · pas de réciprocité · Commission supprimée en 1998 (P11)</li>
+    <li>Contestation : 2004-2005 (Royaume-Uni), migration, pushbacks (Pologne, Lituanie), Chișinău</li>
+    <li>Pas de liste universelle · non-discrimination jus cogens (Cour IDH, AC 2003) · garanties judiciaires · CADH : nationalité, religion, famille</li>
+    <li>Vie : seule la privation arbitraire est absolue · avortement : art. 8 (CEDH) / art. 6 et 7 (Comité, Mellet c. Irlande) / art. 4 (CADH)</li>
+    <li>Dérogation : faculté · nécessité, proportionnalité, temporalité, déclaration · normalisation · de facto (France)</li>
+    <li>Restriction : LLN</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s7">← Séance 7</label><label for="r-s9">Séance 9 →</label></div>
+</div>
+</main></div>
+
+<div class="page-content" id="page-s9"><main>
+<div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Séance 9 · 1er décembre · Pr. Tigroudja</div><h2>Conclusion générale : achievements, backlash, implementation</h2></div>
+  <div class="one">En 80 ans, le droit international des droits de l'homme a accompli deux grands progrès : un <strong>corpus normatif</strong> considérable et la <strong>plainte individuelle</strong>. Il affronte aujourd'hui un <strong>backlash</strong> contre ses institutions et sa philosophie, et le défi permanent de la <strong>mise en œuvre</strong>.</div>
+  <div class="ess"><div class="ess-t">L'essentiel</div><ol>
+    <li>Arrêts de Grande Chambre sur les <strong>pushbacks</strong> : un recul important de la Cour EDH.</li>
+    <li>Deux réussites : <strong>normative</strong> (traités, protocoles, extension aux DESC et à l'environnement) et <strong>institutionnelle</strong> (capacité procédurale de l'individu contre l'État).</li>
+    <li>Backlash contre les <strong>institutions</strong> (subsidiarité et marge d'appréciation au préambule par le <strong>Protocole n° 15</strong> ; « survival strategy ») et contre la <strong>philosophie</strong> (universalité, langage, mouvements anti-droits).</li>
+    <li>Plus de <strong>50 traités</strong> : le défi est l'<strong>exécution</strong>, qui dépend de la volonté des États.</li>
+    <li>Autres défis : acteurs non étatiques, technologies, conciliation des catégories de droits, droits de la nature.</li>
+  </ol></div>
+
+  <div class="sec">I. Retour sur les arrêts « pushbacks »</div>
+  <div class="f-text">Les arrêts attendus la semaine précédente sont très longs et complexes ; en substance, la Cour a répondu « oui, mais non ». Dans certaines circonstances, notamment l'<strong>arrivée massive</strong> de demandeurs d'asile et de migrants à la frontière, les États ne seraient plus obligés d'examiner si la personne risque un traitement contraire à l'<strong>art. 3</strong>, sauf à prouver qu'on fait partie des <strong>plus vulnérables</strong> (enfants, personnes handicapées…). Un véritable <strong>backlash</strong> et un recul de la Cour ; reste à voir l'effet sur les autres organes.</div>
+  <div class="f-alerte"><strong>Rappel pour l'examen</strong>Il n'existe <strong>pas de liste universelle</strong> des droits indérogeables : certains droits indérogeables au regard du PIDCP ne le sont pas au regard de la CEDH. Et la dérogation, sorte de « droit » de l'État, ne permet jamais de <strong>supprimer</strong> un droit (expression, tribunal…) : on contrôle toujours la proportionnalité. La <strong>restriction</strong> relève, elle, du régime normal du droit et de la question absolu / relatif ; la liste des <strong>buts légitimes</strong> est assez ouverte, d'où une part de subjectivité.</div>
+
+  <div class="sec">II. Les réussites</div>
+  <div class="ng">
+    <div class="nc ok"><h4>A. Une réussite normative</h4><p>Avant 1945, le droit international régit les relations entre États. La <strong>Charte (1945)</strong> et la <strong>DUDH (1948)</strong> font des droits de l'homme, de l'égalité femmes-hommes et de la justice des objectifs du système international. Plus de 75 ans après : traités, déclarations, protocoles, qui reconnaissent les droits <strong>et</strong> organisent leur protection ; extension des droits civils et politiques aux droits <strong>économiques, sociaux, culturels et environnementaux</strong>.</p></div>
+    <div class="nc ok"><h4>B. La plainte individuelle</h4><p>L'individu, qui dépendait de son État, a acquis la <strong>capacité procédurale</strong> d'agir contre un État devant des organes internationaux : une réussite institutionnelle majeure.</p></div>
+  </div>
+  <div class="f-text">Ne citer que deux réussites ne signifie pas qu'il n'y en a pas d'autres.</div>
+
+  <div class="sec">III. Le backlash contre les institutions</div>
+  <div class="f-text">Une opposition croissante aux institutions et aux principes des droits de l'homme, au niveau universel (ONU) comme régional (Conseil de l'Europe, OEA, UA), dans des États démocratiques comme non démocratiques : les progrès ne sont pas acquis.</div>
+  <div class="f-text">Exemple de la <strong>Cour EDH</strong>, jugée trop active et menaçante pour la souveraineté. Les États ont mis en avant deux principes, inscrits au <strong>préambule</strong> de la CEDH par le <strong>Protocole n° 15</strong> (alors qu'un préambule contient normalement des principes philosophiques sur l'humanité et la dignité) :</div>
+  <div class="ng">
+    <div class="nc"><h4>Subsidiarité</h4><p>Les autorités nationales sont les premières responsables de la protection ; le juge international intervient si elle est insuffisante.</p></div>
+    <div class="nc"><h4>Marge nationale d'appréciation</h4><p>Une liberté d'application et d'interprétation, surtout sans consensus européen sur un sujet sensible.</p></div>
+  </div>
+  <div class="f-text">Utiles (les autorités nationales connaissent leur contexte), ces principes deviennent dangereux s'ils sont utilisés trop largement, par exemple en matière de <strong>migration</strong> et d'art. 3.</div>
+  <div class="f-comp"><strong>La « survival strategy »</strong> : une pression souvent subtile (arguments juridiques plutôt que menaces). La Cour pourrait adopter des décisions <strong>« low profile »</strong>, « no wave, no noise », pour garder tous les États à bord. Le départ de la <strong>Russie</strong> (exclusion ou retrait, c'est discuté) a été une grande perte politique ; le <strong>Royaume-Uni</strong> agite à son tour la menace d'un retrait, qui serait la fin du Conseil de l'Europe. Cela ne signifie pas que la Cour a perdu son indépendance formelle, mais la crainte de perdre le soutien des États peut abaisser la protection.</div>
+
+  <div class="sec">IV. Le backlash contre la philosophie des droits de l'homme</div>
+  <div class="ng">
+    <div class="nc ko"><h4>A. L'universalité contestée</h4><p>Certains devraient avoir moins de droits en raison de leur situation ou identité : les <strong>migrants</strong> présentés comme moins méritants que les citoyens, mais aussi les femmes, les personnes LGBT, les groupes vulnérables. Contraire à la DUDH : la protection ne dépend ni de la nationalité, du sexe, de la fortune, du handicap, de l'âge, ni du fait de payer des impôts.</p></div>
+    <div class="nc ko"><h4>B. La bataille du langage</h4><p>À l'ONU, des groupes d'États refusent les termes <strong>égalité de genre</strong>, discrimination fondée sur le genre, <strong>droits sexuels et reproductifs</strong>, <strong>changement climatique</strong>, et n'acceptent une résolution que si on les retire ou les affaiblit : plus qu'une question de vocabulaire.</p></div>
+    <div class="nc ko"><h4>C. Les mouvements anti-droits</h4><p>Actifs autour de l'ONU à <strong>Genève</strong> et de la Cour à <strong>Strasbourg</strong> ; ils visent les femmes, les personnes LGBT, les migrants, les personnes affectées par le climat. La <strong>misappropriation</strong> des droits de l'homme : utiliser leur langage contre eux (un mouvement opposé aux droits des personnes transgenres se présente comme défenseur des droits des femmes), ce qui les rend difficiles à identifier.</p></div>
+  </div>
+
+  <div class="sec">V. Le défi de la mise en œuvre</div>
+  <div class="f-text">Plus de <strong>50 traités</strong>, d'innombrables rapports, recommandations, décisions et arrêts ; mais aucune autorité générale ne peut forcer les États à exécuter : tout dépend de la volonté nationale. Les États exécutent parfois : la <strong>France</strong>, condamnée par la Cour EDH dans plusieurs arrêts sur les <strong>violences sexuelles</strong> et le viol, a exécuté ces arrêts parce que les affaires étaient choquantes et dans le climat qui a suivi le procès <strong>Pelicot</strong>.</div>
+  <div class="trio">
+    <div><b>Facteurs</b>Le sujet de la décision ; la bonne ou mauvaise foi de l'État ; la volonté des autorités de changer leurs pratiques</div>
+    <div><b>Pression</b>La société civile ; l'opinion publique et les médias</div>
+    <div><b>Réponse</b>Renforcer la coopération entre organes universels, régionaux et nationaux pour un impact réel sur les personnes</div>
+  </div>
+
+  <div class="sec">VI. Les autres défis</div>
+  <div class="ng">
+    <div class="nc"><h4>Dépasser l'État</h4><p>Le système est <strong>stato-centré</strong>, mais entreprises multinationales, organisations criminelles et autres acteurs non étatiques ont un grand pouvoir : en <strong>Haïti</strong>, des gangs contrôlent une grande partie du territoire et de la population.</p></div>
+    <div class="nc"><h4>Les nouvelles technologies</h4><p>CEDH et PIDCP datent des années 1950-1960 : <strong>intelligence artificielle</strong>, <strong>réseaux sociaux</strong>, <strong>neurotechnologies</strong>, effets sur le cerveau, la pensée et la liberté individuelle.</p></div>
+    <div class="nc"><h4>Concilier les catégories</h4><p>Droits individuels et collectifs, civils et politiques, économiques, sociaux et culturels, environnementaux ne reçoivent pas la même attention.</p></div>
+    <div class="nc"><h4>Au-delà de l'humain ?</h4><p>Certains pays européens et latino-américains reconnaissent des <strong>droits de la nature</strong> : faut-il dépasser la protection des seuls êtres humains ?</p></div>
+  </div>
+  <div class="f-key"><span><strong>Conclusion</strong> : le défi n'est pas seulement de développer encore le droit, mais de <strong>préserver ses principes fondamentaux</strong> et de garantir que les droits reconnus soient <strong>effectivement protégés</strong>.</span></div>
+
+  <div class="sec">VII. Informations sur l'examen</div>
+  <div class="f-retenir"><strong>Modalités</strong><ul>
+    <li><strong>QCM</strong>, noté sur 20, <strong>une seule bonne réponse</strong> par question (indiqué dans l'énoncé)</li>
+    <li><strong>Pas de point négatif</strong> : une mauvaise réponse est neutre</li>
+    <li><strong>Plus de questions que de points</strong> (par exemple 25 questions) : une marge de bonus</li>
+    <li>Une auto-évaluation a été envoyée pour voir le type de questions ; des questions d'années précédentes seront mises sur <strong>Ametys</strong> (le système de notation a changé)</li>
+    <li>Une liste de décisions est fournie ; pour la jurisprudence, utiliser les <strong>résumés</strong> (en français et en anglais) des sites de la <strong>Cour africaine</strong> et de la <strong>Cour EDH</strong> : faits en une ou deux lignes et solution</li>
+    <li><strong>Erasmus</strong> : examen <strong>oral</strong> sur une <strong>liste fermée</strong> de questions ; on tire un numéro et on présente la question en <strong>10 minutes</strong> au plus</li>
+    <li>Questions de fond possibles par e-mail pendant les révisions, mais pas la veille de l'examen</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s8">← Séance 8</label><label for="r-home">Accueil →</label></div>
+</div>
+</main></div>
+
+
+</div>
+</body>
+</html>
