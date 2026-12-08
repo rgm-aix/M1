@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//rgm-git.infinityfree.me/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>International Human Rights Law — Cours magistral</title>
@@ -251,6 +266,13 @@ footer span{color:#B22222}
 #r-s8:checked~.wrap .nav-s8,
 #r-s9:checked~.wrap .nav-s9{color:#fff!important;background:rgba(255,255,255,.15)!important;border-bottom-color:#fff!important}
 
+#l-fr:checked~.wrap .en,#l-en:checked~.wrap .fr{display:none!important}
+header{position:relative}
+.lang-switch{position:absolute;top:50%;right:2rem;transform:translateY(-50%);display:flex;border:1px solid rgba(255,255,255,.35)}
+.lang-switch label{cursor:pointer;padding:.4rem .9rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#ddd}
+#l-fr:checked~.wrap .lg-fr,#l-en:checked~.wrap .lg-en{background:var(--r);color:#fff}
+@media(max-width:700px){.lang-switch{position:static;transform:none;margin-top:.8rem;display:inline-flex}}
+
 .tl-i{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px dashed var(--rb)}
 .tl-i:last-child{border-bottom:none}
 .tl .tl-i div{padding:0}
@@ -264,6 +286,8 @@ footer span{color:#B22222}
 </style>
 </head>
 <body>
+<input type="radio" name="lang" class="nav-radio" id="l-fr" checked>
+<input type="radio" name="lang" class="nav-radio" id="l-en">
 <input type="radio" name="page" class="nav-radio" id="r-home" checked>
 <input type="radio" name="page" class="nav-radio" id="r-s1">
 <input type="radio" name="page" class="nav-radio" id="r-s2">
@@ -279,24 +303,25 @@ footer span{color:#B22222}
 <header>
   <label for="r-home" style="display:block;cursor:pointer">
     <h1>International <span>Human Rights Law</span></h1>
-    <small>Cours magistral · M1 · Aix-Marseille Université · 2026-2027</small>
+    <small><span class="fr">Cours magistral</span><span class="en">Lectures</span> · M1 · Aix-Marseille Université · 2026-2027</small>
   </label>
+  <div class="lang-switch"><label for="l-fr" class="lg-fr">Français</label><label for="l-en" class="lg-en">English</label></div>
 </header>
 <nav>
   <ul>
-    <li><label class="nav-home" for="r-home">Accueil</label></li>
-    <li><label class="nav-s1" for="r-s1">Séance 1</label></li>
-    <li><label class="nav-s2" for="r-s2">Séance 2</label></li>
-    <li><label class="nav-s3" for="r-s3">Séance 3</label></li>
-    <li><label class="nav-s4" for="r-s4">Séance 4</label></li>
-    <li><label class="nav-s5" for="r-s5">Séance 5</label></li>
-    <li><label class="nav-s6" for="r-s6">Séance 6</label></li>
-    <li><label class="nav-s7" for="r-s7">Séance 7</label></li>
-    <li><label class="nav-s8" for="r-s8">Séance 8</label></li>
-    <li><label class="nav-s9" for="r-s9">Séance 9</label></li>
+    <li><label class="nav-home" for="r-home"><span class="fr">Accueil</span><span class="en">Home</span></label></li>
+    <li><label class="nav-s1" for="r-s1"><span class="fr">Séance 1</span><span class="en">Session 1</span></label></li>
+    <li><label class="nav-s2" for="r-s2"><span class="fr">Séance 2</span><span class="en">Session 2</span></label></li>
+    <li><label class="nav-s3" for="r-s3"><span class="fr">Séance 3</span><span class="en">Session 3</span></label></li>
+    <li><label class="nav-s4" for="r-s4"><span class="fr">Séance 4</span><span class="en">Session 4</span></label></li>
+    <li><label class="nav-s5" for="r-s5"><span class="fr">Séance 5</span><span class="en">Session 5</span></label></li>
+    <li><label class="nav-s6" for="r-s6"><span class="fr">Séance 6</span><span class="en">Session 6</span></label></li>
+    <li><label class="nav-s7" for="r-s7"><span class="fr">Séance 7</span><span class="en">Session 7</span></label></li>
+    <li><label class="nav-s8" for="r-s8"><span class="fr">Séance 8</span><span class="en">Session 8</span></label></li>
+    <li><label class="nav-s9" for="r-s9"><span class="fr">Séance 9</span><span class="en">Session 9</span></label></li>
   </ul>
 </nav>
-<div id="home-content">
+<div id="home-content"><div class="fr">
 <div id="home">
   <div class="home-intro">
     <h2>International Human Rights Law — Cours magistral</h2>
@@ -350,9 +375,61 @@ footer span{color:#B22222}
     <div class="tl-i"><div class="tl-d">2023</div><div class="tl-c">Arrêt Trafigura de la Cour africaine</div></div>
   </div>
 </div>
-</div>
+</div><div class="en" lang="en"><div id="home">
+  <div class="home-intro">
+    <h2>International Human Rights Law — Lectures</h2>
+    <p>Prof. Hélène Tigroudja (Vice-Chair of the UN Human Rights Committee) · Prof. Ludovic Hennebel (member of the Committee on Economic, Social and Cultural Rights)</p>
+  </div>
+  <div class="home-section-title">Sessions</div>
+  <div class="cards-grid">
+    <label class="card" for="r-s1"><div class="card-num">Session 1 · 15/09</div><h3>The meaning of universality</h3><p>Charter 1945 · UDHR 1948 · universality / universalism / relativism · common core · interdependence</p></label>
+    <label class="card" for="r-s2"><div class="card-num">Session 2 · 29/09</div><h3>The two Covenants (1966-2026)</h3><p>ICCPR / ICESCR · Protocols · three functions of treaty bodies · GC 36 and 38</p></label>
+    <label class="card" for="r-s3"><div class="card-num">Session 3 · 06/10</div><h3>Regional lenses: Europe and the Americas</h3><p>ECHR 1950 and protocols · American Convention 1969 · American Declaration 1948 · Commission and Court</p></label>
+    <label class="card" for="r-s4"><div class="card-num">Session 4 · 13/10</div><h3>The African system</h3><p>Charter 1981 · Negritude · peoples' rights · Endorois, Ogiek, Ogoni · Commission and Court · access</p></label>
+    <label class="card" for="r-s5"><div class="card-num">Session 5 · 20/10</div><h3>The African system (continued)</h3><p>Trafigura · waste colonialism · African values, Ubuntu · Maputo and harmful practices</p></label>
+    <label class="card" for="r-s6"><div class="card-num">Session 6 · 10/11</div><h3>Arab world, Asia, interactions</h3><p>Arab League, OIC · ASEAN · Rohingya · no hierarchy · S.A.S. / Yaker</p></label>
+    <label class="card" for="r-s7"><div class="card-num">Session 7 · 17/11</div><h3>Practice and emergency (1)</h3><p>Strategic litigation · Maria Carmen · history · 3 models · Guantanamo · 4 conditions · Lawless</p></label>
+    <label class="card" for="r-s8"><div class="card-num">Session 8 · 24/11</div><h3>Emergency (2)</h3><p>Absolute rights · non-derogable rights · right to life · abortion · derogation · restriction (LLN)</p></label>
+    <label class="card" for="r-s9"><div class="card-num">Session 9 · 01/12</div><h3>General conclusion</h3><p>Pushbacks · achievements · backlash · implementation · challenges · exam</p></label>
+  </div>
 
-<div class="page-content" id="page-s1"><main>
+  <div class="home-section-title">The exam</div>
+  <div class="ng">
+    <div class="nc"><h4>Multiple choice</h4><p>Marked out of 20, <strong>one correct answer</strong>, <strong>no negative marking</strong>, more questions than points (e.g. 25). Deliberately as simple as possible. Previous years' questions on Ametys.</p></div>
+    <div class="nc"><h4>Erasmus</h4><p><strong>Oral</strong> exam on a closed list of questions: draw a number, present it in 10 minutes at most.</p></div>
+    <div class="nc"><h4>What to know</h4><p>Where each body sits, one or two decisions per court, the treaty bodies, the chronology, the legal nature of texts. Do not reason in "generations" of rights.</p></div>
+  </div>
+
+  <div class="home-section-title">Map of the systems</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>System</th><th>Organisation</th><th>Text</th><th>Bodies · seat</th><th>Individual complaint</th></tr>
+    <tr><td><strong>Universal</strong></td><td>UN (1945), <strong>193 States</strong></td><td>UDHR 1948 (resolution) · 9 treaties incl. ICCPR and ICESCR 1966</td><td>Treaty bodies (Human Rights Committee, CESCR…), special procedures, UPR · Geneva</td><td>Yes, if the State has accepted (Protocols)</td></tr>
+    <tr><td><strong>European</strong></td><td>Council of Europe (1949), <strong>46 States</strong></td><td>ECHR 1950 + 16 protocols</td><td>ECtHR · Strasbourg (Commission abolished in 1998)</td><td>Yes, direct access</td></tr>
+    <tr><td><strong>Inter-American</strong></td><td>OAS (1948)</td><td>American Declaration (May 1948) · Convention 1969 (not US, Canada, Cuba)</td><td>Commission · Washington; Court · San José</td><td>Before the Commission, which alone refers to the Court</td></tr>
+    <tr><td><strong>African</strong></td><td>OAU 1963 → AU 2002, <strong>55 States</strong></td><td>Charter 1981 (54 parties, not Morocco) · Ouagadougou Protocol 1998 · Maputo 2003</td><td>Commission · Banjul; Court · Arusha</td><td>Commission: yes · Court: if Art. 34(6) declaration (7 States)</td></tr>
+    <tr><td><strong>Arab</strong></td><td>League of Arab States (1945), <strong>22 States</strong></td><td>Arab Charter 2004, in force 2008 (16 parties)</td><td>Arab Committee (7 experts); Court planned in 2014, never created</td><td>No</td></tr>
+    <tr><td><strong>Islamic</strong></td><td>OIC (1969), <strong>57 States</strong></td><td>Cairo Declaration (rights subject to Sharia)</td><td>—</td><td>No</td></tr>
+    <tr><td><strong>South-East Asia</strong></td><td>ASEAN (Bangkok 1967), <strong>11 States</strong></td><td>2012 Declaration (non-binding)</td><td>Intergovernmental body</td><td>No</td></tr>
+  </table></div>
+
+  <div class="home-section-title">Chronology</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1945</div><div class="tl-c">UN Charter, <strong>Art. 1(3)</strong>: "birth certificate" of international human rights law · Arab League</div></div>
+    <div class="tl-i"><div class="tl-d">1948</div><div class="tl-c">OAS · American Declaration (May) · <strong>UDHR</strong> (10 December)</div></div>
+    <div class="tl-i"><div class="tl-d">1949 / 1950</div><div class="tl-c">Council of Europe / <strong>ECHR</strong> (4 November 1950)</div></div>
+    <div class="tl-i"><div class="tl-d">1961</div><div class="tl-c"><strong>Lawless v. Ireland</strong>, first ECtHR judgment</div></div>
+    <div class="tl-i"><div class="tl-d">1966 / 1976</div><div class="tl-c">The two <strong>Covenants</strong> adopted on the same day / entry into force</div></div>
+    <div class="tl-i"><div class="tl-d">1967 · 1969</div><div class="tl-c">ASEAN (Bangkok) · <strong>American Convention</strong> · OIC</div></div>
+    <div class="tl-i"><div class="tl-d">1981</div><div class="tl-c"><strong>African Charter</strong> (in force 1986)</div></div>
+    <div class="tl-i"><div class="tl-d">1998 / 2004</div><div class="tl-c">Protocol No. 11 (end of the European Commission) · Ouagadougou Protocol (in force 2004)</div></div>
+    <div class="tl-i"><div class="tl-d">2003 · 2004</div><div class="tl-c">IACtHR Advisory Opinion (non-discrimination as jus cogens) · Maputo · Arab Charter (in force 2008)</div></div>
+    <div class="tl-i"><div class="tl-d">2009</div><div class="tl-c">First judgment of the African Court (15 December)</div></div>
+    <div class="tl-i"><div class="tl-d">2012 · 2014 · 2018</div><div class="tl-c">ASEAN Declaration · S.A.S. v. France · GC 36 and Yaker v. France</div></div>
+    <div class="tl-i"><div class="tl-d">2023</div><div class="tl-c">Trafigura judgment of the African Court</div></div>
+  </div>
+</div>
+</div></div>
+<div class="page-content" id="page-s1"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 1 · 15 septembre</div><h2>The meaning of universality: a critical appraisal</h2></div>
   <div class="one">Chacun a des droits <strong>parce qu'il est humain</strong> : c'est l'<strong>universality</strong>. Mais cela ne veut pas dire que tout le monde comprend ces droits de la même façon (<strong>universalism</strong>). Entre l'universalisme imposé et le <strong>relativisme</strong> culturel, la voie est celle d'un <strong>noyau commun</strong> et du <strong>dialogue</strong>.</div>
@@ -420,9 +497,75 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-home">← Accueil</label><label for="r-s2">Séance 2 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 1 · 15 September</div><h2>The meaning of universality: a critical appraisal</h2></div>
+  <div class="one">Everyone holds rights <strong>because they are human</strong>: this is <strong>universality</strong>. It does not mean that everyone understands those rights in the same way (<strong>universalism</strong>). Between imposed universalism and cultural <strong>relativism</strong>, the way forward is a <strong>common core</strong> and <strong>dialogue</strong>.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li>The <strong>UN Charter (1945)</strong> is the "birth certificate" of international human rights law: <strong>Art. 1(3)</strong>.</li>
+    <li>The <strong>UDHR (10 December 1948)</strong> is <strong>not a treaty</strong>: it is a General Assembly resolution, adopted by vote. Part of its content nevertheless reflects <strong>customary law</strong>.</li>
+    <li><strong>Universality</strong>: being human is enough, with no condition of nationality, sex, age… Distinguish <strong>enjoyment</strong> (universal) from <strong>exercise</strong> (which may be limited).</li>
+    <li><strong>Universalism</strong>: assuming rights are understood everywhere in the same way. Risk: imposing one worldview (a "civilising", colonial logic).</li>
+    <li><strong>Relativism</strong>: everything depends on culture. Risk: emptying rights of meaning. Answer: a <strong>common core</strong> (jus cogens) + dialogue.</li>
+    <li><strong>Interdependence</strong> and <strong>indivisibility</strong>: forget the "generations" of rights for the exam.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s2"><main>
+  <div class="sec">I. The emergence of universality</div>
+  <div class="f-text">Before 1945, international law governed relations between States only: how a State treated its population was a <strong>domestic matter</strong>. The <strong>UN Charter</strong> (1945) creates an organisation whose main purpose is peace and collective security (Security Council), but its <strong>Article 1(3)</strong> refers to <strong>human rights</strong>, <strong>equality between men and women</strong> (striking for 1945), the promotion of justice and <strong>non-discrimination</strong>. A revolution: the treatment of the population becomes an <strong>international matter</strong>.</div>
+  <div class="f-key"><span><strong>For the exam</strong>: Art. 1(3) of the Charter is the <strong>legal basis</strong> ("birth certificate") of international human rights law. But the Charter contains <strong>no list</strong> of rights.</span></div>
+  <div class="f-text">Today, several States again claim that the treatment of migrants, women, LGBT persons or persons with disabilities falls within their exclusive domestic jurisdiction: a return to the pre-1945 world.</div>
+
+  <div class="sec">II. The UDHR and its legal value</div>
+  <div class="trio">
+    <div><b>Form</b>A General Assembly <strong>resolution</strong> (217 A) with the Declaration annexed: <strong>not a treaty</strong>, so nothing to ratify (saying a State "has not ratified the UDHR" is a mistake)</div>
+    <div><b>Adoption</b>In only three years (1945-1948), by some fifty States (many countries were still colonies). By <strong>vote</strong> (not consensus), in the middle of the Cold War, which allowed an ambitious text</div>
+    <div><b>Substance</b>Some provisions are now considered <strong>customary law</strong>, a binding source. It is cited in the <strong>preamble</strong> of almost every later treaty (ECHR, Covenants…) and serves as a reference for the <strong>Universal Periodic Review</strong></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>Consensus</h4><p>No vote: the aim is a text nobody objects to. Good for the diplomatic atmosphere, but it pushes towards <strong>low-profile</strong> content.</p></div>
+    <div class="nc"><h4>Vote</h4><p>Keeps the text <strong>ambitious</strong>, provided a majority is secured. Votes for, against and abstentions are recorded. This was the option chosen in 1948.</p></div>
+  </div>
+
+  <div class="sec">III. Universality and universalism</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Universality</div><p>Every human being has rights by virtue of <strong>membership of the human family</strong> (preamble and Art. 1 UDHR). <strong>No condition</strong>: not nationality (stateless persons have rights), not sex, not age (children), not migration status. It concerns <strong>who</strong> holds rights.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Universalism</div><p>The idea that rights are <strong>defined and understood in the same way</strong> everywhere and by everyone. It concerns <strong>how</strong> they are understood. Criticism: the UDHR would rest not on universal values but on <strong>universalist</strong> (Western) values.</p></div>
+  </div>
+  <div class="f-text"><strong>Enjoyment and exercise</strong>: enjoyment is universal; exercise may be limited because we live in society (social contract). Some rights are <strong>absolute</strong> (dignity, integrity: even a criminal cannot be tortured); others are relative (freedom of expression). The UDHR does not settle the <strong>foundation</strong> of rights (religion, natural law, recognition by the State).</div>
+  <div class="f-text">In 1948 two visions clashed: the <strong>Western</strong>, individualist approach and the <strong>Soviet</strong>, more collective approach. Colonised peoples, indigenous peoples and relationships with nature had no place in the discussion.</div>
+
+  <div class="sec">IV. The two risks</div>
+  <div class="ng">
+    <div class="nc ko"><h4>Cultural imposition</h4><p>If a leader believes their conception of rights is the only valid one, rights become an <strong>instrument</strong> to impose a worldview, like the colonial "civilising" project ranking cultures ("barbarians"). The very vocabulary of human rights comes from the Enlightenment and from an era when colonial empires were accepted.</p></div>
+    <div class="nc ko"><h4>Cultural relativism</h4><p>If everything depends on culture, there is no common standard: a State can invoke its culture to escape international scrutiny (often regarding women's or LGBTQ+ rights). Not every appeal to cultural diversity is illegitimate, however.</p></div>
+  </div>
+  <div class="f-key"><span><strong>The balance</strong>: a <strong>common core</strong> of protection (<strong>jus cogens</strong>, peremptory norms) that is not identified with one particular cultural interpretation. Human rights are a <strong>conversation</strong> between cultures, individuals and worldviews: the aim is not to eliminate disagreement but to create a space to discuss it (e.g. why do some people defend the death penalty? what do we mean by equality between women and men?).</span></div>
+  <div class="f-text"><strong>Pluralism</strong>: for many <strong>indigenous peoples</strong>, the bond between humans and nature is already part of their worldview, without waiting for environmental treaties. The same concern can be expressed through other traditions.</div>
+
+  <div class="sec">V. Illustrations</div>
+  <div class="ng">
+    <div class="nc"><h4>The Human Rights Committee</h4><p>States parties to the ICCPR submit reports; the Committee holds an <strong>interactive dialogue</strong> with the delegation (e.g. Cameroon): it asks questions based on the information received and lets the State answer, rather than declaring outright "you have violated your obligations". Defending universal standards without imposing a model.</p></div>
+    <div class="nc"><h4>LGBTQ+ rights</h4><p>The <strong>vocabulary</strong> is not universal (First Nations in Canada use other categories). Distinguish the <strong>universal principle</strong> (non-discrimination, dignity, freedom from violence) from the specific <strong>legal institution</strong> (same-sex marriage). Key question: what exactly is being asked of the State?</p></div>
+    <div class="nc"><h4>Marital rape</h4><p>Legal systems have treated it differently, but <strong>consent</strong>, dignity and bodily integrity identify the common concern.</p></div>
+  </div>
+
+  <div class="sec">VI. Interdependence and indivisibility</div>
+  <div class="ng">
+    <div class="nc"><h4>Interdependence</h4><p>Rights are connected: the right to life depends on access to water, food and a healthy environment; freedom of expression on education.</p></div>
+    <div class="nc"><h4>Indivisibility</h4><p>No category is more important than another: civil and political rights and economic, social and cultural rights go together. The UDHR combines them; the separation appears with binding treaties.</p></div>
+  </div>
+  <div class="f-text">The UN first wanted a single treaty; the outcome in <strong>1966</strong> was <strong>two Covenants</strong>: civil and political rights to be respected immediately, economic and social rights subject to <strong>progressive realisation</strong>. This creates an implicit hierarchy. Same trend at regional level: the <strong>ECHR (1950)</strong> and the <strong>American Convention (1969)</strong> focus mainly on civil and political rights.</div>
+  <div class="f-alerte"><strong>For the exam</strong>Do not reason in terms of "generations" of rights: what matters is interdependence and indivisibility. They now extend to the <strong>environment</strong> and climate (life, health, water, food) and to the link between <strong>poverty</strong> and <strong>discrimination</strong>.</div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>UN Charter 1945, Art. 1(3): legal basis · before 1945, a domestic matter</li>
+    <li>UDHR 1948: GA resolution, adopted by vote, not a treaty, partly customary, reference for all treaties</li>
+    <li>Universality (who?) ≠ universalism (how?) · enjoyment ≠ exercise</li>
+    <li>Risks: imposition (colonialism) / relativism · answer: common core (jus cogens) + dialogue</li>
+    <li>Interdependence + indivisibility, no "generations"</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-home">← Home</label><label for="r-s2">Session 2 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s2"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 2 · 29 septembre</div><h2>The architecture of IHRL (1) : les deux Pactes (1966-2026)</h2></div>
   <div class="one">Adoptés <strong>le même jour en 1966</strong>, le <strong>PIDCP</strong> (ICCPR) et le <strong>PIDESC</strong> (ICESCR) transforment les principes de la DUDH en <strong>obligations conventionnelles</strong>. Leur séparation est politique ; leur pratique (treaty bodies, General Comments) tend à la dépasser.</div>
@@ -484,9 +627,69 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s1">← Séance 1</label><label for="r-s3">Séance 3 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 2 · 29 September</div><h2>The architecture of IHRL (1): the two Covenants (1966-2026)</h2></div>
+  <div class="one">Adopted <strong>on the same day in 1966</strong>, the <strong>ICCPR</strong> and the <strong>ICESCR</strong> turn the principles of the UDHR into <strong>treaty obligations</strong>. Their separation is political; their practice (treaty bodies, General Comments) tends to overcome it.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li>Two treaties because of an ideological disagreement: the West favoured civil and political rights; the Soviet bloc and newly independent States, economic, social and cultural rights.</li>
+    <li>The ICCPR has <strong>174 States parties</strong> (not China or Singapore). France has ratified both Covenants and their Protocols.</li>
+    <li><strong>Common Art. 1</strong>: self-determination of peoples · <strong>Art. 27 ICCPR</strong>: minorities (French reservation).</li>
+    <li>Protocols: <strong>OP1</strong> (individual complaints) and <strong>OP2</strong> (abolition of the death penalty, France 2007) to the ICCPR; an individual complaints <strong>Optional Protocol</strong> to the ICESCR.</li>
+    <li>Treaty bodies have <strong>three functions</strong>: monitoring (periodic review), General Comments, quasi-judicial function.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s3"><main>
+  <div class="sec">I. The two instruments and their Protocols</div>
+  <div class="f-text">The UDHR is a General Assembly declaration; the Covenants are <strong>treaties</strong>: a State is bound only after <strong>ratification</strong>. The UDHR brought all categories of rights together (indivisibility); States could not agree on a single treaty.</div>
+  <div class="sub">A. The International Covenant on Civil and Political Rights (ICCPR)</div>
+  <div class="f-text">Close to the UDHR and the ECHR: right to life, prohibition of torture and slavery, freedom of expression… In 1966 the right to life is not absolute: the <strong>death penalty</strong> remains allowed under conditions (Art. 6). Universality is present: rights are recognised without any condition of status.</div>
+  <div class="ng">
+    <div class="nc"><h4>Art. 1 (common to both Covenants)</h4><p>The <strong>right of peoples to self-determination</strong>, linked to <strong>decolonisation</strong>: not an individual right, hence its particular nature.</p></div>
+    <div class="nc"><h4>Art. 27</h4><p>Persons belonging to ethnic, religious or linguistic <strong>minorities</strong> may, with other members of their group, enjoy their culture, practise their religion and use their language: an individual right with a collective dimension. France entered a <strong>reservation</strong> (it does not recognise minorities), a contested position: a State cannot decide alone how people identify themselves, and the issue is tied to its colonial history.</p></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>First Optional Protocol</h4><p><strong>Individual complaints</strong> ("communications") procedure before the Human Rights Committee: a <strong>quasi-judicial</strong> procedure. Ratified by France; several Views concern France.</p></div>
+    <div class="nc"><h4>Second Optional Protocol</h4><p><strong>Abolition of the death penalty</strong>. France abolished it in <strong>1981</strong> but only ratified in <strong>2007</strong>: the Constitutional Council had noted that this Protocol cannot be denounced, which raised the question of presidential powers in exceptional circumstances (sovereignty).</p></div>
+  </div>
+  <div class="sub">B. The International Covenant on Economic, Social and Cultural Rights (ICESCR)</div>
+  <div class="f-text">Same preamble referring to the UDHR, same Art. 1. But the wording differs: the ICCPR speaks of "everyone"; the ICESCR emphasises the <strong>obligations of States parties</strong>. It was long presented as <strong>programmatic</strong> (progressive realisation). It is nonetheless a <strong>binding treaty</strong>; the debate concerns how and how fast it must be implemented.</div>
+  <div class="trio">
+    <div><b>Art. 4</b>General <strong>limitation</strong> clause</div>
+    <div><b>Art. 2</b><strong>Developing countries</strong> may have different obligations for certain economic rights</div>
+    <div><b>Optional Protocol</b>Individual complaints before the CESCR; ratified by France; case law notably on the <strong>right to housing</strong></div>
+  </div>
+  <div class="f-alerte"><strong>Criticism of the separation</strong>Civil and political rights also cost money (courts, police, elections): the financial argument does not justify the distinction. "Progressive realisation" does not exclude <strong>immediate obligations</strong>. The rights of both Covenants are interdependent.</div>
+
+  <div class="sec">II. The three functions of treaty bodies</div>
+  <div class="f-text">The <strong>Human Rights Committee</strong> monitors the ICCPR; the <strong>Committee on Economic, Social and Cultural Rights</strong> monitors the ICESCR. Their functions, set out in the treaties, are very similar.</div>
+  <div class="sub">A. Monitoring: the periodic review</div>
+  <div class="f-text">Roughly <strong>every eight years</strong> (174 States to review), the Committee holds a public, broadcast <strong>dialogue</strong> of about <strong>two days</strong> with the State delegation. Questions are precise and fed by <strong>civil society</strong> and national human rights institutions (in France, the <strong>CNCDH</strong>). The tone is the same, but questions are adapted to the country (Cameroon ≠ Austria).</div>
+  <div class="f-text">Outcome: <strong>concluding observations</strong>. These are <strong>not judgments</strong>: a report identifying concerns and making recommendations. For France: police violence, discrimination, self-determination and <strong>New Caledonia</strong>, gender equality, migration. Lawyers, judges and NGOs can use them as a UN source to obtain domestic change.</div>
+  <div class="ng">
+    <div class="nc ok"><h4>A good dialogue: Spain</h4><p>Not because there were no problems, but because the delegation agreed to discuss difficult issues, including the legacy of <strong>Francoism</strong>, in good faith.</p></div>
+    <div class="nc ko"><h4>A disappointing dialogue: France</h4><p>Faced with precise information and figures, the delegation mostly <strong>denied</strong> the problems existed: then there is no real dialogue.</p></div>
+  </div>
+  <div class="sub">B. General Comments</div>
+  <div class="f-text">A kind of <strong>advisory opinion</strong>, unrelated to any dispute: the Committee interprets a provision, a right or an obligation. A <strong>standard-setting and interpretative</strong> function: not binding, but an authoritative interpretation.</div>
+  <div class="f-exemple"><strong>General Comment No. 38</strong> (freedom of association, Art. 22 ICCPR), prepared by the professor: beyond the case law, many <strong>consultations</strong>, including with young people and children (sports, cultural, school and university associations), which showed that civic space can be restricted at school and university; contributions from States, civil society, and organisations working on migrants and indigenous peoples. The challenge: expressing common obligations in a limited document despite diversity. On the CESCR side: a General Comment on ESC rights in emergency situations, including armed conflict.</div>
+  <div class="sub">C. The quasi-judicial function</div>
+  <div class="f-text">Thanks to the Protocols, the Committee receives <strong>individual complaints</strong> and examines whether the facts disclose a violation. "Quasi" because it lacks the powers of a court and imposes no sanction: it finds the violation and invites the State to reconsider. Its <strong>Views</strong> can be relied on before domestic judges.</div>
+
+  <div class="sec">III. Assessment: achievements and challenges</div>
+  <div class="ng">
+    <div class="nc ok"><h4>Near-universal membership</h4><p>States from every region, with or without a regional system. They do not agree on everything, but have accepted the framework and an <strong>international conversation</strong>. Committee members must reflect geographical, cultural and legal diversity.</p></div>
+    <div class="nc ok"><h4>Indivisibility in progress</h4><p>The <strong>right to life</strong> (Art. 6) first targeted arbitrary deprivation of life. <strong>General Comment No. 36 (2018)</strong>, drawing on the Inter-American Court, adds the right to a <strong>life with dignity</strong>: food, water, not living in extreme poverty, protection from the effects of climate change. Lawyers and NGOs have built strategic litigation on it.</p></div>
+    <div class="nc ko"><h4>Challenges</h4><p>Problems unknown in 1966: <strong>technology</strong>; <strong>non-State actors</strong> (companies), whereas the Covenants target States. The aim is not to create a new right for every problem but to <strong>interpret</strong> existing rights.</p></div>
+  </div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>1966, same day, two treaties; in force 1976 · ICCPR: 174 States parties</li>
+    <li>Common Art. 1 (self-determination) · Art. 27 (minorities, French reservation)</li>
+    <li>OP1 complaints · OP2 death penalty (France: abolition 1981, ratification 2007) · ICESCR Protocol</li>
+    <li>3 functions: periodic review (≈ 8 years, concluding observations) · General Comments (GC 36 life with dignity, GC 38 association) · complaints (quasi-judicial)</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s1">← Session 1</label><label for="r-s3">Session 3 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s3"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 3 · 6 octobre</div><h2>The architecture of IHRL (2) : regional lenses · Europe et Amériques</h2></div>
   <div class="one">Les systèmes régionaux sont des <strong>traductions régionales</strong> de la DUDH, pas des concurrents du système universel. On ne peut pas dire dans l'abstrait qu'un système est « meilleur » : l'efficacité se mesure à la capacité de <strong>transformer</strong> une situation, pas au nombre d'arrêts.</div>
@@ -547,9 +750,68 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s2">← Séance 2</label><label for="r-s4">Séance 4 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 3 · 6 October</div><h2>The architecture of IHRL (2): regional lenses · Europe and the Americas</h2></div>
+  <div class="one">Regional systems are <strong>regional translations</strong> of the UDHR, not competitors of the universal system. One cannot say in the abstract that one system is "better": effectiveness is measured by the capacity to <strong>transform</strong> a situation, not by the number of judgments.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li>Three questions from the victim's perspective: obtaining <strong>recognition</strong> of the violation? <strong>access</strong> to a judge and a decision? <strong>enforcement</strong> of that decision?</li>
+    <li><strong>ECHR</strong>: 4 November 1950, <strong>Council of Europe</strong> (1949, 10 → 46 States), ≠ European Union. Court in <strong>Strasbourg</strong>, direct individual access.</li>
+    <li><strong>American Convention</strong>: 1969, <strong>OAS</strong> (1948); <strong>American Declaration</strong> of May 1948 (before the UDHR). Commission (Washington) + Court (San José), no direct access to the Court.</li>
+    <li>The order of presentation is <strong>chronological</strong>, not a quality ranking.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s4"><main>
+  <div class="sec">Introduction: universality and effectiveness</div>
+  <div class="f-text">The UDHR is the substantive basis of regional instruments: they share <strong>universality</strong> (rights for every member of the human family, with no condition of nationality, passport, migration status, sex or age). But contents, structures, institutions and levels of protection differ.</div>
+  <div class="f-text">A system receiving many applications is not necessarily more effective: this may reflect easier access, and a low number may reflect a restrictive procedure. A judgment on police violence that does not address the <strong>structural problem</strong> has a limited transformative effect. The Inter-American and African systems focus more on structural causes; the European Court rather reasons <strong>case by case</strong>.</div>
+
+  <div class="sec">A. The European Convention on Human Rights (1950)</div>
+  <div class="trio">
+    <div><b>Framework</b>Council of Europe, created in <strong>1949</strong> by 10 States, now <strong>46</strong>. Three values: human rights, democracy, rule of law (<strong>Art. 3 of the Statute</strong>). A Western context, but at a time when colonial relationships still existed</div>
+    <div><b>Link with the UDHR</b>The <strong>preamble</strong> refers to the UDHR. <strong>Art. 1</strong>: States secure the rights to "<strong>everyone</strong>" within their jurisdiction, not only citizens or taxpayers</div>
+    <div><b>Content</b>Life, prohibition of torture and slavery, expression, religion, tribunal, peaceful protest: drafters from the same backgrounds as those of the UDHR</div>
+  </div>
+  <div class="f-text">Limit: a text centred on <strong>civil and political rights</strong>, very <strong>individualistic</strong>; ESC rights and the environment are absent. In 1950 the opposition is West / Soviet bloc; the Global South has no voice of its own yet, many countries being colonised. The classification of rights was not objective: for lack of agreement, <strong>property</strong> and <strong>education</strong> were moved to Protocol No. 1.</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Protocol</th><th>Content</th><th>Details</th></tr>
+    <tr><td>16 protocols</td><td>Add rights or amend the Convention</td><td>Optional: separate ratification</td></tr>
+    <tr><td>No. 1</td><td>Property, education (Art. 2 P1)…</td><td>45 of 46 States: <strong>Switzerland</strong> has not ratified it. Cautious wording on education: mainly the right of <strong>parents</strong> to ensure education in line with their convictions, not a strong right of access to higher education</td></tr>
+    <tr><td>No. 6</td><td>Abolition of the death penalty <strong>in peacetime</strong></td><td>Art. 2 of 1950 allowed capital punishment following a conviction</td></tr>
+    <tr><td>No. 13</td><td>Abolition <strong>in all circumstances</strong>, including wartime</td><td>Ratified by France in <strong>2007</strong></td></tr>
+    <tr><td>Draft No. 17</td><td>Right to a <strong>healthy environment</strong></td><td>Ongoing discussion: nothing on this right in the Council of Europe framework</td></tr>
+  </table></div>
+  <div class="ng">
+    <div class="nc ok"><h4>Strengths</h4><p><strong>Direct access</strong> of the victim to the Court (subject to admissibility). The procedure is <strong>free</strong>, no lawyer required at first: a law student could represent a victim.</p></div>
+    <div class="nc ko"><h4>Limits</h4><p>A huge <strong>backlog</strong>: <strong>more than 90%</strong> of applications are declared inadmissible. Even when a violation is found, execution can take years. Compensation is modest (except for very grave violations) and arrives 20 or 30 years after the facts: people go to Strasbourg mainly for the <strong>symbolic</strong> weight and the <strong>visibility</strong> of the issue.</p></div>
+  </div>
+
+  <div class="sec">B. The American Convention on Human Rights (1969)</div>
+  <div class="f-text">The <strong>OAS</strong> was created in <strong>1948</strong>, before the Council of Europe, with peace and the peaceful settlement of disputes as its purpose. It took more than twenty years to adopt the Convention (1969): after the 1966 Covenants, some feared a regional text would weaken universality. It was finally seen as a regional translation, close to the UDHR and the ICCPR.</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">American Declaration of the Rights and Duties of Man</div><p>Adopted in <strong>May 1948</strong>, hence <strong>before</strong> the UDHR (December 1948). Formally non-binding, but its content is considered <strong>customary</strong>: it applies to States that have not ratified the Convention. It combines civil and political rights and ESC rights (interdependence, indivisibility).</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">American Convention</div><p>A binding <strong>treaty</strong> for the States that have ratified it. Not ratified by: the <strong>United States, Canada, Cuba</strong>, which remain OAS members and subject to the obligations deriving from the Declaration.</p></div>
+  </div>
+  <div class="ng">
+    <div class="nc"><h4>Cuba</h4><p>Sees regional instruments as an expression of Western values.</p></div>
+    <div class="nc"><h4>United States</h4><p>The <strong>death penalty</strong>: <strong>Art. 4</strong> allows it but prohibits it for pregnant women, minors, certain persons with mental disabilities and persons over <strong>70</strong>, which some state practices do not respect.</p></div>
+    <div class="nc"><h4>Canada</h4><p><strong>Art. 4</strong> protects life "<strong>in general, from the moment of conception</strong>", wording absent from the ECHR and the ICCPR: ambiguity regarding <strong>abortion</strong>.</p></div>
+  </div>
+  <div class="f-text"><strong>Art. 26</strong>: an opening towards <strong>ESC rights</strong>, used by the Inter-American Court to develop economic, social, cultural and <strong>environmental</strong> rights and link them to civil and political rights, further than the European Court. Only two protocols, little ratified: <strong>1988</strong> (ESC rights, Protocol of San Salvador) and <strong>1990</strong> (abolition of the death penalty).</div>
+  <div class="sub">The Commission and the Court</div>
+  <div class="f-text">Victims apply to the <strong>Inter-American Commission</strong> (on the basis of the Declaration for Cuba, Canada and the US; of the Convention for Peru, Argentina, Chile, Guatemala, Brazil…). They <strong>cannot bring a case to the Court</strong>: the Commission decides whether to refer it. If it does not, the procedure ends there.</div>
+  <div class="f-text">Hence fewer judgments than in Strasbourg, but a <strong>strategic</strong> selection: <strong>structural and emblematic</strong> cases (gender-based violence, intersecting discrimination: gender, age, origin, religion; indigenous peoples, LGBT rights, environment), usually brought by <strong>NGOs</strong> and lawyers working <strong>pro bono</strong>, since victims are very vulnerable. Simple or repetitive cases remain possible where the case law is clear.</div>
+  <div class="f-exemple"><strong>Symbolic measures of reparation</strong>: beyond compensation, the Court orders for instance building a school named after a child victim, or, for massive violations (extrajudicial killings, torture, enforced disappearances), <strong>opening archives</strong> or creating <strong>museums</strong>. Reparation targets the victim but also <strong>society</strong>, so that it understands what happened.</div>
+  <div class="f-comp"><strong>Abortion in Latin America</strong>: in Nicaragua, Guatemala, Ecuador, even Peru (and Chile is moving back), abortion is not only prohibited but <strong>criminalised</strong>. The Human Rights Committee adopted <strong>four decisions</strong> (two against <strong>Nicaragua</strong>, one against <strong>Ecuador</strong>, one against <strong>Guatemala</strong>) concerning girls aged 12 or 13, pregnant after repeated sexual violence (by a family member, by a priest…), denied access to abortion.</div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>Effectiveness = recognition + access + enforcement; structural transformation</li>
+    <li>ECHR 1950 · Council of Europe 1949 (46) · Strasbourg · P1 (Switzerland not party) · P6 / P13 (France 2007) · draft P17</li>
+    <li>&gt; 90% inadmissibility · free of charge · symbolic value</li>
+    <li>OAS 1948 · Declaration May 1948 (customary) · Convention 1969 (not US, Canada, Cuba) · Art. 4 "in general from conception" · Art. 26 · protocols 1988 and 1990</li>
+    <li>Commission as filter, strategic selection, symbolic reparations</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s2">← Session 2</label><label for="r-s4">Session 4 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s4"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 4 · 13 octobre · Pr. Hennebel</div><h2>Regional lenses (2) : le système africain des droits de l'homme et des peuples</h2></div>
   <div class="one">La <strong>Charte africaine (1981)</strong> protège à la fois les <strong>droits de l'homme</strong> et les <strong>droits des peuples</strong>, reconnaît des <strong>devoirs</strong> et, dès 1981, un droit à l'<strong>environnement</strong>. Système normativement ambitieux, mais l'<strong>accès</strong> à la Cour et l'<strong>exécution</strong> des décisions restent ses grandes faiblesses.</div>
@@ -639,9 +901,97 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s3">← Séance 3</label><label for="r-s5">Séance 5 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 4 · 13 October · Prof. Hennebel</div><h2>Regional lenses (2): the African human and peoples' rights system</h2></div>
+  <div class="one">The <strong>African Charter (1981)</strong> protects both <strong>human rights</strong> and <strong>peoples' rights</strong>, recognises <strong>duties</strong> and, as early as 1981, a right to the <strong>environment</strong>. A normatively ambitious system, but <strong>access</strong> to the Court and <strong>implementation</strong> of decisions remain its major weaknesses.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li><strong>AU: 55 States</strong> · Charter ratified by <strong>54</strong> (not <strong>Morocco</strong>) · adopted in 1981 (drafted in 1979), in force in 1986.</li>
+    <li><strong>Commission</strong> in <strong>Banjul</strong> (The Gambia): accessible but non-binding recommendations. <strong>Court</strong> in <strong>Arusha</strong> (Tanzania): binding judgments but restricted access.</li>
+    <li><strong>Ouagadougou Protocol (1998, in force 2004)</strong>: <strong>34</strong> ratifications; <strong>Art. 34(6)</strong> declaration: only <strong>7</strong> States (12 made, 5 withdrawn).</li>
+    <li>Cases: <strong>Endorois</strong> (Commission), <strong>Ogiek</strong> (Court), <strong>Ogoni / Ken Saro-Wiwa</strong>, first judgment of <strong>15 December 2009</strong> (Habré context).</li>
+    <li>Broad jurisdiction (<strong>Arts. 3 and 7 of the Protocol</strong>); responsibility of <strong>States</strong> only, not companies.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s5"><main>
+  <div class="sec">I. The global mapping</div>
+  <div class="f-text">Before going into detail, one needs the overall map. The <strong>UN</strong> block: <strong>193 States</strong>, <strong>nine</strong> core <strong>treaties</strong> (including the two Covenants), each supervised by a <strong>treaty body</strong> of experts that can decide individual complaints; plus <strong>special procedures</strong> and non-treaty bodies. Then the regional initiatives: <strong>Council of Europe</strong>, <strong>OAS</strong>, <strong>African Union</strong>, <strong>League of Arab States</strong>, <strong>ASEAN</strong>.</div>
+  <div class="f-comp"><strong>Orders of magnitude</strong>: the European Court receives more than <strong>30,000 applications a year</strong>; the African Court about <strong>360 in 20 years</strong>. Fewer than one African in ten can bring a case to it directly (about 10% of the population). The best system is the one that answers the three questions positively: recognition, access, enforcement.</div>
+
+  <div class="sec">II. Origins and institutional framework</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1956-1966</div><div class="tl-c">Decolonisation: many new States are born</div></div>
+    <div class="tl-i"><div class="tl-d">1963</div><div class="tl-c"><strong>Organisation of African Unity</strong> (OAU), Addis Ababa: complete decolonisation and protect inherited borders. Strict rule of <strong>non-interference</strong></div></div>
+    <div class="tl-i"><div class="tl-d">1979</div><div class="tl-c">Drafting (July; experts' draft in <strong>Dakar</strong> in November). A pivotal year: departure of dictators (Bokassa, Amin Dada)</div></div>
+    <div class="tl-i"><div class="tl-d">1981</div><div class="tl-c">Adoption in <strong>Banjul</strong> of the African Charter on Human and Peoples' Rights; in force in <strong>1986</strong></div></div>
+    <div class="tl-i"><div class="tl-d">1998 / 2004</div><div class="tl-c"><strong>Ouagadougou</strong> Protocol establishing the Court / entry into force</div></div>
+    <div class="tl-i"><div class="tl-d">2002</div><div class="tl-c">The OAU becomes the <strong>African Union</strong></div></div>
+  </div>
+  <div class="f-text">Two figures: <strong>Léopold Sédar Senghor</strong>, poet and President of Senegal, and <strong>Kéba Mbaye</strong>, Senegalese judge who chaired the drafting group and championed the <strong>right to development</strong> as a human right. The preamble refers to the OAU Charter (freedom, equality, justice, dignity) and to the <strong>historical traditions and values of African civilisation</strong>.</div>
+
+  <div class="sec">III. The philosophy of the Charter</div>
+  <div class="f-text">Not a copy-paste of Western instruments: the Charter seeks to <strong>correct liberal individualism</strong> by including collective rights, self-determination of peoples and the <strong>interdependence</strong> of all rights (civil, political, economic, social, cultural, environmental), in societies marked by colonisation, poverty and unequal access to resources.</div>
+  <div class="sub">Negritude</div>
+  <div class="f-text">1930s, Paris: African and Caribbean students are expected to become <strong>assimilated</strong> subjects (the Colonial Exhibition presents African cultures as dominated). Three figures refuse: <strong>Aimé Césaire</strong> (Martinique), <strong>Senghor</strong> (Senegal), <strong>Léon-Gontran Damas</strong> (French Guiana). They take up the word "nègre", thrown as an insult, and turn it into pride, inspired by the Harlem Renaissance of the 1920s. A literary movement (a Goncourt prize) and an anti-colonial political one. Senghor's phrase: "emotion is Black as reason is Hellenic".</div>
+  <div class="ng">
+    <div class="nc ko"><h4>Criticisms</h4><p><strong>Sartre</strong>, prefacing Senghor's anthology (1948), sees in it an "<strong>anti-racist racism</strong>": a stage to be left behind. <strong>Wole Soyinka</strong> (1960s): "a tiger does not proclaim its tigritude", it pounces. It was also criticised for turning colonial stereotypes into qualities, and for Senghor's elite position.</p></div>
+    <div class="nc ko"><h4>Instrumentalisation</h4><p>Dakar <strong>1966</strong>: first World Festival of Black Arts, Negritude becomes diplomacy. Kinshasa, <strong>1971-1972</strong>: <strong>Mobutu</strong> imposes the "return to <strong>authenticity</strong>" (ban on Christian first names, Western suits… and dissidents) to cover authoritarianism.</p></div>
+  </div>
+  <div class="f-key"><span>When a government invokes "<strong>African values</strong>", the question is: is it speaking like <strong>Césaire</strong> or like <strong>Mobutu</strong> against its own people?</span></div>
+
+  <div class="sec">IV. Human rights and peoples' rights</div>
+  <div class="f-text">The State is defined by a territory, a population and a government; a <strong>people</strong> is a community sharing historical, cultural, identity or linguistic elements, without necessarily having its own political organisation. In Africa the distinction is essential: the <strong>Berlin Conference (1884-1885)</strong> drew borders that bring several peoples within one State (<strong>Nigeria</strong> has more than 250 ethnic groups). The people is neither the State nor the government: it can be a <strong>legal actor</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Art. 21: natural resources</h4><p>Peoples freely dispose of their wealth, in their exclusive interest; they may not be deprived of it. A tool of emancipation at independence, but it can turn <strong>against communities</strong>: the State claims the subsoil, authorises extraction and collects the revenue, while residents suffer pollution and displacement.</p></div>
+    <div class="nc"><h4>Art. 24: environment</h4><p>Right of peoples to a <strong>general satisfactory environment</strong> favourable to their development, recognised as early as <strong>1981</strong>: pollution destroys the access to water, subsistence and bond with the land of a whole community, not only of isolated individuals.</p></div>
+    <div class="nc"><h4>Duties</h4><p>The individual has duties towards family, society, the State and the community; freedoms are exercised with respect for others (they reappear in the Asian framework).</p></div>
+  </div>
+  <div class="f-text">Key questions: does a people have rights <strong>against its own State</strong>? Who decides how land is used? Who bears the economic, social and environmental costs of development? Who <strong>speaks for</strong> the people?</div>
+  <div class="case"><div class="case-t">Endorois v. Kenya (African Commission)</div><div class="case-f">Community displaced in the 1970s from its ancestral lands near <strong>Lake Bogoria</strong> to create a protected reserve.</div><div class="qa"><div class="qa-q">Outcome</div><div class="qa-a">The Commission recognises the Endorois as a <strong>people</strong> and finds violations of the Charter: indigenous communities can hold collective rights over their territories, and creating a reserve does not in itself justify depriving them of those rights.</div></div></div>
+  <div class="case"><div class="case-t">African Commission v. Kenya, the "Ogiek" case (African Court)</div><div class="case-f">Hunter-gatherer people of the <strong>Mau</strong> forest, threatened with eviction in the name of environmental <strong>conservation</strong>.</div><div class="qa"><div class="qa-q">Outcome</div><div class="qa-a">The <strong>Court</strong> holds that conservation does not automatically justify evicting a people that has long looked after the forest. Protecting nature and indigenous peoples' rights are not contradictory.</div></div></div>
+
+  <div class="sec">V. Oil, the Ogoni and Ken Saro-Wiwa</div>
+  <div class="f-text"><strong>Nigeria</strong>, a former British colony independent in <strong>1960</strong>, went through the Biafran War (1967-1970) and long periods of military rule until 1999. Oil, exploited in the Niger Delta since the late 1950s, enriches the federal State and the companies; <strong>Ogoniland</strong> (about 500,000 inhabitants) suffers oil spills, gas flaring, polluted soil and water, loss of livelihoods. Question: can oil make a country rich while destroying the people living above it?</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">1941</div><div class="tl-c">Birth of <strong>Ken Saro-Wiwa</strong>, writer, TV producer, activist (Movement for the Survival of the Ogoni People, <strong>MOSOP</strong>)</div></div>
+    <div class="tl-i"><div class="tl-d">1993</div><div class="tl-c">Peaceful demonstration of about <strong>300,000 Ogoni</strong>; <strong>Shell</strong> (about 30% of the joint venture) withdraws from Ogoniland</div></div>
+    <div class="tl-i"><div class="tl-d">1995</div><div class="tl-c">A special tribunal sentences the "<strong>Ogoni Nine</strong>", including Saro-Wiwa, to death; hanged in November. The <strong>African Commission</strong> had asked for the executions to be suspended (<strong>interim measures</strong>): Nigeria ignored it</div></div>
+  </div>
+  <div class="f-text">All rights are at stake: collective rights (a people defending its land), environment, economic and social rights (water, health, livelihood), civil and political rights (repression, expression, assembly, life, procedural guarantees). Lesson: recognising a right does not give the power to compel; diplomatic pressure remains possible but runs into <strong>non-interference</strong>.</div>
+  <div class="f-exemple"><strong>"Slow violence" (Rob Nixon)</strong>: harm that accumulates slowly and without spectacular images (water poisoned for 40 years, contaminated soil, destroyed farmland), with lasting effects over several generations. The professor relates the destruction of essential infrastructure in <strong>Gaza</strong> (pumping, sanitation, fields) to this concept.</div>
+  <div class="f-alerte"><strong>Shell and corporate responsibility</strong>Actions were brought in the <strong>United States</strong> and the <strong>Netherlands</strong>; in the US, Shell paid about <strong>USD 15 million</strong> without admitting liability ("humanitarian gesture"). The African Commission and Court only judge <strong>States</strong>: Shell cannot be sued there. Three distinct responsibilities: <strong>international responsibility of the State</strong> (human rights), <strong>individual criminal responsibility</strong> (international criminal law, ICC), <strong>civil liability of the company</strong> (domestic courts). The State is liable if it failed to <strong>prevent, regulate, sanction</strong> a company's pollution: one pleads the State's failure, not the company's violation.</div>
+
+  <div class="sec">VI. The Commission and the Court</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">African Commission (Banjul)</div><p>Receives communications, including against States without a declaration. Findings and <strong>non-binding recommendations</strong>. Publication of some decisions depends on the AU <strong>Assembly of Heads of State</strong>: confidentiality and political risk. An <strong>open but weak</strong> route.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">African Court (Arusha)</div><p>A judicial body, <strong>binding judgments</strong>; about <strong>89 cases</strong> with violations found, implementation very difficult. A <strong>strong but narrow</strong> route. (Like the Inter-American system, it has a Commission and a Court; the European one has centred on the Court since 1998.)</p></div>
+  </div>
+  <div class="sub">Three conditions for direct access by individuals and NGOs</div>
+  <div class="trio">
+    <div><b>1</b>The State is party to the <strong>Charter</strong> (54 of 55)</div>
+    <div><b>2</b>It has ratified the <strong>Ouagadougou Protocol</strong> (34)</div>
+    <div><b>3</b>It has made the <strong>Art. 34(6) declaration</strong> (7 today, including Mali, Burkina Faso and Niger, ruled by the military)</div>
+  </div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Withdrawals of the declaration</th><th>Context mentioned</th></tr>
+    <tr><td><strong>Rwanda</strong> 2016</td><td>Proceedings concerning an opposition figure</td></tr>
+    <tr><td><strong>Tanzania</strong> 2019</td><td>Host country of the Court</td></tr>
+    <tr><td><strong>Benin</strong> and <strong>Côte d'Ivoire</strong> 2020</td><td>Benin: litigation of opposition figure Sébastien Ajavon</td></tr>
+    <tr><td><strong>Tunisia</strong> 2025</td><td>12 declarations made, 5 withdrawn → 7</td></tr>
+  </table></div>
+  <div class="f-text">Three distinct things: the existence of a <strong>right</strong>, the existence of a <strong>judge</strong>, and the victim's ability to <strong>seize</strong> that judge. Is a court still a court if the State can close access when its decisions are inconvenient?</div>
+  <div class="case"><div class="case-t">First judgment of the Court: 15 December 2009</div><div class="case-f">A Chadian national asks to stop the proceedings in <strong>Senegal</strong> against <strong>Hissène Habré</strong>, former ruler of Chad (1980s: torture, crimes against humanity).</div><div class="qa"><div class="qa-q">Outcome</div><div class="qa-a">The Court declares it <strong>lacks jurisdiction</strong> without examining the merits: Senegal had not made the declaration. The very first judgment already illustrates the access problem.</div></div></div>
+  <div class="f-key"><span><strong>Arts. 3 and 7 of the Protocol</strong>: the Court applies the Charter, the Protocol and <strong>any human rights instrument ratified</strong> by the State, including the two Covenants. The ECtHR applies only the ECHR, the Human Rights Committee only the ICCPR: a real strength of the African system.</span></div>
+  <div class="f-text"><strong>Students' questions</strong>: can one bring a claim against a State of which one is not a national? <strong>Yes</strong>: the criterion is <strong>jurisdiction</strong>, not nationality (a foreigner in France is protected). Only certain political rights (voting, eligibility, some public offices) may depend on citizenship.</div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>AU 55 · Charter 1981 (Banjul), in force 1986, 54 parties (not Morocco) · OAU 1963 → AU 2002</li>
+    <li>Senghor, Kéba Mbaye · Negritude (Césaire, Senghor, Damas), criticisms (Sartre, Soyinka), instrumentalisation (Mobutu)</li>
+    <li>Peoples · Art. 21 resources · Art. 24 environment · duties</li>
+    <li>Endorois (Commission) · Ogiek (Court) · Ogoni / Saro-Wiwa 1995 · slow violence · Shell USD 15m</li>
+    <li>Commission Banjul / Court Arusha · Ouagadougou 1998-2004 · 34 · Art. 34(6): 7 · 1st judgment 15/12/2009 · Arts. 3 and 7</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s3">← Session 3</label><label for="r-s5">Session 5 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s5"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 5 · 20 octobre · Pr. Hennebel</div><h2>Le système africain (suite) : entreprises, valeurs africaines, pratiques néfastes</h2></div>
   <div class="one">Trois questions prolongent l'étude du système africain : que faire quand une <strong>entreprise étrangère</strong> empoisonne une population et que l'État ne la protège pas (<strong>Trafigura</strong>) ? Les <strong>valeurs africaines</strong> sont-elles un bouclier ou une arme contre les droits ? Comment lutter contre les <strong>pratiques néfastes</strong> (Protocole de <strong>Maputo</strong>) ?</div>
@@ -705,9 +1055,71 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s4">← Séance 4</label><label for="r-s6">Séance 6 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 5 · 20 October · Prof. Hennebel</div><h2>The African system (continued): companies, African values, harmful practices</h2></div>
+  <div class="one">Three questions extend the study of the African system: what happens when a <strong>foreign company</strong> poisons a population and the State fails to protect it (<strong>Trafigura</strong>)? Are <strong>African values</strong> a shield or a weapon against rights? How can <strong>harmful practices</strong> be fought (<strong>Maputo</strong> Protocol)?</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li><strong>Trafigura</strong> (Abidjan, 2006): the African Court (<strong>2023</strong> judgment) finds against <strong>Côte d'Ivoire</strong>, not the company; the 2007 State-companies settlement deprived victims of access to justice.</li>
+    <li><strong>Waste colonialism</strong>; <strong>Basel (1989)</strong> and <strong>Bamako (1991)</strong> Conventions.</li>
+    <li><strong>Coalition of African Lesbians</strong>: observer status granted in 2015 (5 votes to 4), withdrawn in 2018 under pressure from the AU Executive Council.</li>
+    <li>Criminalising homosexuality often means applying a law <strong>inherited from colonisation</strong>; <strong>Ubuntu</strong> offers another reading of African values.</li>
+    <li><strong>Maputo Protocol (2003), Arts. 1 and 5</strong>: harmful practices (FGM, child marriage, breast ironing, levirate).</li>
+  </ol></div>
 
-<div class="page-content" id="page-s6"><main>
+  <div class="sec">I. Private companies: the Trafigura case</div>
+  <div class="sub">A. The facts</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">2006</div><div class="tl-c"><strong>Trafigura</strong>, a commodity-trading giant (metals, oil) based in the <strong>Netherlands</strong>, charters the <strong>Probo Koala</strong>, loaded with waste. In <strong>Amsterdam</strong>, the port discovers it is highly toxic and agrees to treat it, but at a higher price: Trafigura refuses and leaves. A few weeks later, in <strong>Abidjan</strong>, a local company hired to dispose of it dumps it in several landfills and neighbourhoods: <strong>17 dead</strong>, more than <strong>100,000 people</strong> poisoned or needing care. The waste had been declared as ordinary waste</div></div>
+    <div class="tl-i"><div class="tl-d">2007</div><div class="tl-c">Settlement of about <strong>EUR 145 million</strong> between the Ivorian government and the companies, <strong>without the victims</strong></div></div>
+    <div class="tl-i"><div class="tl-d">2008</div><div class="tl-c">The head of the local company is sentenced to <strong>20 years</strong> in prison; Trafigura is not prosecuted in these proceedings</div></div>
+    <div class="tl-i"><div class="tl-d">2009</div><div class="tl-c">In <strong>London</strong>, about 30,000 victims obtain a settlement of <strong>GBP 30 million</strong>; part of it is misappropriated by an association claiming to represent them</div></div>
+    <div class="tl-i"><div class="tl-d">2016 → 2023</div><div class="tl-c"><strong>NGOs</strong> bring the case to the African Court; judgment in <strong>2023</strong>, nearly 17 years after the facts</div></div>
+  </div>
+  <div class="sub">B. The African Court's decision</div>
+  <div class="f-text">This is <strong>not a trial against Trafigura</strong>: the Court examines whether <strong>Côte d'Ivoire</strong> fulfilled its obligation to <strong>protect</strong> people within its jurisdiction. A State cannot escape responsibility by pointing to a private actor.</div>
+  <div class="ng">
+    <div class="nc"><h4>Rights violated</h4><p>Right to <strong>life</strong>, to <strong>health</strong>, to a <strong>satisfactory environment</strong>, to <strong>information</strong>, to an <strong>effective remedy</strong>.</p></div>
+    <div class="nc"><h4>Failures</h4><p>No prevention (ensuring that companies authorised to handle toxic waste have training, licences and technical capacity); insufficient protection of the population after the pollution; the 2007 settlement negotiated <strong>without the victims</strong> deprived them of access to justice: it cannot be held against them.</p></div>
+    <div class="nc"><h4>Reparations</h4><p>A <strong>compensation fund</strong>, <strong>medical assistance</strong>, additional independent <strong>investigations</strong>, a <strong>reform</strong> of toxic waste management. Reparation is not limited to money: official recognition of the harm and prevention.</p></div>
+  </div>
+  <div class="f-alerte"><strong>The difficulties of collective litigation</strong>When thousands of people are affected, victims must be identified, entitlements determined and the money must actually reach them. NGOs help gather evidence and represent, but representation carries risks (the London misappropriation example).</div>
+  <div class="sub">C. "Waste colonialism"</div>
+  <div class="f-text">Rich countries or companies use poorer countries as cheap destinations for hazardous waste, where controls are weaker. Instruments: the <strong>Basel Convention (1989)</strong> on transboundary movements of hazardous waste; the <strong>Bamako Convention (1991)</strong> on the ban on importing it into Africa. Trafigura circumvented them by <strong>misrepresenting</strong> the nature of the waste: rules are not enough if States do not enforce them.</div>
+  <div class="f-key"><span>Lesson: only the <strong>State</strong> can be targeted, for failure to protect. The judgment shows the ambitious interpretation of the Charter (civil, economic, social, environmental rights) and the quality of reparation, but also the limits: 17 years of proceedings, access and implementation.</span></div>
+
+  <div class="sec">II. African values: shield or weapon?</div>
+  <div class="case"><div class="case-t">The Coalition of African Lesbians</div><div class="case-f">South African NGO defending the rights of lesbian women.</div><div class="qa"><div class="qa-q">2014</div><div class="qa-a">The African Commission adopts a resolution against violence based on sexual orientation and gender identity.</div></div><div class="qa"><div class="qa-q">2015</div><div class="qa-a">It grants the Coalition <strong>observer status</strong>, by <strong>5 votes to 4</strong> (participation in certain activities and meetings). Two months later, the AU <strong>Executive Council</strong> (a political body of ministers) demands that the Commission take into account "fundamental values, identity and traditions" of Africa when granting such status.</div></div><div class="qa"><div class="qa-q">2018</div><div class="qa-a">After three years of pressure, the Council explicitly requests withdrawal; in <strong>August 2018</strong> the Commission withdraws the status: tension between its mandate and political pressure.</div></div></div>
+  <div class="sub">Homosexuality, colonisation and traditions</div>
+  <div class="f-text">About <strong>30 African States</strong> still criminalise same-sex relations. Paradox: governments that want to break with the colonial past and present decriminalisation as a Western imposition apply criminal laws <strong>inherited from colonial powers</strong>. The questions must be distinguished: <strong>criminalising</strong> consensual relations between adults is contrary to international human rights law; <strong>marriage</strong>, <strong>adoption</strong> and other forms of recognition rest on other arguments and are not protected in the same way. With States, the first violation is easier to demonstrate than obtaining everything else; civil society and those affected must be listened to.</div>
+  <div class="f-comp"><strong>Ubuntu</strong>: a Southern African philosophy, "<strong>I am because we are</strong>". Identity and dignity come through relationships with others, the community and nature: solidarity, interdependence, mutual responsibility. An <strong>inclusive</strong> value that can ground a protection of differences. But "African values" lend themselves to several readings: <strong>who</strong> has authority to define them, and for whose benefit? Governments are not the sole representatives of a continent's cultures.</div>
+
+  <div class="sec">III. Harmful practices and the protection of women and girls</div>
+  <div class="f-text">The <strong>Maputo Protocol (2003)</strong> on the rights of women in Africa, notably its <strong>Arts. 1 and 5</strong>, obliges States to work towards eliminating <strong>harmful practices</strong>: behaviours, attitudes or practices that negatively affect the fundamental rights of women and girls (life, health, dignity, education, physical integrity). A broad and still loosely defined category.</div>
+  <div class="ng">
+    <div class="nc"><h4>FGM: the example of The Gambia</h4><p>Removal of or injury to external genital organs for non-medical reasons; practised in Africa, the Middle East and Asia, in various religious communities (it is not required by religion). In The Gambia, about three girls in four aged 4 to 9 have been cut. Banned by law in <strong>2015</strong>, but the law was not enforced; in <strong>2023</strong>, three women are sanctioned for the first time for cutting eight girls; an <strong>imam</strong> pays their fines and calls it an attack on religion. In <strong>March 2024</strong>, an MP tables a bill to repeal the ban; activists, doctors, religious figures and the African Commission oppose it; the Assembly rejects repeal in 2024: the ban survives, a protective law is still under discussion.</p></div>
+    <div class="nc"><h4>Breast ironing</h4><p>Girls' developing breasts are flattened (heated tools, bandages): pain, trauma, possible after-effects. Justification given: protecting from harassment, abuse, early sexualisation, or keeping girls in school. Contradiction: a practice presented as protective itself violates integrity.</p></div>
+    <div class="nc"><h4>Forced levirate</h4><p>Forced marriage of a widow to her late husband's brother, linked to family structures and widowhood rules: a violation of the woman's autonomy and freedom.</p></div>
+  </div>
+  <div class="f-text"><strong>Why these practices persist</strong>: an uncut girl may be excluded or struggle to marry, and her family faces social pressure. The problem is not only legal but social, cultural and historical. Criminalisation remains necessary but is not enough: effective enforcement (investigations, prosecutions, sanctions), education, awareness-raising, victim support, dialogue with communities. Understanding does not mean justifying, and political opposition does not remove the State's obligation.</div>
+
+  <div class="sec">IV. Conclusion on the African system</div>
+  <div class="ng">
+    <div class="nc"><h4>1. A dual origin</h4><p>A response to two oppressions: <strong>colonial domination</strong> and abuses by some African <strong>dictators</strong>.</p></div>
+    <div class="nc"><h4>2. A cultural dimension</h4><p>Negritude, African history and values; but tradition can support rights as well as justify conservative policies.</p></div>
+    <div class="nc"><h4>3. Individuals and peoples</h4><p>The collective dimension (land, resources, environment, survival of communities) is its hallmark.</p></div>
+    <div class="nc"><h4>4. Ambitious texts</h4><p>African Charter, Maputo Protocol; but a written right is not a respected right.</p></div>
+    <div class="nc"><h4>5. Access</h4><p>Depends on States' goodwill (declaration); the Commission is more accessible but less binding.</p></div>
+  </div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>Trafigura / Probo Koala, Abidjan 2006 · 17 dead · 2007 settlement (EUR 145m) without victims · African Court seized 2016, judgment 2023 against Côte d'Ivoire</li>
+    <li>Waste colonialism · Basel 1989 · Bamako 1991</li>
+    <li>Coalition of African Lesbians: 2015 (5-4) → withdrawal 2018 · ≈ 30 States criminalise · colonial-era laws · Ubuntu</li>
+    <li>Maputo 2003, Arts. 1 and 5 · The Gambia: ban 2015, sanctions 2023, repeal attempt rejected 2024</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s4">← Session 4</label><label for="r-s6">Session 6 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s6"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 6 · 10 novembre · Pr. Hennebel</div><h2>Regional lenses (3) : espaces arabe et musulman, Asie, et interactions entre systèmes</h2></div>
   <div class="one">Le système arabe a une <strong>Charte</strong> et un <strong>comité</strong>, mais aucune plainte individuelle ; l'<strong>ASEAN</strong> a une <strong>déclaration</strong> mais pas de juge, et l'<strong>« ASEAN way »</strong> de non-ingérence. Entre tous les systèmes, il n'y a <strong>aucune hiérarchie</strong> : ils dialoguent, peuvent se contredire (<strong>S.A.S. c. France</strong> / <strong>Yaker c. France</strong>), et l'avocat en joue par le <strong>contentieux stratégique</strong>.</div>
@@ -769,9 +1181,69 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s5">← Séance 5</label><label for="r-s7">Séance 7 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 6 · 10 November · Prof. Hennebel</div><h2>Regional lenses (3): Arab and Muslim spaces, Asia, and interaction between systems</h2></div>
+  <div class="one">The Arab system has a <strong>Charter</strong> and a <strong>committee</strong> but no individual complaint; <strong>ASEAN</strong> has a <strong>declaration</strong> but no judge, and the <strong>"ASEAN way"</strong> of non-interference. Between all systems there is <strong>no hierarchy</strong>: they dialogue, can contradict each other (<strong>S.A.S. v. France</strong> / <strong>Yaker v. France</strong>), and lawyers play on this through <strong>strategic litigation</strong>.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li><strong>League of Arab States</strong>: Cairo, 1945, <strong>22 States</strong> · <strong>Arab Charter</strong> adopted 2004, in force <strong>2008</strong>, <strong>16 parties</strong> · committee of <strong>7 experts</strong> · Arab Court planned in 2014, never created.</li>
+    <li><strong>OIC</strong>: 1969, <strong>57 States</strong>; its declaration places all rights under <strong>Sharia</strong>.</li>
+    <li><strong>ASEAN</strong>: Bangkok 1967, <strong>11 States</strong> · <strong>2012</strong> Declaration (non-binding, Art. 8: broad limitations) · about <strong>60%</strong> of the world's population without a regional mechanism.</li>
+    <li><strong>The Gambia v. Myanmar</strong> (ICJ): the Rohingya; Mr <strong>Tambadou</strong>; Aung San Suu Kyi in The Hague in December 2019.</li>
+    <li>Interaction: no hierarchy, General Comments, <strong>saving clauses</strong>, <strong>pro persona</strong>, no duplicate complaints.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s7"><main>
+  <div class="sec">I. The Arab and Muslim spaces</div>
+  <div class="f-text">Is there an Arab-Muslim human rights law? <strong>Not really</strong>: two organisations with different members, objectives, texts and histories. The <strong>Arab world</strong> (Arabic-speaking countries, from Morocco to Iraq and the Gulf, about 450 million people) is not the <strong>Muslim world</strong> (nearly two billion Muslims, mostly in Asia: Indonesia, Pakistan, India, Bangladesh).</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">League of Arab States</div><p>Founded in <strong>Cairo</strong> in <strong>1945</strong>, <strong>22 States</strong>; purpose: Arab unity and cooperation, not primarily human rights. The <strong>Arab Charter on Human Rights</strong> (2004, in force <strong>2008</strong>, <strong>16</strong> States parties) is a <strong>binding treaty</strong> with a developed catalogue, examined against UN standards even though some provisions do not fully comply with them. Supervision: the <strong>Arab Human Rights Committee</strong>, <strong>7 independent experts</strong> reviewing State <strong>reports</strong>. <strong>No individual complaint</strong>. An <strong>Arab Court</strong> planned in <strong>2014</strong> never materialised.</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Organisation of Islamic Cooperation (OIC)</div><p>Founded in <strong>1969</strong>, <strong>57 States</strong>: it represents the wider Muslim world. It adopted its own human rights declaration (Cairo Declaration), offering a <strong>religious</strong> reading of rights as an alternative to the universal approach, and placing <strong>all rights and freedoms under Sharia</strong>: hence possible incompatibilities with UN standards.</p></div>
+  </div>
+  <div class="f-key"><span>Remember: the Arab system has a <strong>treaty</strong> and a <strong>committee</strong>, but <strong>no effective individual complaint mechanism</strong>.</span></div>
+
+  <div class="sec">II. Asia and ASEAN</div>
+  <div class="f-text">A paradox: nearly <strong>60% of the world's population</strong> is covered by no regional mechanism, including <strong>China</strong>, <strong>India</strong> and <strong>Indonesia</strong> (more than 3 billion people). The <strong>UN</strong> system is therefore essential: China and India have ratified UN treaties and are reviewed by treaty bodies (including the CESCR). No regional court does not mean no rights: constitutions, domestic judges (<strong>Indian</strong> courts play a major role), UN treaties. Nor is it a cultural incompatibility: it results from political history and <strong>non-interference</strong>.</div>
+  <div class="sub">A. ASEAN: origins and the "ASEAN way"</div>
+  <div class="f-text"><strong>11 Member States</strong>: Indonesia, Malaysia, the Philippines, Singapore, Thailand, Brunei, Vietnam, Laos, Myanmar, Cambodia, Timor-Leste. Very diverse regimes: absolute monarchy (Brunei), communist one-party States (Vietnam, Laos), military rule (Myanmar), democratic institutions (Indonesia, the Philippines).</div>
+  <div class="f-text">In <strong>1967</strong>, five founding States sign the <strong>Bangkok Declaration</strong>, amid the Vietnam War, the Indonesia-Malaysia confrontation and the anti-communist massacres of 1965-1966 (hundreds of thousands dead). Aims: avoiding conflict, stability, containing communism; not human rights. Hence the <strong>"ASEAN way"</strong>: consultation, <strong>consensus</strong>, discretion and above all <strong>non-interference</strong>, hardly compatible with an independent judge.</div>
+  <div class="sub">B. The ASEAN Human Rights Declaration (2012)</div>
+  <div class="f-text"><strong>Navi Pillay</strong>, then UN High Commissioner for Human Rights, had asked the leaders to <strong>wait</strong>: civil society, NGOs and the population had not been properly consulted. It is a <strong>declaration</strong>, a political instrument, not a treaty; it is the region's only human rights text. Its <strong>Art. 8</strong> allows rights to be limited by law for national security, public order, public health, public safety, public morality and general welfare: a <strong>broad</strong> list. No individual complaint and no court: an intergovernmental body based on consensus, where each State can block criticism of itself.</div>
+  <div class="f-comp"><strong>Not to be confused with</strong> the <strong>Universal Periodic Review</strong>, a UN mechanism under which <strong>all UN Member States</strong> are regularly reviewed, notably against the <strong>UDHR</strong>.</div>
+  <div class="sub">C. Who speaks for Asia?</div>
+  <div class="trio">
+    <div><b>"Culture is destiny"</b>Singapore, <strong>1994</strong>: Confucian values, family, social order, against Western individualism</div>
+    <div><b>Asian democracy</b>Asian traditions also contain democratic values that can serve human rights</div>
+    <div><b>Amartya Sen</b>Indian economist, Nobel laureate: the <strong>capability</strong> approach, i.e. real opportunities to enjoy one's rights. E.g. a city designed for cycling must provide other means for those who cannot ride</div>
+  </div>
+  <div class="f-text">There is no single Asian position; no leader can speak for a whole continent. As in Africa, cultural particularism can serve to protect governments' interests.</div>
+  <div class="case"><div class="case-t">The Rohingya: The Gambia v. Myanmar (ICJ)</div><div class="case-f">A <strong>Muslim</strong> minority in a mainly Buddhist country, stripped of nationality in <strong>1982</strong> (statelessness). In <strong>August 2017</strong>, targeted military operations: more than <strong>700,000</strong> people flee to Bangladesh; villages burned, mass rape, executions. ASEAN does not react (non-interference), nor does any neighbouring State.</div><div class="qa"><div class="qa-q">The action</div><div class="qa-a">In <strong>May 2018</strong>, <strong>Abubacarr Tambadou</strong>, Justice Minister of <strong>The Gambia</strong> and former prosecutor at the <strong>International Criminal Tribunal for Rwanda</strong>, visits a camp in Bangladesh and recognises the signs of an ongoing genocide. The Gambia, a Muslim country 10,000 km away, brings the case before the <strong>International Court of Justice</strong> with <strong>OIC</strong> support.</div></div><div class="qa"><div class="qa-q">The paradox</div><div class="qa-a">In <strong>December 2019</strong>, <strong>Aung San Suu Kyi</strong>, Nobel Peace Prize 1991 for opposing the junta, personally defends Myanmar before the ICJ; the military overthrows her in <strong>2021</strong>. Lesson: when the region fails, global doors remain open if a court has jurisdiction; and individual commitment matters.</div></div></div>
+
+  <div class="sec">III. Interaction between systems</div>
+  <div class="sub">A. No hierarchy</div>
+  <div class="f-text">UN, Europe, Americas, Africa, ASEAN, Arab world: each has its treaties, institutions and procedures, but there is <strong>neither a supreme court nor a world court</strong> of human rights. The UN system is not superior to the European one, nor the ECtHR to the Human Rights Committee. Each body supervises <strong>its own</strong> treaty; a State bound by several treaties cannot rely on compliance with one to violate another. Risk: <strong>fragmentation</strong> (diverging interpretations).</div>
+  <div class="sub">B. Circulation of decisions</div>
+  <div class="f-text">Treaty bodies' <strong>General Comments</strong> (documents of about twenty pages interpreting a provision) are not binding but highly influential: the European, Inter-American and African Courts and the <strong>ICJ</strong> refer to them. On abortion, for instance, a court may cite another regional court, the Committee, a General Comment or a resolution. There is no formal institutional cooperation: <strong>judicial dialogue</strong> runs through judges, experts and lawyers; a court may follow, distinguish or depart.</div>
+  <div class="sub">C. Saving clauses and pro persona</div>
+  <div class="ng">
+    <div class="nc"><h4>Saving clause</h4><p>A treaty cannot be interpreted as limiting rights already protected by another instrument, or even by domestic law: in principle the <strong>most protective</strong> provision applies (e.g. France bound by a UN treaty and by the ECHR).</p></div>
+    <div class="nc"><h4>Pro persona (pro homine)</h4><p>Even without a clause, choose the interpretation <strong>most favourable</strong> to the person. These mechanisms prevent fragmentation from lowering protection.</p></div>
+  </div>
+  <div class="sub">D. Two bodies, two conclusions</div>
+  <div class="f-text">The same case (same person, same complaint) cannot be brought <strong>simultaneously</strong> before two bodies. If the first rejected it without examining the merits (inadmissibility in Strasbourg), going to a treaty body afterwards may be possible depending on the applicable rules and the State's <strong>reservations</strong>; if the merits were examined, this is in principle excluded, and some States have entered reservations to prevent it.</div>
+  <div class="case"><div class="case-t">The full-face veil: S.A.S. v. France and Yaker v. France</div><div class="case-f"><strong>2010</strong> law banning concealment of the face in public. A young French Muslim woman, born in the 1990s, wears the full-face veil by choice and accepts to uncover during identity checks.</div><div class="qa"><div class="qa-q">ECtHR, Grand Chamber, 1 July 2014, S.A.S. v. France</div><div class="qa-a">The Court rejects equality, dignity and security, but accepts "<strong>living together</strong>" (seeing others' faces is necessary for social interaction) and the <strong>margin of appreciation</strong>: <strong>no violation</strong>, by <strong>15 votes to 2</strong>.</div></div><div class="qa"><div class="qa-q">Human Rights Committee, 17 July 2018, Sonia Yaker v. France</div><div class="qa-a">Without a margin of appreciation, the Committee requires the State to demonstrate <strong>necessity</strong>: the ban, provided by law, is not justified by public safety, order, health, morals or the rights of others: <strong>violation</strong> of the freedom to manifest one's religion.</div></div><div class="qa"><div class="qa-q">Significance</div><div class="qa-a">A <strong>binding</strong> judgment of a court versus the <strong>Views</strong> of independent experts: France could favour the judgment in its favour, but the Views feed the interpretation of the Covenant.</div></div></div>
+  <div class="sub">E. Strategic litigation</div>
+  <div class="f-text">Lawyers must know the mechanisms and choose the one that best protects their client (approach, admissibility, interpretation). Divergences also exist on abortion, sexual rights, property and freedom of expression: an unfavourable decision before one body does not imply the same outcome elsewhere, if procedure allows. Fragmentation is also an <strong>opportunity</strong> and a driver of judicial dialogue.</div>
+  <div class="f-alerte"><strong>Conclusion of the "regional lenses"</strong>Regional systems share universality, indivisibility and interdependence but reflect different contexts; none is automatically more effective. They are assessed by access to justice, recognition of violations and above all <strong>implementation</strong>. Cultural traditions are understood in context, without automatically justifying discrimination.</div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>Arab League 1945 (22) · Charter 2004/2008 (16) · committee of 7 experts · no complaints · Arab Court 2014 never created</li>
+    <li>OIC 1969 (57) · Sharia · Arab world ≠ Muslim world</li>
+    <li>ASEAN: Bangkok 1967 · 11 States · ASEAN way · 2012 Declaration (Navi Pillay) · Art. 8 · 60% without regional system · UPR</li>
+    <li>The Gambia v. Myanmar · Tambadou · Aung San Suu Kyi December 2019</li>
+    <li>No hierarchy · General Comments · saving clause · pro persona · S.A.S. (2014, 15-2) / Yaker (2018)</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s5">← Session 5</label><label for="r-s7">Session 7 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s7"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 7 · 17 novembre · Pr. Hennebel</div><h2>Human rights in practice · Human rights in times of emergency (1)</h2></div>
   <div class="one">L'avocat construit une <strong>stratégie</strong> à partir de la carte des mécanismes. Face à l'urgence, le droit international ne <strong>supprime</strong> pas la possibilité de suspendre des droits : il l'<strong>encadre</strong> (régime de <strong>dérogation</strong>, quatre conditions, contrôle du juge depuis <strong>Lawless c. Irlande</strong>).</div>
@@ -864,9 +1336,100 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s6">← Séance 6</label><label for="r-s8">Séance 8 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 7 · 17 November · Prof. Hennebel</div><h2>Human rights in practice · Human rights in times of emergency (1)</h2></div>
+  <div class="one">Lawyers build a <strong>strategy</strong> from the map of mechanisms. Faced with emergencies, international law does not <strong>remove</strong> the possibility of suspending rights: it <strong>frames</strong> it (<strong>derogation</strong> regime, four conditions, judicial review since <strong>Lawless v. Ireland</strong>).</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li>Clients ask three questions: <strong>does it work? how long does it take? how much does it cost?</strong></li>
+    <li><strong>Interim measures</strong> exist everywhere but are not always respected (<strong>Maria Carmen</strong>, Spain).</li>
+    <li>Derogation clauses: ICCPR, ECHR, American Convention, Arab Charter; <strong>none</strong> in the African Charter or the ICESCR.</li>
+    <li>Three models: <strong>business as usual</strong>, <strong>accommodation</strong> (the treaties' model), <strong>extra-legal</strong> (Guantanamo).</li>
+    <li>Four conditions: <strong>public emergency threatening the life of the nation</strong>, measures <strong>strictly required</strong>, consistency with international law and <strong>non-discrimination</strong>, <strong>notification</strong>.</li>
+    <li><strong>Lawless v. Ireland, 1 July 1961</strong>: first ECtHR judgment; no violation, but the State does not have the final word.</li>
+  </ol></div>
 
-<div class="page-content" id="page-s8"><main>
+  <div class="sec">I. Mechanisms in practice</div>
+  <div class="f-text">Reminder of the map: at the UN, <strong>nine core treaties</strong>, each supervised by a <strong>treaty body</strong> (Human Rights Committee, CESCR, and committees on torture, discrimination against women, children's rights…), many of which receive complaints; the <strong>special procedures</strong> (special rapporteurs, working groups). The European, African and Inter-American systems each have a <strong>court</strong>. One must know which institution deals with what, what it can decide and <strong>where it sits</strong>.</div>
+  <div class="sub">A. Strategic litigation: choosing the mechanism</div>
+  <div class="f-text">Lawyers do not merely explain the mechanisms: they draw a <strong>strategic map</strong> and choose with the client. Example: a person <strong>detained and tortured in El Salvador</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Inter-American system</h4><p>Inter-American Commission, which may refer the case to the Court.</p></div>
+    <div class="nc"><h4>Treaty bodies</h4><p>Human Rights Committee, <strong>Committee against Torture</strong>; depending on the victim, the CEDAW Committee or the Committee on the Rights of the Child.</p></div>
+    <div class="nc"><h4>Special procedures</h4><p>More than <strong>40 thematic special rapporteurs</strong> (torture, summary executions, fair trial, independence of judges); the <strong>Working Group on Arbitrary Detention</strong> issues opinions.</p></div>
+  </div>
+  <div class="f-text">If the aim is <strong>release</strong>, a special procedure is faster; if the client wants an official decision finding the violation, a treaty body. Several routes can be activated at the same time.</div>
+  <div class="sub">B. The client's three questions</div>
+  <div class="trio">
+    <div><b>Does it work?</b><strong>ECtHR</strong> judgments are binding; treaty bodies' Views are generally <strong>recommendations</strong>; rapporteurs' letters are not binding. But the effect also depends on diplomatic, domestic and media pressure: a non-binding opinion can carry weight</div>
+    <div><b>How long?</b>A special procedure: response or diplomatic communication within <strong>2 or 3 months</strong>. An individual application (ECtHR, Committee, Inter-American system): <strong>4 to 6 years</strong>, sometimes more. Acting is like buying <strong>insurance</strong>: nothing is guaranteed, but it is sometimes the only chance</div>
+    <div><b>How much?</b>Depending on complexity, time and the client's situation; fees are sometimes charged <strong>per action</strong> rather than per hour, by estimating the hours needed. Students should learn about fees and the value of their work</div>
+  </div>
+  <div class="f-text"><strong>Urgent or interim measures</strong>: in case of a serious and imminent risk to life or integrity, before the ECtHR, the Inter-American Commission and Court, the treaty bodies. There is no guarantee the State will comply.</div>
+  <div class="case"><div class="case-t">Maria Carmen and the right to housing</div><div class="case-f">Spain. A woman over <strong>80</strong> has lived for decades in the same flat, owned by a <strong>bank</strong>; unable to pay the rent any more, she faces eviction.</div><div class="qa"><div class="qa-q">Procedure</div><div class="qa-a">The <strong>CESCR</strong> adopts interim measures asking for the eviction to be suspended. The State ignores them: she is evicted and dies a few days or weeks later; large protests in Spain.</div></div><div class="qa"><div class="qa-q">Significance</div><div class="qa-a">The right to housing does not mean choosing one's home; it requires the State to guarantee <strong>adequate</strong> housing and protect against homelessness, especially vulnerable people. An eviction without <strong>alternative accommodation</strong> exposing a vulnerable person to serious risk may violate it. Lawyers must explain both possibilities and limits.</div></div></div>
+
+  <div class="sec">II. When normal rules no longer apply</div>
+  <div class="tl">
+    <div class="tl-i"><div class="tl-d">28 February 1933</div><div class="tl-c"><strong>Berlin</strong>: the day after the Reichstag fire, an emergency decree suspends freedoms; never repealed before 1945 (about twelve years)</div></div>
+    <div class="tl-i"><div class="tl-d">13 November 2015</div><div class="tl-c"><strong>Paris</strong>: terrorist attacks; state of emergency of <strong>23 months</strong>, extended more than six times</div></div>
+    <div class="tl-i"><div class="tl-d">27 March 2022</div><div class="tl-c"><strong>El Salvador</strong>: 30-day state of exception, renewed endlessly</div></div>
+  </div>
+  <div class="sub">A. The derogation regime: three questions</div>
+  <div class="f-text">Most major instruments contain a <strong>derogation clause</strong>: <strong>ICCPR</strong>, <strong>ECHR</strong> (Art. 15), <strong>American Convention</strong>, <strong>Arab Charter</strong>. The <strong>African Charter</strong> has none, nor does the <strong>ICESCR</strong> (no general clause).</div>
+  <div class="trio">
+    <div><b>When?</b>A <strong>public emergency threatening the life of the nation</strong>: a very high threshold, not mere disorder or political difficulty</div>
+    <div><b>Which rights?</b><strong>Non-derogable</strong> rights (torture, slavery) can never be suspended; others (expression, assembly, religion) may be restricted under conditions</div>
+    <div><b>Who reviews?</b>Domestic judges, international courts, treaty bodies: whether the emergency is real, necessity and proportionality, procedural compliance</div>
+  </div>
+  <div class="sub">B. Abuses</div>
+  <div class="ng">
+    <div class="nc ko"><h4>El Salvador</h4><p>Since March 2022, more than <strong>90,000 arrests</strong> of people suspected of gang membership, sometimes because of tattoos, hairstyles or nails; extremely harsh detention conditions.</p></div>
+    <div class="nc ko"><h4>Turkey</h4><p>After the <strong>2016</strong> coup attempt, purges: more than <strong>50,000 civil servants</strong> dismissed by a September 2016 decree; thousands of applications in Strasbourg.</p></div>
+    <div class="nc ko"><h4>France</h4><p>The 2015 state of emergency extended more than six times: the temporary becomes quasi-permanent. <strong>COVID-19</strong> also showed the use of emergency powers.</p></div>
+  </div>
+
+  <div class="sec">III. Historical origins</div>
+  <div class="f-text"><strong>Rome</strong>: facing grave danger, a <strong>dictator</strong> was appointed with extensive powers, for a specific mission and <strong>six months</strong> at most (the word had no negative meaning). <strong>Rousseau</strong> (<em>The Social Contract</em>) accepts the temporary suspension of laws, strictly limited in time. <strong>Weimar</strong>: the president can suspend rights; the decree of <strong>28 February 1933</strong> leads to dictatorship.</div>
+  <div class="f-text">The drafters of the treaties draw two conclusions: emergencies are sometimes real and the State must be able to respond, but emergency powers are an easy way to escape rights. Hence regulation rather than prohibition.</div>
+  <div class="f-alerte"><strong>A double memory</strong>Germany (emergency leads to dictatorship) and <strong>colonisation</strong>: the British in <strong>Kenya</strong>, the French in <strong>Algeria</strong>, where the <strong>1955</strong> law covered torture, extrajudicial killings and enforced disappearances; the same law was reused in France in <strong>2015</strong>.</div>
+
+  <div class="sec">IV. Can the law organise its own suspension?</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Model</th><th>Idea</th></tr>
+    <tr><td><strong>Business as usual</strong></td><td>The Constitution and ordinary law apply in the same way in peace and in crisis; no special regime</td></tr>
+    <tr><td><strong>Accommodation</strong></td><td>Specific rules set in advance when and how to suspend or restrict: the model of the <strong>treaties</strong> (derogation)</td></tr>
+    <tr><td><strong>Extra-legal</strong></td><td>Leaders step outside the legal framework and later ask to be forgiven; close to the Roman dictator, very dangerous for democracy</td></tr>
+  </table></div>
+  <div class="f-text">States often display accommodation while being tempted by the extra-legal. <strong>Carl Schmitt</strong> (sovereign is he who decides on the exception) and <strong>Giorgio Agamben</strong>: what happens when the exception is no longer exceptional? The risk is that the <strong>exception becomes the rule</strong> (France, Turkey, El Salvador, United States).</div>
+
+  <div class="sec">V. Guantanamo: the extra-legal model</div>
+  <div class="f-text">After <strong>11 September 2001</strong>, the United States detains at <strong>Guantanamo</strong> (Cuba) people suspected of links with Al-Qaeda, arguing that the place is outside its territory in order to escape courts and constitutional guarantees. Yet what matters in international law is <strong>effective control</strong> over the territory or the persons. In <strong>2008</strong>, the Supreme Court recognises the detainees' right to <strong>habeas corpus</strong>. <strong>Obama</strong> failed to close the camp, which survived the following administrations. Lesson: exiting an exceptional system is difficult; the balance between the <strong>executive</strong>, <strong>Parliament</strong> and the <strong>judiciary</strong> must hold even in crisis.</div>
+
+  <div class="sec">VI. The four conditions for a lawful derogation</div>
+  <div class="ng">
+    <div class="nc"><h4>1. Emergency threatening the life of the nation</h4><p>An exceptional situation threatening the organised life of the community (clarified by <strong>Lawless</strong>).</p></div>
+    <div class="nc"><h4>2. Strictly required</h4><p>Strictly necessary and proportionate measures: restricting access to certain targeted places in a city, yes; closing all schools in the country, no. No general ban on demonstrations out of mere fear.</p></div>
+    <div class="nc"><h4>3. International law and non-discrimination</h4><p>Respect for other international obligations; no targeting on grounds of religion, political opinion, trade union membership.</p></div>
+    <div class="nc"><h4>4. Notification</h4><p>Officially inform the international bodies and explain the measures; also inform the <strong>population</strong>: no secret suspension.</p></div>
+  </div>
+
+  <div class="sec">VII. Lawless v. Ireland (ECtHR, 1 July 1961)</div>
+  <div class="case"><div class="case-t">The European Court's first judgment concerns an emergency</div><div class="case-f">In <strong>1957</strong>, the <strong>IRA</strong> conducts an armed campaign, notably along the border with Northern Ireland; Ireland declares a state of emergency. <strong>Gerard Lawless</strong>, a young Dubliner linked to the IRA, is arrested in <strong>July 1957</strong> and held in a military camp without being brought before a judge, until <strong>December 1957</strong>. He invokes the right to liberty; Ireland invokes its derogation notified to the Council of Europe.</div>
+    <div class="qa"><div class="qa-q">1. Was there a public emergency threatening the life of the nation?</div><div class="qa-a">The State has a <strong>margin of appreciation</strong> but <strong>not the final word</strong>: the Court reviews. Definition: <strong>an exceptional situation of crisis or emergency which affects the whole population and constitutes a threat to the organised life of the community</strong>. Indicators: a secret army outside the constitutional order, violence, activities abroad jeopardising relations with the United Kingdom, the rise in attacks in 1956 and the first half of 1957. Yes.</div></div>
+    <div class="qa"><div class="qa-q">2. Was detention without a judge strictly required?</div><div class="qa-a">Normally <strong>habeas corpus</strong> applies. But ordinary courts, and even special or military courts, were not sufficient (terrified witnesses). Safeguards: a <strong>detention commission</strong>, release possible upon an undertaking to respect the law, review by <strong>Parliament</strong>. Yes.</div></div>
+    <div class="qa"><div class="qa-q">3. Was the notification regular?</div><div class="qa-a">A letter to the <strong>Secretary General of the Council of Europe</strong>: sufficient. <strong>No violation</strong>.</div></div>
+    <div class="qa"><div class="qa-q">Significance</div><div class="qa-a">A State cannot declare an emergency and freely choose which rights to suspend: the Court <strong>reviews</strong> the conditions. Emergencies are accepted, but under judicial control.</div></div>
+  </div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>Strategic map · 3 questions (effect, duration, cost) · interim measures · Maria Carmen (CESCR)</li>
+    <li>Berlin 1933 · Paris 2015 (23 months) · El Salvador 2022 (90,000 arrests) · Turkey 2016</li>
+    <li>Clauses: ICCPR, ECHR, ACHR, Arab Charter; not African Charter or ICESCR</li>
+    <li>Rome, Rousseau, Weimar · colonies (Kenya, Algeria, 1955 law) · 3 models · Schmitt, Agamben · Guantanamo (habeas corpus 2008)</li>
+    <li>4 conditions · Lawless v. Ireland, 1/7/1961: definition of public emergency, reviewed margin of appreciation, no violation</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s6">← Session 6</label><label for="r-s8">Session 8 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s8"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 8 · 24 novembre · Pr. Tigroudja</div><h2>Human rights in times of emergency (2) : droits absolus, indérogeables et dérogation</h2></div>
   <div class="one">Le droit international des droits de l'homme n'est <strong>pas fondé sur la réciprocité</strong> : même le pire criminel garde ses droits <strong>absolus</strong>. Il n'existe <strong>pas de liste universelle</strong> des droits indérogeables. La dérogation est une <strong>faculté</strong> de l'État, jamais un droit de supprimer un droit ; elle se distingue de la simple <strong>restriction</strong>.</div>
@@ -956,9 +1519,97 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s7">← Séance 7</label><label for="r-s9">Séance 9 →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 8 · 24 November · Prof. Tigroudja</div><h2>Human rights in times of emergency (2): absolute rights, non-derogable rights and derogation</h2></div>
+  <div class="one">International human rights law is <strong>not based on reciprocity</strong>: even the worst criminal keeps their <strong>absolute</strong> rights. There is <strong>no universal list</strong> of non-derogable rights. Derogation is a <strong>faculty</strong> of the State, never a right to suppress a right; it differs from a simple <strong>restriction</strong>.</div>
+  <div class="ess"><div class="ess-t">Key points (to know for the exam)</div><ol>
+    <li><strong>Ilse Koch v. Germany</strong> (European Commission of HR, 1962) and <strong>Lawless v. Ireland</strong>: abuse of rights cannot remove the protection of Art. 3.</li>
+    <li>Common non-derogable rights: torture, slavery, legality in criminal law. In addition, depending on the body: <strong>non-discrimination</strong> (jus cogens, IACtHR, <strong>2003</strong> advisory opinion), <strong>judicial guarantees</strong>; in the ACHR: nationality, religion, family rights.</li>
+    <li>The right to life is <strong>non-derogable but not entirely absolute</strong>: only the prohibition of <strong>arbitrary</strong> deprivation is absolute.</li>
+    <li>Review conditions: <strong>necessity</strong>, <strong>proportionality</strong>, <strong>temporality</strong>, <strong>consistency with the declaration</strong> notified to the depositary Secretary General.</li>
+    <li>Risks: <strong>normalisation</strong> (Cameroon, El Salvador, Haiti) and <strong>de facto</strong> derogation (France).</li>
+    <li>Restriction: the <strong>LLN</strong> test (Legality, Legitimacy, Necessity).</li>
+  </ol></div>
 
-<div class="page-content" id="page-s9"><main>
+  <div class="sec">I. Absolute and non-absolute rights</div>
+  <div class="sub">A. Ilse Koch and Lawless: no reciprocity</div>
+  <div class="f-text">Before <strong>1998</strong>, individuals could not apply directly to the ECtHR: the <strong>European Commission of Human Rights</strong> filtered applications. It disappeared with <strong>Protocol No. 11</strong>, but its early case law remains.</div>
+  <div class="ng">
+    <div class="nc"><h4>Ilse Koch v. Germany (1962)</h4><p>A Nazi criminal (war crimes, crimes against humanity) complains about her detention conditions under <strong>Art. 3</strong>. Germany invokes <strong>abuse of rights</strong>. The Commission refuses: Art. 3 is <strong>absolute</strong>, whatever the applicant's past; the point is not to judge her crimes but to check that she is treated with dignity and humanity.</p></div>
+    <div class="nc"><h4>Lawless v. Ireland</h4><p>An IRA member: the Court likewise holds that abuse of rights cannot remove the protection of absolute rights.</p></div>
+  </div>
+  <div class="f-key"><span>One may lose certain freedoms (movement), never one's <strong>absolute rights</strong>, whatever one's conduct, nationality or crimes: a <strong>humanist</strong> logic already present in the UDHR.</span></div>
+  <div class="sub">B. Absoluteness challenged</div>
+  <div class="f-text">Around <strong>2004-2005</strong>, after 9/11 and the <strong>Madrid</strong> and <strong>London</strong> attacks, some States (especially the <strong>United Kingdom</strong>) argue for balancing dignity against national security. Today the argument returns with <strong>migration</strong>: fighting irregular migration would justify a less strict reading of Art. 3. Yet security never justifies torture, which is moreover <strong>ineffective</strong> (people say anything to make it stop). And <strong>migration</strong> must not be confused with <strong>terrorism</strong>.</div>
+  <div class="f-alerte"><strong>Pushbacks before the Grand Chamber</strong>On the very day of the class, the Grand Chamber was to deliver <strong>three judgments</strong> on pushbacks at the border (cases against <strong>Poland</strong>, <strong>Lithuania</strong> and a third State), i.e. removals without individual examination of the situation of migrants or asylum seekers. The issue: does the prohibition of torture in removal cases remain absolute? The professor commented on the <strong>Chișinău Declaration</strong>, part of this pressure by States to revise absoluteness. If an exception is accepted in one context, tomorrow it will be another: women, journalists, human rights defenders, LGBT people.</div>
+
+  <div class="sec">II. Non-derogable rights</div>
+  <div class="sub">A. No universal list</div>
+  <div class="f-text">The lists in the <strong>ECHR</strong>, the <strong>American Convention</strong> and the <strong>ICCPR</strong> differ. Common: prohibition of <strong>torture</strong>, of <strong>slavery</strong>, the principle of <strong>legality</strong> of offences and penalties. Other rights have been declared non-derogable by courts or committees without appearing in the texts; a right non-derogable under the ICCPR is not necessarily so under the ECHR, and vice versa.</div>
+  <div class="ng">
+    <div class="nc"><h4>Non-discrimination</h4><p><strong>2003 Advisory Opinion</strong> of the <strong>Inter-American Court</strong> on the legal status and rights of <strong>undocumented migrants</strong>: after examining constitutions and instruments from Europe, Africa and Latin America, non-discrimination is not only non-derogable but <strong>jus cogens</strong> (a peremptory norm, above ordinary rules). The Court uses the international <strong>corpus juris</strong>, in a universal approach. The Human Rights Committee goes the same way (less developed reasoning); the <strong>ECtHR</strong> has not recognised it.</p></div>
+    <div class="nc"><h4>Judicial guarantees</h4><p>Access to a court, <strong>effective remedy</strong>, a lawyer, the right to an <strong>investigation</strong>: non-derogable for the IACtHR and the Committee, not necessarily for the ECtHR. They protect the other non-derogable rights: without investigation or judge, the prohibition of torture is empty. Families' <strong>right to truth</strong> (torture, enforced disappearances) belongs here.</p></div>
+    <div class="nc"><h4>Non-derogable "by choice"</h4><p>Not necessarily jus cogens: the drafters simply saw no reason to suspend them. In the <strong>American Convention</strong>: right to <strong>nationality</strong>, freedom of <strong>religion</strong>, certain <strong>family rights</strong>.</p></div>
+  </div>
+
+  <div class="sec">III. The right to life</div>
+  <div class="f-text">Non-derogable under the ECHR, the ICCPR and the American Convention, but <strong>not entirely absolute</strong>: what is absolute is the prohibition of <strong>arbitrary</strong> deprivation of life. Use of force, even the death penalty, may be lawful: in <strong>armed conflict</strong> if international law is respected (necessity, proportionality; Art. 15 ECHR reserves <strong>lawful acts of war</strong>); where capital punishment exists, the ICCPR and the ACHR do not prohibit it but require a fair trial, a lawyer, and the <strong>most serious</strong> crimes. To challenge it, one must show <strong>arbitrariness</strong> (excessive force, sentence without guarantees).</div>
+  <div class="sub">Abortion</div>
+  <div class="f-table-wrap"><table class="f-table">
+    <tr><th>Body</th><th>Approach</th></tr>
+    <tr><td><strong>ECtHR</strong></td><td>No general right to abortion; the issue falls under <strong>Art. 8</strong> (private and family life). European consensus to include it in private life, but rights are not absolute: States may regulate</td></tr>
+    <tr><td><strong>Human Rights Committee</strong></td><td>Goes further: <strong>Art. 6</strong> (life) and <strong>Art. 7</strong> (torture, cruel, inhuman or degrading treatment). Criminalising does not prevent abortion but pushes towards dangerous clandestine abortions or travel abroad. <strong>Mellet v. Ireland</strong>: a woman forced to go to the United Kingdom; violations, including of non-discrimination (those who cannot afford to travel)</td></tr>
+    <tr><td><strong>Inter-American system</strong></td><td><strong>Art. 4</strong> ACHR: life protected "in general, from conception" (one reason for Canada's non-ratification). The IACtHR remains protective: criminal law should not punish women who have abortions or miscarriages, nor health professionals</td></tr>
+  </table></div>
+  <div class="f-text"><strong>End of life</strong> (assisted dying, assisted suicide): little case law, no consensus; the ECtHR applies <strong>subsidiarity</strong> and the <strong>margin of appreciation</strong>, and mainly checks that sufficient <strong>safeguards</strong> exist when a State allows assisted dying.</div>
+
+  <div class="sec">IV. Derogable rights and states of emergency</div>
+  <div class="f-text">Derogation is a <strong>faculty</strong> (not an obligation) that connects the treaty with reality: international or non-international armed conflicts, <strong>pandemics</strong>, <strong>natural disasters</strong>, economic crises, serious violence. It is a <strong>temporary adjustment</strong>, not a licence to violate. The decision belongs to the State: under <strong>subsidiarity</strong>, international bodies hardly assess the seriousness of the facts, but they <strong>review the legal conditions</strong>.</div>
+  <div class="ng">
+    <div class="nc"><h4>Necessity</h4><p>Explain why the measures were needed in the situation.</p></div>
+    <div class="nc"><h4>Proportionality</h4><p>No less intrusive alternative was possible.</p></div>
+    <div class="nc"><h4>Temporality</h4><p>Limited in time; ends with the crisis.</p></div>
+    <div class="nc"><h4>Consistency with the declaration</h4><p>The measures match what was notified: rights concerned, geographical area, duration.</p></div>
+  </div>
+  <div class="f-text">And non-derogable rights remain protected (no torture under cover of emergency). Even derogable rights (expression, tribunal…) are <strong>never suppressed</strong>: proportionality is always reviewed.</div>
+  <div class="trio">
+    <div><b>ECHR</b>Notification to the Secretary General of the <strong>Council of Europe</strong></div>
+    <div><b>ICCPR</b>Notification to the Secretary-General of the <strong>United Nations</strong></div>
+    <div><b>ACHR</b>Notification to the Secretary General of the <strong>OAS</strong></div>
+  </div>
+  <div class="f-text">The ECtHR checks the match: in British counter-terrorism cases, it found violations because the declaration did not cover all the measures. A vague declaration is not a blank cheque. <strong>COVID-19</strong>: restrictions on freedom of movement, assembly, gatherings and access to places of worship; the ECtHR was rather <strong>open</strong>, finding them necessary and proportionate, always subject to necessity, proportionality and temporality.</div>
+
+  <div class="sec">V. The risks</div>
+  <div class="ng">
+    <div class="nc ko"><h4>Normalisation</h4><p>The emergency lasts until it becomes the normal regime ("endless exceptional burden"): <strong>Haiti</strong>, <strong>El Salvador</strong>, <strong>Cameroon</strong> (Anglophone crisis since at least <strong>2016</strong>, emergency legislation without any notification to the UN Secretary-General, a question raised by the professor during the October dialogue). E.g. <strong>military courts</strong> trying civilians.</p></div>
+    <div class="nc ko"><h4>De facto derogation</h4><p>As opposed to <strong>de jure</strong> derogation (notified). The State applies exceptional measures without notifying anything: <strong>France</strong>, whose security legislation dating from <strong>2015</strong> still applies with no derogation notified to the Council of Europe. No legal framework for monitoring bodies.</p></div>
+  </div>
+  <div class="f-text">Emergencies are not only war or terrorism: economic crises, environmental disasters. States of emergency must remain exceptional, necessary, proportionate and temporary.</div>
+  <div class="f-comp"><strong>Haiti</strong>: the government has lost control of much of its territory, notably around the capital, where gangs hold neighbourhoods and infrastructure (the airport), yet it has <strong>not derogated</strong> from the ICCPR or the ACHR. A "failed" State for political science; international law, more conservative, preserves <strong>stability</strong>: Haiti remains a State. Open question: should we keep targeting only States when non-State actors wield such power?</div>
+
+  <div class="sec">VI. Derogation and restriction</div>
+  <div class="f-vs">
+    <div class="f-vs-col"><div class="f-vs-col-title">Derogation</div><p>An <strong>exceptional and temporary</strong> regime, tied to an exceptional factual situation (conflict, pandemic, disaster).</p></div>
+    <div class="f-vs-col"><div class="f-vs-col-title">Restriction</div><p>The <strong>normal</strong> regime of most rights, without any emergency, because others' rights must be respected (freedom of expression does not allow defamation or insults). The <strong>LLN</strong> test:</p></div>
+  </div>
+  <div class="trio">
+    <div><b>Legality</b>A legal basis</div>
+    <div><b>Legitimacy</b>A legitimate aim: national security, public order, health, morals, the rights and reputation of others</div>
+    <div><b>Necessity</b>Necessity and <strong>proportionality</strong>: a criminal sanction may be excessive if a civil or administrative measure would suffice</div>
+  </div>
+  <div class="f-key"><span><strong>Absolute ≠ non-derogable</strong>: the right to life is non-derogable without being entirely absolute (only the prohibition of arbitrary deprivation is); the prohibition of torture and inhuman or degrading treatment (Art. 3 ECHR) is both <strong>absolute and non-derogable</strong>.</span></div>
+  <div class="f-retenir"><strong>Remember</strong><ul>
+    <li>Ilse Koch (Commission, 1962), Lawless: no abuse of rights against Art. 3 · no reciprocity · Commission abolished in 1998 (P11)</li>
+    <li>Challenges: 2004-2005 (UK), migration, pushbacks (Poland, Lithuania), Chișinău</li>
+    <li>No universal list · non-discrimination jus cogens (IACtHR, AO 2003) · judicial guarantees · ACHR: nationality, religion, family</li>
+    <li>Life: only arbitrary deprivation is absolute · abortion: Art. 8 (ECHR) / Arts. 6 and 7 (Committee, Mellet v. Ireland) / Art. 4 (ACHR)</li>
+    <li>Derogation: a faculty · necessity, proportionality, temporality, declaration · normalisation · de facto (France)</li>
+    <li>Restriction: LLN</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s7">← Session 7</label><label for="r-s9">Session 9 →</label></div>
+</div>
+</div></main></div>
+<div class="page-content" id="page-s9"><main><div class="fr">
 <div class="fiche-page">
   <div class="fiche-header"><div class="fiche-meta">Séance 9 · 1er décembre · Pr. Tigroudja</div><h2>Conclusion générale : achievements, backlash, implementation</h2></div>
   <div class="one">En 80 ans, le droit international des droits de l'homme a accompli deux grands progrès : un <strong>corpus normatif</strong> considérable et la <strong>plainte individuelle</strong>. Il affronte aujourd'hui un <strong>backlash</strong> contre ses institutions et sa philosophie, et le défi permanent de la <strong>mise en œuvre</strong>.</div>
@@ -1027,8 +1678,75 @@ footer span{color:#B22222}
   </ul></div>
   <div class="fiche-nav"><label for="r-s8">← Séance 8</label><label for="r-home">Accueil →</label></div>
 </div>
-</main></div>
+</div><div class="en" lang="en"><div class="fiche-page">
+  <div class="fiche-header"><div class="fiche-meta">Session 9 · 1 December · Prof. Tigroudja</div><h2>General conclusion: achievements, backlash, implementation</h2></div>
+  <div class="one">In 80 years, international human rights law has achieved two major advances: a considerable <strong>normative corpus</strong> and the <strong>individual complaint</strong>. It now faces a <strong>backlash</strong> against its institutions and its philosophy, and the permanent challenge of <strong>implementation</strong>.</div>
+  <div class="ess"><div class="ess-t">Key points</div><ol>
+    <li>Grand Chamber judgments on <strong>pushbacks</strong>: a major step back by the ECtHR.</li>
+    <li>Two achievements: <strong>normative</strong> (treaties, protocols, extension to ESC rights and the environment) and <strong>institutional</strong> (procedural capacity of individuals against States).</li>
+    <li>Backlash against <strong>institutions</strong> (subsidiarity and margin of appreciation in the preamble through <strong>Protocol No. 15</strong>; "survival strategy") and against the <strong>philosophy</strong> (universality, language, anti-rights movements).</li>
+    <li>More than <strong>50 treaties</strong>: the challenge is <strong>implementation</strong>, which depends on States' will.</li>
+    <li>Other challenges: non-State actors, technology, reconciling categories of rights, rights of nature.</li>
+  </ol></div>
 
+  <div class="sec">I. Back to the "pushback" judgments</div>
+  <div class="f-text">The judgments expected the previous week are very long and complex; in substance, the Court answered "yes, but no". In certain circumstances, notably the <strong>mass arrival</strong> of asylum seekers and migrants at the border, States would no longer be obliged to examine whether the person risks treatment contrary to <strong>Art. 3</strong>, unless one proves to be among the <strong>most vulnerable</strong> (children, persons with disabilities…). A real <strong>backlash</strong> and a regression of the Court; it remains to be seen how other bodies will be affected.</div>
+  <div class="f-alerte"><strong>Reminder for the exam</strong>There is <strong>no universal list</strong> of non-derogable rights: some rights non-derogable under the ICCPR are not so under the ECHR. And derogation, a kind of "right" of the State, never allows a right (expression, tribunal…) to be <strong>suppressed</strong>: proportionality is always reviewed. <strong>Restriction</strong>, by contrast, belongs to the normal regime of the right and to the absolute / relative question; the list of <strong>legitimate aims</strong> is rather open, hence some subjectivity.</div>
+
+  <div class="sec">II. Achievements</div>
+  <div class="ng">
+    <div class="nc ok"><h4>A. A normative achievement</h4><p>Before 1945, international law governed relations between States. The <strong>Charter (1945)</strong> and the <strong>UDHR (1948)</strong> make human rights, equality between women and men and justice goals of the international system. More than 75 years later: treaties, declarations, protocols that recognise rights <strong>and</strong> organise their protection; extension from civil and political rights to <strong>economic, social, cultural and environmental</strong> rights.</p></div>
+    <div class="nc ok"><h4>B. The individual complaint</h4><p>The individual, once dependent on their State, has acquired the <strong>procedural capacity</strong> to act against a State before international bodies: a major institutional achievement.</p></div>
+  </div>
+  <div class="f-text">Citing only two achievements does not mean there are no others.</div>
+
+  <div class="sec">III. Backlash against institutions</div>
+  <div class="f-text">Growing opposition to the institutions and principles of human rights, at universal (UN) and regional level (Council of Europe, OAS, AU), in democratic and non-democratic States alike: progress cannot be taken for granted.</div>
+  <div class="f-text">Example of the <strong>ECtHR</strong>, deemed too active and threatening to sovereignty. States put forward two principles, inserted in the <strong>preamble</strong> of the ECHR by <strong>Protocol No. 15</strong> (whereas a preamble normally contains philosophical principles on humanity and dignity):</div>
+  <div class="ng">
+    <div class="nc"><h4>Subsidiarity</h4><p>National authorities bear primary responsibility for protection; the international judge steps in if it is insufficient.</p></div>
+    <div class="nc"><h4>National margin of appreciation</h4><p>A degree of freedom in applying and interpreting, especially without European consensus on a sensitive issue.</p></div>
+  </div>
+  <div class="f-text">Useful (national authorities know their context), these principles become dangerous when used too broadly, for instance on <strong>migration</strong> and Art. 3.</div>
+  <div class="f-comp"><strong>The "survival strategy"</strong>: pressure that is often subtle (legal arguments rather than threats). The Court might adopt <strong>"low profile"</strong> decisions, "no wave, no noise", to keep all States on board. <strong>Russia</strong>'s departure (exclusion or withdrawal, this is debated) was a great political loss; the <strong>United Kingdom</strong> in turn brandishes the threat of withdrawal, which would be the end of the Council of Europe. This does not mean the Court has lost its formal independence, but the fear of losing States' support may lower protection.</div>
+
+  <div class="sec">IV. Backlash against the philosophy of human rights</div>
+  <div class="ng">
+    <div class="nc ko"><h4>A. Universality challenged</h4><p>Some should have fewer rights because of their situation or identity: <strong>migrants</strong> presented as less deserving than citizens, but also women, LGBT persons, vulnerable groups. Contrary to the UDHR: protection depends neither on nationality, sex, wealth, disability, age, nor on paying taxes.</p></div>
+    <div class="nc ko"><h4>B. The battle over language</h4><p>At the UN, groups of States reject the terms <strong>gender equality</strong>, gender-based discrimination, <strong>sexual and reproductive rights</strong>, <strong>climate change</strong>, and accept a resolution only if they are removed or weakened: more than a matter of vocabulary.</p></div>
+    <div class="nc ko"><h4>C. Anti-rights movements</h4><p>Active around the UN in <strong>Geneva</strong> and the Court in <strong>Strasbourg</strong>; they target women, LGBT persons, migrants, people affected by climate change. The <strong>misappropriation</strong> of human rights: using their language against them (a movement opposed to transgender rights presents itself as defending women's rights), which makes them hard to identify.</p></div>
+  </div>
+
+  <div class="sec">V. The implementation challenge</div>
+  <div class="f-text">More than <strong>50 treaties</strong>, countless reports, recommendations, decisions and judgments; but no general authority can force States to comply: everything depends on national will. States sometimes comply: <strong>France</strong>, found in violation by the ECtHR in several judgments on <strong>sexual violence</strong> and rape, implemented them because the cases were shocking and in the climate following the <strong>Pelicot</strong> trial.</div>
+  <div class="trio">
+    <div><b>Factors</b>The subject of the decision; the State's good or bad faith; the authorities' willingness to change their practices</div>
+    <div><b>Pressure</b>Civil society; public opinion and the media</div>
+    <div><b>Response</b>Strengthening cooperation between universal, regional and national bodies for a real impact on people</div>
+  </div>
+
+  <div class="sec">VI. Other challenges</div>
+  <div class="ng">
+    <div class="nc"><h4>Beyond the State</h4><p>The system is <strong>State-centred</strong>, but multinational companies, criminal organisations and other non-State actors wield great power: in <strong>Haiti</strong>, gangs control much of the territory and population.</p></div>
+    <div class="nc"><h4>New technologies</h4><p>The ECHR and the ICCPR date from the 1950s-1960s: <strong>artificial intelligence</strong>, <strong>social media</strong>, <strong>neurotechnologies</strong>, effects on the brain, thought and individual freedom.</p></div>
+    <div class="nc"><h4>Reconciling categories</h4><p>Individual and collective rights, civil and political, economic, social and cultural, environmental rights do not receive the same attention.</p></div>
+    <div class="nc"><h4>Beyond humans?</h4><p>Some European and Latin American countries recognise <strong>rights of nature</strong>: should protection go beyond human beings?</p></div>
+  </div>
+  <div class="f-key"><span><strong>Conclusion</strong>: the challenge is not only to develop the law further, but to <strong>preserve its fundamental principles</strong> and ensure that recognised rights are <strong>effectively protected</strong>.</span></div>
+
+  <div class="sec">VII. Exam information</div>
+  <div class="f-retenir"><strong>Format</strong><ul>
+    <li><strong>Multiple-choice test</strong>, marked out of 20, <strong>one correct answer</strong> per question (stated in the paper)</li>
+    <li><strong>No negative marking</strong>: a wrong answer is neutral</li>
+    <li><strong>More questions than points</strong> (e.g. 25 questions): a bonus margin</li>
+    <li>A self-assessment was sent to show the type of questions; questions from previous years will be posted on <strong>Ametys</strong> (the marking system has changed)</li>
+    <li>A list of decisions is provided; for case law, use the <strong>summaries</strong> (in French and English) on the websites of the <strong>African Court</strong> and the <strong>ECtHR</strong>: facts in one or two lines and outcome</li>
+    <li><strong>Erasmus</strong>: <strong>oral</strong> exam on a <strong>closed list</strong> of questions; draw a number and present the question in <strong>10 minutes</strong> at most</li>
+    <li>Substantive questions can be emailed during revision, but not the day before the exam</li>
+  </ul></div>
+  <div class="fiche-nav"><label for="r-s8">← Session 8</label><label for="r-home">Home →</label></div>
+</div>
+</div></main></div>
 
 </div>
 </body>
