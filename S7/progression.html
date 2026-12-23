@@ -252,6 +252,7 @@ footer span{color:#B22222}
 .tk input{width:1.15rem;height:1.15rem;accent-color:#2f6b3a;flex:0 0 auto;cursor:pointer}
 .tk .tt{flex:1}.tk .tt small{display:block;color:var(--g);font-size:.8rem}
 .st{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;color:#fff;background:#c26a00;white-space:nowrap}
+.tk.avenir .st{background:#555}
 .tk.done{border-left-color:#2f6b3a}.tk.done .st{background:#2f6b3a}
 .rst{margin-top:2rem}.rst button{font-family:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .9rem;border:1.5px solid var(--r);background:var(--b);color:var(--r);cursor:pointer}
 .rst button:hover{background:var(--r);color:#fff}
@@ -302,8 +303,8 @@ footer span{color:#B22222}
 <div class="pg big"><div class="pg-bar"><div data-bar="n5"></div></div><span class="pg-txt" data-txt="n5"></span></div>
 <div class="f-seq"><label class="f-seq-item tk"><input type="checkbox" data-m="n5" data-k="n50"><div class="tt"><strong>Fiches</strong><small>Fiches de cours</small></div><span class="st"></span></label></div>
 <div class="fiche-nav"><label for="r-home">← Accueil</label><span></span></div></div></main></div></div><script>
-const INIT={"m10": 1, "m11": 1, "m20": 1, "m21": 1, "n10": 1, "n20": 1, "n30": 1, "n31": 1, "n40": 0, "n50": 0},KEY='progression-fiches-v2',OLD='progression-fiches-v1',MAJ={n10:1,n30:1,n31:1};let S=Object.assign({},INIT);
-try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t));else{const o=localStorage.getItem(OLD);if(o)S=Object.assign(S,JSON.parse(o),MAJ)}}catch(e){}
+const INIT={"m10": 1, "m11": 1, "m20": 1, "m21": 1, "n10": 1, "n20": 1, "n30": 1, "n31": 1, "n40": 1, "n50": 0},KEY='progression-fiches-v3',OLD=[['progression-fiches-v2',{n40:1}],['progression-fiches-v1',{n10:1,n30:1,n31:1,n40:1}]],AVENIR=['n5'];let S=Object.assign({},INIT);
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t));else for(const [k,maj] of OLD){const o=localStorage.getItem(k);if(o){S=Object.assign(S,JSON.parse(o),maj);break}}}catch(e){}
 const boxes=[...document.querySelectorAll('input[data-k]')];
 function pct(list){const d=list.filter(b=>b.checked).length;return [d,list.length]}
 function setBar(m,list){const [d,n]=pct(list),p=Math.round(100*d/n);
@@ -311,10 +312,10 @@ function setBar(m,list){const [d,n]=pct(list),p=Math.round(100*d/n);
  document.querySelectorAll('[data-txt="'+m+'"]').forEach(e=>e.textContent=p+' %')}
 function render(){
  boxes.forEach(b=>{b.checked=!!S[b.dataset.k]});
- document.querySelectorAll('.tk').forEach(l=>{const c=l.querySelector('input').checked;l.classList.toggle('done',c);l.querySelector('.st').textContent=c?'Fait':'À faire'});
+ document.querySelectorAll('.tk').forEach(l=>{const i=l.querySelector('input'),c=i.checked,v=!c&&AVENIR.includes(i.dataset.m);l.classList.toggle('avenir',v);l.classList.toggle('done',c);l.querySelector('.st').textContent=c?'Fait':(v?'À venir':'À faire')});
  const ms=[...new Set(boxes.map(b=>b.dataset.m))];
  ms.forEach(m=>{const l=boxes.filter(b=>b.dataset.m==m);setBar(m,l);const [d,n]=pct(l);
-  document.querySelectorAll('[data-status="'+m+'"]').forEach(e=>e.textContent=d==n?'Fiché':(d?d+' / '+n:'À ficher'))});
+  document.querySelectorAll('[data-status="'+m+'"]').forEach(e=>e.textContent=d==n?'Fiché':(d?d+' / '+n:(AVENIR.includes(m)?'À venir':'À ficher')))});
  const avg=Math.round(ms.reduce((a,m)=>{const l=boxes.filter(b=>b.dataset.m==m);return a+l.filter(b=>b.checked).length/l.length},0)/ms.length*100);
  document.querySelectorAll('[data-bar="all"]').forEach(e=>{e.style.width=avg+'%';e.classList.toggle('full',avg==100)});
  document.querySelectorAll('[data-txt="all"]').forEach(e=>e.textContent=avg+' %')}
