@@ -302,8 +302,8 @@ footer span{color:#B22222}
 <div class="pg big"><div class="pg-bar"><div data-bar="n5"></div></div><span class="pg-txt" data-txt="n5"></span></div>
 <div class="f-seq"><label class="f-seq-item tk"><input type="checkbox" data-m="n5" data-k="n50"><div class="tt"><strong>Fiches</strong><small>Fiches de cours</small></div><span class="st"></span></label></div>
 <div class="fiche-nav"><label for="r-home">← Accueil</label><span></span></div></div></main></div></div><script>
-const INIT={"m10": 1, "m11": 1, "m20": 1, "m21": 1, "n10": 0, "n20": 1, "n30": 0, "n31": 0, "n40": 0, "n50": 0},KEY='progression-fiches-v1';let S=Object.assign({},INIT);
-try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const INIT={"m10": 1, "m11": 1, "m20": 1, "m21": 1, "n10": 1, "n20": 1, "n30": 1, "n31": 1, "n40": 0, "n50": 0},KEY='progression-fiches-v2',OLD='progression-fiches-v1',MAJ={n10:1,n30:1,n31:1};let S=Object.assign({},INIT);
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t));else{const o=localStorage.getItem(OLD);if(o)S=Object.assign(S,JSON.parse(o),MAJ)}}catch(e){}
 const boxes=[...document.querySelectorAll('input[data-k]')];
 function pct(list){const d=list.filter(b=>b.checked).length;return [d,list.length]}
 function setBar(m,list){const [d,n]=pct(list),p=Math.round(100*d/n);
